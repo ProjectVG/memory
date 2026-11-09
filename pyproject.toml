@@ -1,0 +1,27 @@
+[project]
+name = "memlab"
+version = "0.1.0"
+description = "Companion-AI memory system lab (Korean)"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+  "numpy>=2",
+  "kiwipiepy>=0.24",
+  "openai>=1.60",
+  "sentence-transformers>=5",
+  "tiktoken>=0.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "hypothesis>=6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: needs embedding model download or GPU"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["memlab*"]
