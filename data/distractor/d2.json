@@ -1,0 +1,4182 @@
+{
+ "distractor_id": "d2",
+ "sessions": [
+  {
+   "start": "2026-03-01T21:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 퇴근길에 벚꽃 엄청 폈더라"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "나 벚꽃은 해 질 무렵에 보는 게 제일 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "꽃잎 날리는데 바람 불어서 머리에 막 붙음 ㅋㅋ"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "근데 꽃가루 때문에 코가 좀 간질간질함"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "집 오는 길에 편의점에서 딸기우유 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "나 딸기우유는 편의점 거 중에 그게 제일 맛있음"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "저녁은 계란볶음밥 해먹었어 간단하게"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-03T22:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "뜨개질 시작한 지 좀 됐는데 오늘 목도리 한 단 늘렸어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "지금 회색 실로 뜨고 있어 울 섞인 거"
+    },
+    {
+     "speaker": "user",
+     "text": "겉뜨기 안뜨기 번갈아 하는 고무뜨기 중이야"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "대바늘은 4mm 쓰는데 손에 딱 맞아"
+    },
+    {
+     "speaker": "user",
+     "text": "뜨다 보면 두 시간이 훅 지나가"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "코 하나 빠뜨려서 풀었다 다시 떴어 ㅠㅠ"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 뜨개질하면서 팟캐스트 듣는 거 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-05T21:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "보드게임 카페 다녀왔어 오늘"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "카탄 했는데 나 벽돌 하나도 못 받아서 망함"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 협력 게임보다 경쟁 게임이 더 재밌더라"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "스플렌더 규칙 간단해서 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "주사위 운 진짜 없는 듯 ㅋㅋ"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "음료는 레몬에이드 시켰는데 너무 셨어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "다음엔 다른 거 해보고 싶다"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-07T23:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 아침에 지하철 진짜 사람 많았어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "환승역에서 계단 내려가는데 밀려서 떠밀려 감"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "난 이어폰 끼고 가면 좀 덜 힘들어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "오늘은 재즈 플레이리스트 들었어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "내릴 때 우산 두고 내림 오늘 우산 잃어버림"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "편의점 비닐우산 사서 버티는 중"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "이번 달에만 우산 두 번째 잃어버림 ㅋㅋ"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-09T22:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "홈베이킹 오늘 쿠키 구웠어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "초코칩 쿠키인데 버터를 좀 많이 넣었나봐 퍼졌어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "오븐 170도에 12분 했어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "식으면 바삭해지는 게 매력이야"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 쫀득한 쿠키보다 바삭한 쪽이 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "설탕 줄여볼까 고민 중"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "굽는 냄새가 집에 가득해서 행복했어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-11T23:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "나 고수 진짜 못 먹어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "쌀국수 시켰는데 고수 잔뜩 올려줘서 하나하나 골랐어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "비누 맛이 나서 도저히 안 돼"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "대신 숙주는 엄청 좋아해"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "오늘 점심에 쌀국수 먹었는데 국물은 맛있었어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "양지 들어간 게 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "후식으로 연유커피 마셨어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-13T23:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 러닝 5km 뛰었어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "페이스는 6분 30초 정도 나왔어"
+    },
+    {
+     "speaker": "user",
+     "text": "러닝화 새로 사고 싶은데 발볼이 넓어서 고민"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "저녁 공기 선선하니까 뛰기 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "뛰고 와서 샤워하면 개운해"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "음악은 템포 빠른 거 틀어놓고 뛰어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "끝나고 편의점 이온음료 사 마심"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-15T22:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "책 읽다가 새벽 두 시 넘었어"
+    },
+    {
+     "speaker": "user",
+     "text": "추리소설인데 범인이 누군지 계속 헷갈려"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "난 종이책이 훨씬 좋아 전자책은 눈이 피곤해"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "책 읽을 때 따뜻한 보리차 마시는 편이야"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "책갈피는 영수증 같은 거 아무거나 끼워"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "표지 예쁜 책이면 일단 사게 돼"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "읽고 싶은 책이 쌓여서 책장에 못 넣고 있어"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-17T22:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 냉장고 정리했어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "유통기한 지난 소스가 세 개나 나왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "케첩이 제일 오래된 것 같아"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "그래서 버리고 선반 닦았더니 속이 시원함"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "정리하면서 계란이 남아서 계란말이 했어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 계란말이에 파 넣는 거 좋아해"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "간장 살짝 찍어 먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-19T21:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "온라인 쇼핑 질러버렸어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "수납 바구니랑 양말이랑 머그컵 샀어"
+    },
+    {
+     "speaker": "user",
+     "text": "머그컵이 연한 하늘색이야"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "배송 빨라서 내일 온대"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "장바구니에 넣어둔 게 열 개가 넘어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 오늘은 세 개만 샀어 참았어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "리뷰 사진 보고 사는 편이야"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-21T22:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 장마 시작했나봐 비가 계속 와"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "빗소리 듣는 건 좋은데 빨래가 안 말라"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "제습기 틀어놨어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "신발이 젖어서 양말 갈아 신었어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "비 오는 날엔 부침개 생각나"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "김치부침개 해먹을까 고민 중"
+    },
+    {
+     "speaker": "user",
+     "text": "우산 새로 샀는데 접히는 게 아니라 장우산이야"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-23T20:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "카페 새로 생겼길래 가봤어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "내부가 우드톤이라 따뜻한 느낌이야"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "아인슈페너 시켰는데 크림이 너무 달았어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 커피는 산미 적은 쪽이 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "케이크는 당근케이크 시켰는데 진짜 맛있었어"
+    },
+    {
+     "speaker": "user",
+     "text": "자리 콘센트가 있어서 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "재방문 의사 있음"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-25T19:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "캠핑 영상 보다가 갑자기 가고 싶어졌어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 불멍이 제일 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "텐트 치는 건 좀 귀찮지만 그 뒤가 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "캠핑 가면 라면이 왜 이렇게 맛있을까"
+    },
+    {
+     "speaker": "user",
+     "text": "장비 사고 싶은 건 접이식 의자야"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "랜턴은 따뜻한 색이 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "마시멜로 구워먹는 거 어릴 때부터 좋아했어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-27T19:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "사진 찍는 취미 요즘 다시 시작했어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "폰으로 찍는데 구도 연습 중이야"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "오늘은 골목길 담벼락 찍었어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 흑백 사진이 분위기 있어서 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "하늘 색 예쁜 날은 일단 올려다보게 돼"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "보정은 밝기랑 대비만 살짝 만져"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "사진 정리하다가 용량 꽉 찼다는 알림 떴어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-29T20:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 콘서트 영상 찾아보다가 밤샐 뻔"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 라이브 밴드 사운드가 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "기타 솔로 나오면 소름 돋아"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "앨범은 처음 들을 때보다 세 번째 들을 때가 더 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "요즘 아침마다 같은 노래만 반복해서 들어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "이어폰 한쪽이 자꾸 끊겨서 짜증나"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "무선 이어폰 새로 살까 고민이야"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-31T21:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "저녁에 파스타 해먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "토마토소스에 마늘 듬뿍 넣었어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "면은 8분 삶았는데 약간 덜 익은 게 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 크림파스타보다 토마토가 좋아"
+    },
+    {
+     "speaker": "user",
+     "text": "치즈 갈아서 올리니까 식당 같더라"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "설거지가 제일 귀찮았어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "남은 소스는 냉동해뒀어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-02T19:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 날씨 갑자기 더워졌어"
+    },
+    {
+     "speaker": "user",
+     "text": "반팔 꺼냈는데 아직 좀 이른가 싶었어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "아이스 아메리카노 첫 시즌 개시함"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "에어컨 필터 청소해야 하는데 미루는 중"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 겨울보다 여름이 더 힘들어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "선풍기 먼저 꺼내놨어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "수박 먹고 싶다"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-04T20:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "러닝 하다가 신발끈 풀려서 두 번 멈췄어"
+    },
+    {
+     "speaker": "user",
+     "text": "끈 이중으로 묶었어야 했는데"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "오늘은 4km만 뛰고 마무리"
+    },
+    {
+     "speaker": "user",
+     "text": "강변 쪽 코스가 평평해서 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "바람이 맞바람이라 힘들었어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "뛰는 중에 비둘기 떼 마주쳤어 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "집 와서 단백질 쉐이크 마셨어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-06T20:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "클라이밍 구경하러 갔다 왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "직접 하는 건 아니고 보기만 했어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "벽 올라가는 사람들 보면 팔 힘이 대단해"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "색깔별로 난이도가 다르대"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "나도 해보고 싶긴 한데 손가락 아플 것 같아"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "옆에서 응원하는 분위기가 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "구경하는데도 괜히 손에 땀남"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-08T21:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 점심 김치찌개 먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 돼지고기 많이 든 게 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "밥 한 공기 뚝딱 먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "후식으로 믹스커피 마셨어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "근처 식당이 오천 원 올려서 놀랐어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "물가 진짜 올랐다"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 맛있으면 괜찮아"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-10T20:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "버스 정류장에서 20분 기다렸어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "전광판엔 곧 온다고 해놓고 안 오더라"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "결국 걸어갔는데 오히려 빨랐을지도"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "버스 앱이 자꾸 오차가 있어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 창가 자리 좋아해"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "오늘 기사님이 방송으로 인사해주셔서 기분 좋았음"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "비 안 와서 다행이었어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-12T23:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "보드게임 새로 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "작은 카드게임이야"
+    },
+    {
+     "speaker": "user",
+     "text": "규칙서 읽는 데만 삼십 분 걸림"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "혼자 연습해봤는데 재밌더라"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "카드 일러스트가 귀여워"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "박스가 작아서 가방에 들어가"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "보관 케이스도 따로 주문했어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-14T23:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "뜨개질 목도리 거의 다 떴어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "한 팔 길이쯤 남았어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "마무리 코 막는 게 제일 어렵더라"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "여름인데 목도리 뜨는 게 좀 웃기긴 해"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 손이 심심하지 않아서 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "다음엔 모자 떠보고 싶어"
+    },
+    {
+     "speaker": "user",
+     "text": "털실 가게 구경만 해도 기분 좋아져"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-16T20:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "홈베이킹으로 식빵 도전했어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "발효가 한 시간 반 걸렸어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "반죽이 손에 너무 달라붙어서 고생함"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "오븐에서 부풀어 오르는 거 보고 신났어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "윗면이 좀 탔지만 속은 부드러웠어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 갓 구운 빵에 버터 바르는 게 최고"
+    },
+    {
+     "speaker": "user",
+     "text": "남은 건 냉동했어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-18T21:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 도서관 갔다 왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "에세이 두 권 빌렸어"
+    },
+    {
+     "speaker": "user",
+     "text": "조용한 데서 읽으니까 집중이 잘 돼"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 열람실 창가 자리가 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "대출 기한이 이주라 서둘러야 해"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "빌린 책 냄새가 묘하게 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "근처 분식집에서 떡볶이 먹고 왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-20T22:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "떡볶이는 쌀떡이 좋아 밀떡보다"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "오늘 먹은 건 국물이 좀 많았어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "튀김 찍어먹는 거 사랑해"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "순대는 간 안 먹는 편이야"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "어묵 국물 종이컵에 받아 마시는 게 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "매운 건 중간맛까지만 먹어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "콜라랑 같이 먹으면 완벽"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-22T19:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 대청소 했어"
+    },
+    {
+     "speaker": "user",
+     "text": "창틀 먼지가 엄청 쌓였더라"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "물걸레질 하는데 허리 아팠어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "청소하면서 신나는 노래 틀어놨어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "베개 커버도 빨았어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "건조기 없으니까 햇빛에 말려"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "깨끗한 이불 냄새가 제일 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-24T23:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "옷장 정리하다가 안 입는 옷 한 봉지 나왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "기부함에 넣을까 중고로 팔까 고민"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 검은색 옷이 너무 많아"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "색깔 있는 옷 사볼까 싶기도 해"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "양말 짝 안 맞는 게 다섯 개"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "그냥 버리긴 아까워서 걸레로 쓰려고"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "정리하고 나니 옷걸이가 남아"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-26T19:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 라면 끓였는데 물 조절 실패"
+    },
+    {
+     "speaker": "user",
+     "text": "너무 짰어 ㅠㅠ"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 라면에 계란 풀어 먹는 편이야"
+    },
+    {
+     "speaker": "user",
+     "text": "대파 송송 넣으면 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "면은 꼬들한 게 좋아서 일 분 덜 끓여"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "국물까지 다 먹으면 후회하는데 먹게 돼"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "냉동만두 넣어먹기도 해"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-28T20:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "새로 나온 앨범 들었는데 취향 저격이야"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "베이스 소리가 좋더라"
+    },
+    {
+     "speaker": "user",
+     "text": "가사 보면서 들으니까 더 와닿아"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "플레이리스트에 세 곡 추가했어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 앨범 순서대로 듣는 게 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "셔플로 들으면 흐름이 깨져서 별로야"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "출퇴근길에 반복 재생 중"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-30T19:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 사진 찍으러 공원 갔어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "초록이 막 짙어지는 시기라 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "나뭇잎 사이로 빛 들어오는 거 찍었어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "오리가 연못에 있어서 몇 장 찍었어"
+    },
+    {
+     "speaker": "user",
+     "text": "벤치에 앉아서 샌드위치 먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 야외에서 먹는 샌드위치가 맛있더라"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "돌아오는 길에 아이스크림 사 먹음"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-02T23:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 택배 왔는데 포장이 너무 과해"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "박스 안에 박스가 또 있어 ㅋㅋ"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "에어캡만 한 보따리"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "분리수거하는 데 한참 걸렸어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "산 건 수건 세트랑 샴푸"
+    },
+    {
+     "speaker": "user",
+     "text": "수건이 보들보들해서 만족"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "다음엔 묶음으로 사려고"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-04T21:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "더위 때문에 입맛 없어서 냉면 먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "물냉면 파야 비냉보다"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "식초랑 겨자 넣어서 먹었어"
+    },
+    {
+     "speaker": "user",
+     "text": "육수 얼음 살얼음 있는 거 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "만두 곁들였어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 면 가위로 자르는 거 싫어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "후식으로 수정과 마셨어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-06T22:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 비 오는데 지하철 바닥이 너무 미끄러웠어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "미끄러질 뻔했어"
+    },
+    {
+     "speaker": "user",
+     "text": "사람들 우산 물 떨어지는 게 불편해"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 우산 비닐 씌워주는 기계 좋아해"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "젖은 신발로 하루 종일 있었어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "저녁에 신문지 넣어놨어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "내일은 맑았으면"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-08T23:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "캠핑 의자 하나 질렀어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "접으면 작아져서 가방에 들어가"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "색은 카키색으로 골랐어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "후기 보니 앉았을 때 편하대"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "아직 캠핑은 안 갔지만 장비부터 모으는 중"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "랜턴이랑 컵도 장바구니에 있어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "이게 장비병인가 봐"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-10T20:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 베이킹 소다랑 베이킹 파우더 헷갈렸어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "머핀 구우려고 했는데"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "결국 파우더 쓰는 게 맞더라"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "블루베리 넣었어 냉동 거로"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "컵에 반죽 8부만 채워야 하는데 넘쳤어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 맛은 괜찮았어"
+    },
+    {
+     "speaker": "user",
+     "text": "커피랑 같이 먹으니 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-12T23:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "러닝 앱에서 이번 주 기록 봤는데 총 12km야"
+    },
+    {
+     "speaker": "user",
+     "text": "지난주보다 2km 늘었어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "작은 성취감이 있어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "음악 없이 뛰어보니까 숨소리가 크게 들려"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "땀 많이 나서 수건 필수야"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 아침보다 저녁에 뛰는 게 맞아"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "스트레칭은 항상 까먹어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-15T19:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 책방 들렀는데 분위기 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "작은 독립서점이었어"
+    },
+    {
+     "speaker": "user",
+     "text": "엽서랑 책 한 권 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "시집인데 제목이 예뻐서 골랐어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "주인분이 틀어놓은 음악도 좋았어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 책방 특유의 종이 냄새가 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "다음에 또 가야지"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-17T19:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "아침에 늦잠 자서 허둥지둥"
+    },
+    {
+     "speaker": "user",
+     "text": "세수만 하고 나왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "양말 짝짝이로 신고 나온 건 비밀"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "다행히 버스 바로 와서 탔어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "편의점 삼각김밥으로 아침 때웠어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "참치마요가 제일 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "커피는 못 마셨어 아쉽"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-19T22:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "저녁에 카레 만들었어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "감자 큼직하게 썰어 넣었어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 당근 안 좋아하는데 카레에는 넣어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "순한맛으로 만들었어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "밥이랑 먹고 남은 건 냉장고에 넣었어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "다음 날 먹는 카레가 더 맛있잖아"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "피클 곁들이면 완벽"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-21T21:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 서점에서 만화책 구경했어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "한 권 샀는데 표지가 너무 예뻐서"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "일상물 만화 좋아해"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "잔잔한 이야기가 취향이야"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "그림체가 따뜻하면 일단 호감"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "읽고 나면 마음이 편해져"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "다음 권도 사야 해"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-23T19:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "더워서 밤에 잠을 설쳤어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "열대야인가봐"
+    },
+    {
+     "speaker": "user",
+     "text": "선풍기 타이머 맞춰놓고 잤어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "얼음물 머리맡에 두고 잤어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "새벽에 깨서 물 마셨어"
+    },
+    {
+     "speaker": "user",
+     "text": "아침에 피곤해서 커피 두 잔 마심"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "여름이 빨리 지나갔으면"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-25T19:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "보드게임 모임에서 처음 해본 게임 있었어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "카드 모으는 건데 규칙이 어렵더라"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "두 판 하고 나서야 감 잡았어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 전략 게임은 초반에 약해"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "마지막에 역전해서 이길 뻔했어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "간식으로 과자 사갔는데 인기 많았어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "새우깡이 늘 최고야"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-27T19:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "뜨개질 모자 도안 찾았어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "비니 형태가 간단해 보여"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "실은 네이비색으로 사려고"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "원형바늘이 필요하대"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "게이지 먼저 떠봐야 하는데 귀찮아"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "도안은 영어라서 번역기 돌렸어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "완성하면 사진 찍어야지"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-29T20:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 마트 갔다 왔어"
+    },
+    {
+     "speaker": "user",
+     "text": "세일하는 닭가슴살이랑 두부 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "계란 한 판 사면 며칠 가"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 마트 시식 코너 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "만두 시식하고 결국 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "카트 바퀴가 이상해서 계속 한쪽으로 쏠렸어"
+    },
+    {
+     "speaker": "user",
+     "text": "계산할 때 봉투 안 가져와서 따로 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-31T21:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "아침에 러닝하러 나갔는데 안개 짙었어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "시야가 흐려서 조심조심 뛰었어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "공기가 촉촉해서 숨쉬기는 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "3km만 뛰고 돌아왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "스트레칭하면서 하늘 보니 해가 떠오르더라"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "아침 러닝은 처음 해봤어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "역시 나는 저녁형 같아"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-02T22:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 점심에 돈가스 먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "소스 따로 주는 곳이 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "바삭한 게 생명"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 양배추 샐러드 리필해서 먹어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "밥 양이 적어서 아쉬웠어"
+    },
+    {
+     "speaker": "user",
+     "text": "후식 커피는 안 마셨어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "가게 앞에 줄 서 있었는데 회전율 빨랐어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-04T22:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "새 노래 발견했어 우연히"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "가사 없는 연주곡인데 공부할 때 좋을 것 같아"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "피아노 소리가 맑아"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 비 오는 날 피아노곡 듣는 거 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "이어폰 대신 스피커로 틀었어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "볼륨 작게 해놓으면 잔잔해서 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "잠들기 전 듣는 플리에 넣었어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-06T23:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 핸드폰 케이스 바꿨어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "투명에서 연두색으로"
+    },
+    {
+     "speaker": "user",
+     "text": "색감이 산뜻해서 기분 좋아"
+    },
+    {
+     "speaker": "user",
+     "text": "젤리 케이스라 말랑해"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "온라인에서 오천 원 주고 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "카메라 구멍이 좀 작아서 아쉬워"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 만족해"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-08T20:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "이삼일째 같은 반찬만 먹고 있어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "멸치볶음이랑 김치"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 멸치볶음에 견과류 넣는 거 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "호박볶음도 해볼까"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "새 반찬 만드는 게 귀찮아"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "사 먹을까 고민도 했어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "결국 계란후라이 추가해서 먹음"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-10T21:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 하늘 진짜 파랬어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "구름이 솜사탕 같더라"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "사진 몇 장 찍었는데 폰으로도 예쁘게 나왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "이런 날은 빨래 널기 딱 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "이불도 햇빛에 널었어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "저녁에 걷기 하러 나갔는데 바람도 좋았어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "이런 날씨 오래가면 좋겠다"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-12T22:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "지하철 환승 통로가 너무 길어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "가끔 내가 지하 도시를 걷는 기분"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "걸으면서 라디오 듣는 편이야"
+    },
+    {
+     "speaker": "user",
+     "text": "오늘은 환승하다가 막차 놓친 줄 알았어"
+    },
+    {
+     "speaker": "user",
+     "text": "알고 보니 시간이 남았더라"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 뛰어서 숨이 찼어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "다음엔 여유 있게 나가야지"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-14T19:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "카페에서 책 읽다 왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "창가 자리가 비어 있어서 운 좋았어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "라떼 시켰는데 우유 거품이 부드러웠어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 두 시간쯤 앉아 있다 오는 편이야"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "옆 테이블 대화가 너무 커서 이어폰 꼈어"
+    },
+    {
+     "speaker": "user",
+     "text": "마들렌도 하나 먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "가격이 조금 비싸긴 했어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-16T19:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "홈베이킹 스콘에 도전했어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "버터를 차갑게 해야 한대서 냉동실에 넣어뒀어"
+    },
+    {
+     "speaker": "user",
+     "text": "반죽 너무 치대면 안 된대"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "윗면에 우유 발라서 색이 예쁘게 나왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "잼이랑 같이 먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "딸기잼이 제일 어울려"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "다음엔 얼그레이 스콘 만들어보고 싶어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-18T20:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 캠핑 브이로그 보다가 군침 돌았어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "고기 굽는 장면 보면 못 참아"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 캠핑 가면 목살이 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "쌈 싸서 먹는 게 제일 맛있어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "마지막엔 라면으로 마무리"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "텐트 안에서 비 소리 듣는 거 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "언젠가 나도 해보고 싶다"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-20T22:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "우체국에서 택배 부치고 왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "줄이 길어서 이십 분 기다렸어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "박스 테이프 모자라서 거기서 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "송장 쓰는 게 은근 귀찮아"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 편의점 택배가 편해"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "근처 문구점에서 펜도 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "젤펜 0.38mm가 취향이야"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-22T21:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 커피 원두 갈아서 내려 마셨어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "핸드드립은 아직 서툴러"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "물 온도는 90도 정도로 맞춰"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "향이 집에 퍼지니까 기분 좋더라"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "원두는 고소한 쪽으로 골랐어"
+    },
+    {
+     "speaker": "user",
+     "text": "머그컵이 너무 작아서 더 마시고 싶어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "내일 아침에도 해야지"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-24T20:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "길 가다 거리 공연 봤어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "기타 치고 노래하는 분이었어"
+    },
+    {
+     "speaker": "user",
+     "text": "목소리가 맑아서 한참 서서 들었어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 버스킹 보면 발걸음 멈추게 돼"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "팁 상자에 천 원 넣었어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "끝나고 박수 쳤어"
+    },
+    {
+     "speaker": "user",
+     "text": "괜히 기분 좋은 하루였어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-26T20:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 샤워하다가 샴푸 다 떨어진 거 알았어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "린스로 대충 감았어"
+    },
+    {
+     "speaker": "user",
+     "text": "새 샴푸 주문했어 빨리 오는 곳이야"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "향이 좋은 걸로 골랐어 은은한 시트러스"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 향 강한 건 별로야"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "두피 시원한 박하 타입도 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "택배 기다리는 중"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-28T19:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 밤에 비 온다던데 번개도 쳤어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "창밖으로 번쩍하는 거 구경했어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "천둥소리가 좀 무서웠어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "창문 닫고 이불 덮었어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "비 오는 밤엔 잠이 잘 와"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "아침에 일어나니 개었더라"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "공기가 깨끗해서 좋았어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-30T23:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "클라이밍 영상 또 봤어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "볼더링 완등하는 장면이 짜릿해"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 보기만 해도 심장이 뛰어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "손에 하얀 가루 묻히는 게 멋있어"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "언젠가 체험은 해보고 싶어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "영상 보다가 팔 근육 운동해야겠단 생각했어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "물론 안 하겠지만 ㅋㅋ"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-02T21:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 점심으로 샐러드 먹었어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "닭가슴살 올라간 거"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "드레싱은 참깨가 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "먹고 나니 금방 배고파졌어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "오후에 과자 먹었어 소용없음"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 샐러드에 올리브 빼고 먹어"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 야채 먹었으니 만족"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-04T23:00:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "어제 산 책 읽기 시작했어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "에세이인데 문장이 담백해"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "한 챕터씩 읽는 게 좋더라"
+    },
+    {
+     "speaker": "user",
+     "text": "밑줄 긋는 습관이 있어"
+    },
+    {
+     "speaker": "user",
+     "text": "연필로 긋는 편이야"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "침대에서 읽다가 잠들었어"
+    },
+    {
+     "speaker": "user",
+     "text": "책은 베개 옆에 두고 자"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-06T22:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "빨래하다가 양말 한 짝 또 사라졌어"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "세탁기에 도깨비 사는 듯"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "건조대 뒤쪽에 떨어져 있을지도"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "어디 갔나 한참 찾았어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "결국 못 찾았어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "짝짝이 양말도 신어볼까"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "새 양말 열 켤레 묶음 주문"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-08T20:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 퇴근길에 노을 진짜 예뻤어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "하늘이 분홍이랑 주황으로 물들었어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "사진 찍으려다 폰 배터리 없었어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "보조배터리 챙겨야겠어"
+    },
+    {
+     "speaker": "user",
+     "text": "그냥 눈에 담았어"
+    },
+    {
+     "speaker": "user",
+     "text": "이런 건 기억하고 싶어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "집 앞 벤치에서 잠깐 앉아 있다 들어왔어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-10T22:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "이번 주 장 봐온 거로 밀프렙 했어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "닭가슴살 구워서 소분했어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "밥도 소분해서 얼렸어"
+    },
+    {
+     "speaker": "user",
+     "text": "반찬통이 모자라서 하나 더 샀어"
+    },
+    {
+     "speaker": "character",
+     "text": "오늘도 잘 보냈네"
+    },
+    {
+     "speaker": "user",
+     "text": "유리 용기가 무겁지만 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "냉동실이 가득 찼어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "이렇게 하면 평일이 편해"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-12T21:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 마트에서 수박 샀는데 무거워서 혼났어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "오는 길에 팔 빠지는 줄"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "집에서 잘라 먹었는데 달았어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 씨 없는 수박이 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "냉장고에 넣어놨다 차갑게 먹는 중"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "수박화채도 해볼까"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "더운 날엔 역시 수박"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-14T19:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "새로운 취미로 엽서 쓰기 시작했어"
+    },
+    {
+     "speaker": "user",
+     "text": "그냥 혼자 쓰고 모아두는 거야"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "펜은 파란색 잉크가 좋아"
+    },
+    {
+     "speaker": "user",
+     "text": "글씨 못 써서 천천히 써"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "우표는 안 붙이고 서랍에 넣어"
+    },
+    {
+     "speaker": "user",
+     "text": "편지 쓰는 거 은근 힐링이야"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "문구점 가면 엽서만 한참 봐"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-16T20:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 점심에 편의점 도시락 먹었어"
+    },
+    {
+     "speaker": "user",
+     "text": "제육볶음 도시락이었어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "생각보다 양이 많아서 놀랐어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "전자레인지 돌리는 시간이 길었어"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "국은 컵라면으로 대체"
+    },
+    {
+     "speaker": "character",
+     "text": "귀엽다 ㅋㅋ"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 편의점 신상 보면 일단 사봐"
+    },
+    {
+     "speaker": "user",
+     "text": "이번 신상은 별로였어"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-18T23:25:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "바다 사진 보다가 가고 싶어졌어"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "나는 산보다 바다가 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "파도 소리 듣는 거 힐링이야"
+    },
+    {
+     "speaker": "character",
+     "text": "나도 그런 거 좋아해"
+    },
+    {
+     "speaker": "user",
+     "text": "모래에 발 담그는 건 좋은데 털기 귀찮아"
+    },
+    {
+     "speaker": "character",
+     "text": "푹 쉬어"
+    },
+    {
+     "speaker": "user",
+     "text": "바닷가에서 먹는 컵라면 맛있잖아"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "갈매기 소리도 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "언젠가 여유 생기면 가야지"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-20T20:55:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 헬멧 쓴 사람들 줄지어 자전거 타는 거 봤어"
+    },
+    {
+     "speaker": "character",
+     "text": "와 재밌었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "나도 자전거 타고 싶어졌어"
+    },
+    {
+     "speaker": "character",
+     "text": "맛있었겠다"
+    },
+    {
+     "speaker": "user",
+     "text": "자전거 도로가 잘 돼 있는 동네가 부러워"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "바람 맞으며 타는 느낌 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "어릴 때 넘어져서 무릎 까진 기억이 나"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 자전거는 재밌었어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "빌리는 자전거라도 타볼까"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-22T21:40:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "오늘 보드게임 규칙 영상 보면서 공부했어"
+    },
+    {
+     "speaker": "user",
+     "text": "설명 잘해주는 채널이 있어"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "한 시간짜리 영상을 이배속으로 봤어"
+    },
+    {
+     "speaker": "user",
+     "text": "직접 해보는 게 이해가 빠르긴 해"
+    },
+    {
+     "speaker": "character",
+     "text": "더 얘기해줘"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 미리 알면 편해"
+    },
+    {
+     "speaker": "user",
+     "text": "주사위 굴리는 소리가 좋아"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "토큰 만지작거리는 것도 재미야"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-24T21:10:00+09:00",
+   "messages": [
+    {
+     "speaker": "user",
+     "text": "여름 휴가철이라 거리가 한산해"
+    },
+    {
+     "speaker": "character",
+     "text": "그럴 수 있지"
+    },
+    {
+     "speaker": "user",
+     "text": "버스도 한가해서 좋았어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    },
+    {
+     "speaker": "user",
+     "text": "자리에 앉아서 창밖 구경했어"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "에어컨 너무 세서 가디건 꺼내 입었어"
+    },
+    {
+     "speaker": "character",
+     "text": "좋겠다 ㅎㅎ"
+    },
+    {
+     "speaker": "user",
+     "text": "대중교통은 여름엔 춥고 겨울엔 덥잖아"
+    },
+    {
+     "speaker": "character",
+     "text": "그거 상상만 해도 기분 좋다"
+    },
+    {
+     "speaker": "user",
+     "text": "그래도 쾌적한 게 최고야"
+    },
+    {
+     "speaker": "character",
+     "text": "그랬구나, 수고했어"
+    },
+    {
+     "speaker": "user",
+     "text": "오늘은 평화로운 하루였어"
+    },
+    {
+     "speaker": "character",
+     "text": "오 그렇구나"
+    }
+   ]
+  }
+ ]
+}
