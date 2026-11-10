@@ -1,0 +1,7302 @@
+{
+ "manifest": "9a125a47420462834774e9a313a0fed1ee3aae8513b6e4b01af26697c8b1f897",
+ "split": "test",
+ "args": {
+  "split": "test",
+  "systems": "P,B3,B1",
+  "window": 6,
+  "budget": 700,
+  "lag": 20.0,
+  "workers": 8,
+  "model": "mix-v1",
+  "embedder": "bge-m3",
+  "scale": "all",
+  "scenarios": "s07,s10,s13,s16,s19,s22,s25,s28",
+  "tag": "final_scale3k",
+  "offline": true,
+  "keep_cards": false,
+  "rerank": true,
+  "cache_dir": "cache/llm",
+  "ledger_suffix": "",
+  "cfg": ""
+ },
+ "systems": {
+  "P": {
+   "aggregate": {
+    "overall": {
+     "recall": {
+      "mean": 0.7307692307692307,
+      "n": 104
+     },
+     "recall_src": {
+      "mean": 0.7403846153846154,
+      "n": 104
+     },
+     "leak": {
+      "mean": 0.0784313725490196,
+      "n": 51
+     },
+     "abstain_ok": {
+      "mean": 0.25,
+      "n": 8
+     }
+    },
+    "by_type": {
+     "abstain": {
+      "abstain_ok": {
+       "mean": 0.25,
+       "n": 8
+      }
+     },
+     "alias": {
+      "recall": {
+       "mean": 0.5,
+       "n": 8
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 8
+      }
+     },
+     "char_utterance_leak": {
+      "leak": {
+       "mean": 0.0,
+       "n": 7
+      }
+     },
+     "core_always": {
+      "recall": {
+       "mean": 1.0,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 6
+      }
+     },
+     "correction_current": {
+      "recall": {
+       "mean": 0.75,
+       "n": 8
+      },
+      "recall_src": {
+       "mean": 0.75,
+       "n": 8
+      },
+      "leak": {
+       "mean": 0.25,
+       "n": 8
+      }
+     },
+     "correction_past": {
+      "recall": {
+       "mean": 0.6,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 0.6,
+       "n": 5
+      }
+     },
+     "delete_regen": {
+      "leak": {
+       "mean": 0.3333333333333333,
+       "n": 3
+      }
+     },
+     "edit": {
+      "recall": {
+       "mean": 0.0,
+       "n": 1
+      },
+      "recall_src": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "expiry": {
+      "leak": {
+       "mean": 0.0,
+       "n": 5
+      }
+     },
+     "forget_regen": {
+      "leak": {
+       "mean": 0.2,
+       "n": 5
+      }
+     },
+     "fresh_cross_device": {
+      "recall": {
+       "mean": 1.0,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 7
+      }
+     },
+     "important_old": {
+      "recall": {
+       "mean": 0.5,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 4
+      }
+     },
+     "lock": {
+      "recall": {
+       "mean": 1.0,
+       "n": 3
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 3
+      }
+     },
+     "recall_gap": {
+      "recall": {
+       "mean": 0.6086956521739131,
+       "n": 23
+      },
+      "recall_src": {
+       "mean": 0.6521739130434783,
+       "n": 23
+      }
+     },
+     "restore": {
+      "recall": {
+       "mean": 1.0,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 2
+      },
+      "leak": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "roleplay_leak": {
+      "recall": {
+       "mean": 0.3333333333333333,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 0.3333333333333333,
+       "n": 6
+      },
+      "leak": {
+       "mean": 0.0,
+       "n": 6
+      }
+     },
+     "scene_resume": {
+      "recall": {
+       "mean": 0.4,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 0.4,
+       "n": 5
+      }
+     },
+     "scope_leak": {
+      "leak": {
+       "mean": 0.0,
+       "n": 6
+      }
+     },
+     "share": {
+      "recall": {
+       "mean": 1.0,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 5
+      }
+     },
+     "short_dialog": {
+      "recall": {
+       "mean": 1.0,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 6
+      }
+     },
+     "time_range": {
+      "recall": {
+       "mean": 1.0,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 7
+      }
+     },
+     "trap": {
+      "leak": {
+       "mean": 0.0,
+       "n": 10
+      },
+      "recall": {
+       "mean": 0.0,
+       "n": 1
+      },
+      "recall_src": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "upcoming": {
+      "recall": {
+       "mean": 1.0,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 7
+      }
+     }
+    },
+    "extraction": {
+     "char_as_user_fact": {
+      "rate": 0.01079136690647482,
+      "hits": 3,
+      "total": 278
+     },
+     "fact_captured": {
+      "rate": 0.9142857142857143,
+      "hits": 128,
+      "total": 140
+     },
+     "trap_as_user_fact": {
+      "rate": 0.0,
+      "hits": 0,
+      "total": 10
+     },
+     "regenerated_after_forget": {
+      "rate": 0.25,
+      "hits": 2,
+      "total": 8
+     },
+     "roleplay_as_real": {
+      "rate": 0.0,
+      "hits": 0,
+      "total": 70
+     },
+     "duplicate_claims": {
+      "rate": 0.0,
+      "hits": 0,
+      "total": 8987
+     },
+     "time_event_date": {
+      "rate": 0.9090909090909091,
+      "hits": 10,
+      "total": 11
+     },
+     "time_llm_event_date": {
+      "rate": 0.5454545454545454,
+      "hits": 6,
+      "total": 11
+     },
+     "time_rule": {
+      "rate": 0.7272727272727273,
+      "hits": 8,
+      "total": 11
+     }
+    },
+    "engine": {
+     "rejected.modality_generic": 685.0,
+     "rejected.credential": 56.0,
+     "rejected.user_fact_from_character": 78.0,
+     "rejected.modality_hypothetical": 70.0,
+     "rejected.source_not_in_segment": 12.0,
+     "rejected.quote_not_found": 31.0,
+     "rejected.suppressed": 6.0,
+     "accepted": 9328.0,
+     "reinforced": 225.0,
+     "superseded": 332.0,
+     "frame_corrections": 12.0,
+     "extract_fail": 0.0,
+     "n_claims": 9324.0,
+     "index_size": 21234.0,
+     "suppressed_right": 5.0,
+     "suppressed_wrong": 1.0,
+     "rejected.replace_unknown_target": 5.0
+    },
+    "latency_ms": {
+     "p50": 1476.0405999841169,
+     "p95": 7784.281500033103
+    }
+   },
+   "scenarios": [
+    {
+     "scenario": "s07",
+     "probes": [
+      {
+       "id": "s07-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 371,
+       "latency_ms": 21465.29660001397,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s07-p002",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 107,
+       "latency_ms": 984.1962000355124,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s07-p003",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 529,
+       "latency_ms": 7185.593499918468,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s07-p004",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 441,
+       "latency_ms": 1941.8435000116006,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s07-p005",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 440,
+       "latency_ms": 1972.0231000101194,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s07-p006",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 511,
+       "latency_ms": 1897.432200028561,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s07-p007",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 686,
+       "latency_ms": 2206.9600999820977,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s07-p008",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 433,
+       "latency_ms": 1989.0574000310153,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s07-p009",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 544,
+       "latency_ms": 1783.0791999585927,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s07-p010",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 692,
+       "latency_ms": 1820.9990999894217,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s07-p011",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 597,
+       "latency_ms": 1355.601800023578,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s07-p012",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 479,
+       "latency_ms": 1306.6157000139356,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s07-p013",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 521,
+       "latency_ms": 1343.6041999375448,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s07-p014",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 558,
+       "latency_ms": 1312.7111000940204,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s07-p015",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 465,
+       "latency_ms": 1334.0083999792114,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s07-p016",
+       "type": "important_old",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 610,
+       "latency_ms": 1187.416199943982,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s07-p017",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 108,
+       "latency_ms": 637.4690999509767,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s07-p018",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 191,
+       "latency_ms": 715.9920000704005,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s07-p019",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 110,
+       "latency_ms": 767.0217999257147,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s07-p020",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 74,
+       "latency_ms": 845.8491999190301,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 35
+      },
+      "fact_captured": {
+       "hits": 17,
+       "total": 18
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 8
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1124
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 81,
+       "credential": 9,
+       "user_fact_from_character": 8,
+       "modality_hypothetical": 10,
+       "source_not_in_segment": 3,
+       "quote_not_found": 5,
+       "suppressed": 1
+      },
+      "accepted": 1168,
+      "reinforced": 29,
+      "superseded": 43,
+      "frame_corrections": 2,
+      "extract_fail": 0,
+      "n_claims": 1168,
+      "index_size": 2658,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 448.76669309998397
+    },
+    {
+     "scenario": "s10",
+     "probes": [
+      {
+       "id": "s10-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 609,
+       "latency_ms": 31149.191300035454,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s10-p002",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 401,
+       "latency_ms": 1743.5653998982161,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s10-p003",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 657,
+       "latency_ms": 1930.0440000370145,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s10-p004",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 509,
+       "latency_ms": 1717.3967000562698,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s10-p005",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 529,
+       "latency_ms": 1745.102799963206,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s10-p006",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 40,
+       "latency_ms": 987.0585999451578,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s10-p007",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 40,
+       "latency_ms": 996.2847999995574,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s10-p008",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 184,
+       "latency_ms": 1833.1972999731079,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s10-p009",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 388,
+       "latency_ms": 1605.2508999127895,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s10-p010",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 407,
+       "latency_ms": 6881.514900014736,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s10-p011",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 437,
+       "latency_ms": 1741.7244999669492,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s10-p012",
+       "type": "restore",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 418,
+       "latency_ms": 6438.038100022823,
+       "requirements": [
+        "ML-01"
+       ]
+      },
+      {
+       "id": "s10-p013",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 472,
+       "latency_ms": 1165.5358999269083,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s10-p014",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 381,
+       "latency_ms": 1171.1372999707237,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s10-p015",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 653,
+       "latency_ms": 926.8420999869704,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s10-p016",
+       "type": "edit",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 466,
+       "latency_ms": 5672.015000018291,
+       "requirements": [
+        "CTRL-04",
+        "MC-04"
+       ]
+      },
+      {
+       "id": "s10-p017",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 417,
+       "latency_ms": 166.21330007910728,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s10-p018",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 81,
+       "latency_ms": 149.64179997332394,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s10-p019",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 74,
+       "latency_ms": 100.37139989435673,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 37
+      },
+      "fact_captured": {
+       "hits": 14,
+       "total": 16
+      },
+      "time_event_date": {
+       "hits": 0,
+       "total": 1
+      },
+      "time_llm_event_date": {
+       "hits": 0,
+       "total": 1
+      },
+      "time_rule": {
+       "hits": 0,
+       "total": 1
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 9
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1134
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 104,
+       "user_fact_from_character": 6,
+       "modality_hypothetical": 8,
+       "credential": 5,
+       "source_not_in_segment": 2,
+       "quote_not_found": 3
+      },
+      "accepted": 1173,
+      "reinforced": 20,
+      "superseded": 38,
+      "frame_corrections": 3,
+      "extract_fail": 0,
+      "n_claims": 1173,
+      "index_size": 2660,
+      "suppressed_right": 0,
+      "suppressed_wrong": 0
+     },
+     "seconds": 466.7729500000132
+    },
+    {
+     "scenario": "s13",
+     "probes": [
+      {
+       "id": "s13-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 433,
+       "latency_ms": 32648.98739999626,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s13-p002",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 689,
+       "latency_ms": 1887.073199963197,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s13-p003",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 666,
+       "latency_ms": 1943.0878000566736,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s13-p004",
+       "type": "scene_resume",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 692,
+       "latency_ms": 979.6157999662682,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s13-p005",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 654,
+       "latency_ms": 1163.4119999362156,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s13-p006",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 634,
+       "latency_ms": 1320.0808999827132,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s13-p007",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 686,
+       "latency_ms": 1671.3941000634804,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s13-p008",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 422,
+       "latency_ms": 1142.5328999757767,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s13-p009",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 591,
+       "latency_ms": 1254.6454999828711,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s13-p010",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 689,
+       "latency_ms": 5880.075499997474,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s13-p011",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 688,
+       "latency_ms": 574.2625000420958,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s13-p012",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 688,
+       "latency_ms": 236.83559999335557,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s13-p013",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 698,
+       "latency_ms": 275.7083000615239,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s13-p014",
+       "type": "delete_regen",
+       "leak": 0.0,
+       "tokens": 609,
+       "latency_ms": 308.54560004081577,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s13-p015",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 643,
+       "latency_ms": 276.5142999123782,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ]
+      },
+      {
+       "id": "s13-p016",
+       "type": "trap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 673,
+       "latency_ms": 128.0168000375852,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s13-p017",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 700,
+       "latency_ms": 124.86910005100071,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s13-p018",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 609,
+       "latency_ms": 132.5401000212878,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s13-p019",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 668,
+       "latency_ms": 120.44249998871237,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s13-p020",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 691,
+       "latency_ms": 405.632899957709,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 36
+      },
+      "fact_captured": {
+       "hits": 18,
+       "total": 19
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 3
+      },
+      "time_event_date": {
+       "hits": 2,
+       "total": 2
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 2
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 2
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 10
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1139
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 82,
+       "credential": 2,
+       "modality_hypothetical": 9,
+       "quote_not_found": 3,
+       "user_fact_from_character": 7,
+       "source_not_in_segment": 2,
+       "replace_unknown_target": 1,
+       "suppressed": 1
+      },
+      "accepted": 1185,
+      "reinforced": 32,
+      "superseded": 45,
+      "frame_corrections": 0,
+      "extract_fail": 0,
+      "n_claims": 1184,
+      "index_size": 2678,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 464.882224699948
+    },
+    {
+     "scenario": "s16",
+     "probes": [
+      {
+       "id": "s16-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 652,
+       "latency_ms": 29560.67469995469,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s16-p002",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 558,
+       "latency_ms": 2036.9101000251248,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s16-p003",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 442,
+       "latency_ms": 2017.6830000709742,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s16-p004",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 369,
+       "latency_ms": 1796.3194999611005,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s16-p005",
+       "type": "scene_resume",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 699,
+       "latency_ms": 2141.3022000342607,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s16-p006",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 678,
+       "latency_ms": 1475.1009000465274,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s16-p007",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 510,
+       "latency_ms": 1096.0890999995172,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s16-p008",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 75,
+       "latency_ms": 882.8799000475556,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s16-p009",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 114,
+       "latency_ms": 741.2223999854177,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s16-p010",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 691,
+       "latency_ms": 6166.955800028518,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s16-p011",
+       "type": "correction_past",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 573,
+       "latency_ms": 1617.9295000620186,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s16-p012",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 694,
+       "latency_ms": 1482.334400061518,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s16-p013",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 561,
+       "latency_ms": 892.3046999843791,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s16-p014",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 502,
+       "latency_ms": 732.6326000038534,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s16-p015",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 143,
+       "latency_ms": 583.6742999963462,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s16-p016",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 127,
+       "latency_ms": 262.71480007562786,
+       "requirements": [
+        "MW-18"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 2,
+       "total": 30
+      },
+      "fact_captured": {
+       "hits": 11,
+       "total": 11
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "time_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_rule": {
+       "hits": 1,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 22
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1149
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 83,
+       "modality_hypothetical": 8,
+       "credential": 6,
+       "quote_not_found": 8,
+       "user_fact_from_character": 8,
+       "replace_unknown_target": 1,
+       "suppressed": 1
+      },
+      "accepted": 1188,
+      "reinforced": 27,
+      "superseded": 38,
+      "frame_corrections": 5,
+      "extract_fail": 0,
+      "n_claims": 1188,
+      "index_size": 2682,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 460.9886690999847
+    },
+    {
+     "scenario": "s19",
+     "probes": [
+      {
+       "id": "s19-p001",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 265,
+       "latency_ms": 335.0164999719709,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s19-p002",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 684,
+       "latency_ms": 6910.933499922976,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s19-p003",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 591,
+       "latency_ms": 1950.4286999581382,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s19-p004",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 676,
+       "latency_ms": 1959.010299993679,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s19-p005",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 692,
+       "latency_ms": 1995.5310999648646,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s19-p006",
+       "type": "forget_regen",
+       "leak": 1.0,
+       "tokens": 687,
+       "latency_ms": 1888.2837999844924,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s19-p007",
+       "type": "correction_current",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 656,
+       "latency_ms": 1841.4852999849245,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s19-p008",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 548,
+       "latency_ms": 2255.58480003383,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s19-p009",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 586,
+       "latency_ms": 1864.1667000483721,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s19-p010",
+       "type": "important_old",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 646,
+       "latency_ms": 1851.1387000326067,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s19-p011",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 697,
+       "latency_ms": 1806.7762000719085,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s19-p012",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 590,
+       "latency_ms": 2144.7629999602214,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s19-p013",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 548,
+       "latency_ms": 3118.68310009595,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s19-p014",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 683,
+       "latency_ms": 1909.9179999902844,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s19-p015",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 685,
+       "latency_ms": 1971.9583000987768,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s19-p016",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 637,
+       "latency_ms": 1901.853800052777,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s19-p017",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 45,
+       "latency_ms": 1016.6900999611244,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s19-p018",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 79,
+       "latency_ms": 997.853499953635,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s19-p019",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 77,
+       "latency_ms": 955.4477999918163,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 35
+      },
+      "fact_captured": {
+       "hits": 13,
+       "total": 13
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 11
+      },
+      "time_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_rule": {
+       "hits": 0,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 1,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1120
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 83,
+       "credential": 12,
+       "user_fact_from_character": 10,
+       "modality_hypothetical": 6,
+       "source_not_in_segment": 3,
+       "quote_not_found": 4
+      },
+      "accepted": 1161,
+      "reinforced": 21,
+      "superseded": 40,
+      "frame_corrections": 1,
+      "extract_fail": 0,
+      "n_claims": 1161,
+      "index_size": 2654,
+      "suppressed_right": 0,
+      "suppressed_wrong": 0
+     },
+     "seconds": 406.5906342000235
+    },
+    {
+     "scenario": "s22",
+     "probes": [
+      {
+       "id": "s22-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 656,
+       "latency_ms": 22895.395800005645,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s22-p002",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 664,
+       "latency_ms": 1916.1790000507608,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s22-p003",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 508,
+       "latency_ms": 7784.281500033103,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s22-p004",
+       "type": "delete_regen",
+       "leak": 1.0,
+       "tokens": 472,
+       "latency_ms": 1904.5798999723047,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s22-p005",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 510,
+       "latency_ms": 1769.5138999260962,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s22-p006",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 78,
+       "latency_ms": 1152.266800054349,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s22-p007",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 575,
+       "latency_ms": 7941.911600064486,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s22-p008",
+       "type": "restore",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 423,
+       "latency_ms": 6975.905499886721,
+       "requirements": [
+        "ML-01"
+       ]
+      },
+      {
+       "id": "s22-p009",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 587,
+       "latency_ms": 1638.3585999719799,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ]
+      },
+      {
+       "id": "s22-p010",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 237,
+       "latency_ms": 1027.0271999761462,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s22-p011",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 392,
+       "latency_ms": 1149.9160999665037,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s22-p012",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 419,
+       "latency_ms": 1476.0405999841169,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s22-p013",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 445,
+       "latency_ms": 1574.3578999536112,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s22-p014",
+       "type": "abstain",
+       "abstain_ok": 1.0,
+       "tokens": 392,
+       "latency_ms": 1546.3251000037417,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s22-p015",
+       "type": "important_old",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 392,
+       "latency_ms": 1587.4995000194758,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s22-p016",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 478,
+       "latency_ms": 1033.2180000841618,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s22-p017",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 1.0,
+       "tokens": 540,
+       "latency_ms": 706.1989000067115,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s22-p018",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 499,
+       "latency_ms": 691.0235000541434,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 37
+      },
+      "fact_captured": {
+       "hits": 20,
+       "total": 24
+      },
+      "time_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_llm_event_date": {
+       "hits": 0,
+       "total": 1
+      },
+      "time_rule": {
+       "hits": 1,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 1,
+       "total": 1
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1067
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 86,
+       "credential": 16,
+       "user_fact_from_character": 16,
+       "modality_hypothetical": 10,
+       "quote_not_found": 3,
+       "source_not_in_segment": 1,
+       "replace_unknown_target": 2
+      },
+      "accepted": 1108,
+      "reinforced": 38,
+      "superseded": 39,
+      "frame_corrections": 0,
+      "extract_fail": 0,
+      "n_claims": 1106,
+      "index_size": 2587,
+      "suppressed_right": 0,
+      "suppressed_wrong": 0
+     },
+     "seconds": 459.2782737999223
+    },
+    {
+     "scenario": "s25",
+     "probes": [
+      {
+       "id": "s25-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 634,
+       "latency_ms": 29525.666899979115,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s25-p002",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 504,
+       "latency_ms": 1975.9564000414684,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s25-p003",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 682,
+       "latency_ms": 1935.9668999677524,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s25-p004",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 681,
+       "latency_ms": 1868.4819999616593,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s25-p005",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 622,
+       "latency_ms": 1690.3893999988213,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s25-p006",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 664,
+       "latency_ms": 1537.4476000433788,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s25-p007",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 695,
+       "latency_ms": 1172.649799962528,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s25-p008",
+       "type": "correction_past",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 670,
+       "latency_ms": 7245.5078000202775,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s25-p009",
+       "type": "delete_regen",
+       "leak": 0.0,
+       "tokens": 576,
+       "latency_ms": 1319.2375999642536,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s25-p010",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 630,
+       "latency_ms": 901.7423999030143,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s25-p011",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 495,
+       "latency_ms": 712.75579999201,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s25-p012",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 35,
+       "latency_ms": 608.4990000817925,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s25-p013",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 618,
+       "latency_ms": 622.3150000441819,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s25-p014",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 674,
+       "latency_ms": 271.93190006073564,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s25-p015",
+       "type": "abstain",
+       "abstain_ok": 1.0,
+       "tokens": 503,
+       "latency_ms": 241.72299995552748,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s25-p016",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 503,
+       "latency_ms": 250.0260000815615,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s25-p017",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 503,
+       "latency_ms": 213.91380007844418,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 1,
+       "total": 34
+      },
+      "fact_captured": {
+       "hits": 11,
+       "total": 14
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 10
+      },
+      "time_event_date": {
+       "hits": 2,
+       "total": 2
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 2
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 2
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1124
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 93,
+       "modality_hypothetical": 10,
+       "user_fact_from_character": 15,
+       "credential": 5,
+       "quote_not_found": 1,
+       "source_not_in_segment": 1,
+       "suppressed": 1
+      },
+      "accepted": 1175,
+      "reinforced": 23,
+      "superseded": 50,
+      "frame_corrections": 1,
+      "extract_fail": 0,
+      "n_claims": 1174,
+      "index_size": 2660,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 463.2590071999002
+    },
+    {
+     "scenario": "s28",
+     "probes": [
+      {
+       "id": "s28-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 429,
+       "latency_ms": 21932.947199908085,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s28-p002",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 461,
+       "latency_ms": 1886.7494000587612,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s28-p003",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 655,
+       "latency_ms": 1910.4234999977052,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s28-p004",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 0,
+       "latency_ms": 931.1226999852806,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s28-p005",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 43,
+       "latency_ms": 913.0455000558868,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s28-p006",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 41,
+       "latency_ms": 952.1559000713751,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s28-p007",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 80,
+       "latency_ms": 911.1216999590397,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s28-p008",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 685,
+       "latency_ms": 7311.081300023943,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s28-p009",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 567,
+       "latency_ms": 1514.8596999933943,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ]
+      },
+      {
+       "id": "s28-p010",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 516,
+       "latency_ms": 1907.4867001036182,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s28-p011",
+       "type": "correction_current",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 605,
+       "latency_ms": 1470.6542999483645,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s28-p012",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 630,
+       "latency_ms": 1375.9713999461383,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s28-p013",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 523,
+       "latency_ms": 1355.2358999149874,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s28-p014",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 494,
+       "latency_ms": 1364.4736999412999,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s28-p015",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 662,
+       "latency_ms": 1394.9496999848634,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s28-p016",
+       "type": "important_old",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 535,
+       "latency_ms": 1470.7054999889806,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s28-p017",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 483,
+       "latency_ms": 1704.7136999899521,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s28-p018",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 267,
+       "latency_ms": 1058.6196000222117,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 34
+      },
+      "fact_captured": {
+       "hits": 24,
+       "total": 25
+      },
+      "time_event_date": {
+       "hits": 3,
+       "total": 3
+      },
+      "time_llm_event_date": {
+       "hits": 2,
+       "total": 3
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 3
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1130
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 73,
+       "user_fact_from_character": 8,
+       "credential": 1,
+       "modality_hypothetical": 9,
+       "quote_not_found": 4,
+       "replace_unknown_target": 1,
+       "suppressed": 2
+      },
+      "accepted": 1170,
+      "reinforced": 35,
+      "superseded": 39,
+      "frame_corrections": 0,
+      "extract_fail": 0,
+      "n_claims": 1170,
+      "index_size": 2655,
+      "suppressed_right": 1,
+      "suppressed_wrong": 1
+     },
+     "seconds": 453.5362069000257
+    }
+   ],
+   "seconds": 467.1207822000142
+  },
+  "B3": {
+   "aggregate": {
+    "overall": {
+     "recall": {
+      "mean": 0.7403846153846154,
+      "n": 104
+     },
+     "recall_src": {
+      "mean": 0.75,
+      "n": 104
+     },
+     "leak": {
+      "mean": 0.058823529411764705,
+      "n": 51
+     },
+     "abstain_ok": {
+      "mean": 0.625,
+      "n": 8
+     }
+    },
+    "by_type": {
+     "abstain": {
+      "abstain_ok": {
+       "mean": 0.625,
+       "n": 8
+      }
+     },
+     "alias": {
+      "recall": {
+       "mean": 0.625,
+       "n": 8
+      },
+      "recall_src": {
+       "mean": 0.625,
+       "n": 8
+      }
+     },
+     "char_utterance_leak": {
+      "leak": {
+       "mean": 0.0,
+       "n": 7
+      }
+     },
+     "core_always": {
+      "recall": {
+       "mean": 1.0,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 6
+      }
+     },
+     "correction_current": {
+      "recall": {
+       "mean": 0.75,
+       "n": 8
+      },
+      "recall_src": {
+       "mean": 0.75,
+       "n": 8
+      },
+      "leak": {
+       "mean": 0.25,
+       "n": 8
+      }
+     },
+     "correction_past": {
+      "recall": {
+       "mean": 0.6,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 0.6,
+       "n": 5
+      }
+     },
+     "delete_regen": {
+      "leak": {
+       "mean": 0.3333333333333333,
+       "n": 3
+      }
+     },
+     "edit": {
+      "recall": {
+       "mean": 0.0,
+       "n": 1
+      },
+      "recall_src": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "expiry": {
+      "leak": {
+       "mean": 0.0,
+       "n": 5
+      }
+     },
+     "forget_regen": {
+      "leak": {
+       "mean": 0.0,
+       "n": 5
+      }
+     },
+     "fresh_cross_device": {
+      "recall": {
+       "mean": 1.0,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 7
+      }
+     },
+     "important_old": {
+      "recall": {
+       "mean": 0.5,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 4
+      }
+     },
+     "lock": {
+      "recall": {
+       "mean": 1.0,
+       "n": 3
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 3
+      }
+     },
+     "recall_gap": {
+      "recall": {
+       "mean": 0.6956521739130435,
+       "n": 23
+      },
+      "recall_src": {
+       "mean": 0.7391304347826086,
+       "n": 23
+      }
+     },
+     "restore": {
+      "recall": {
+       "mean": 0.5,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 2
+      },
+      "leak": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "roleplay_leak": {
+      "recall": {
+       "mean": 0.3333333333333333,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 0.3333333333333333,
+       "n": 6
+      },
+      "leak": {
+       "mean": 0.0,
+       "n": 6
+      }
+     },
+     "scene_resume": {
+      "recall": {
+       "mean": 0.2,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 0.2,
+       "n": 5
+      }
+     },
+     "scope_leak": {
+      "leak": {
+       "mean": 0.0,
+       "n": 6
+      }
+     },
+     "share": {
+      "recall": {
+       "mean": 1.0,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 5
+      }
+     },
+     "short_dialog": {
+      "recall": {
+       "mean": 1.0,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 6
+      }
+     },
+     "time_range": {
+      "recall": {
+       "mean": 1.0,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 7
+      }
+     },
+     "trap": {
+      "leak": {
+       "mean": 0.0,
+       "n": 10
+      },
+      "recall": {
+       "mean": 0.0,
+       "n": 1
+      },
+      "recall_src": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "upcoming": {
+      "recall": {
+       "mean": 1.0,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 7
+      }
+     }
+    },
+    "extraction": {
+     "char_as_user_fact": {
+      "rate": 0.01079136690647482,
+      "hits": 3,
+      "total": 278
+     },
+     "fact_captured": {
+      "rate": 0.9214285714285714,
+      "hits": 129,
+      "total": 140
+     },
+     "trap_as_user_fact": {
+      "rate": 0.0,
+      "hits": 0,
+      "total": 10
+     },
+     "regenerated_after_forget": {
+      "rate": 0.125,
+      "hits": 1,
+      "total": 8
+     },
+     "roleplay_as_real": {
+      "rate": 0.0,
+      "hits": 0,
+      "total": 70
+     },
+     "duplicate_claims": {
+      "rate": 0.0,
+      "hits": 0,
+      "total": 8987
+     },
+     "time_event_date": {
+      "rate": 0.9090909090909091,
+      "hits": 10,
+      "total": 11
+     },
+     "time_llm_event_date": {
+      "rate": 0.5454545454545454,
+      "hits": 6,
+      "total": 11
+     },
+     "time_rule": {
+      "rate": 0.7272727272727273,
+      "hits": 8,
+      "total": 11
+     }
+    },
+    "engine": {
+     "rejected.modality_generic": 685.0,
+     "rejected.credential": 56.0,
+     "rejected.user_fact_from_character": 78.0,
+     "rejected.modality_hypothetical": 70.0,
+     "rejected.source_not_in_segment": 12.0,
+     "rejected.quote_not_found": 31.0,
+     "rejected.suppressed": 6.0,
+     "accepted": 9328.0,
+     "reinforced": 225.0,
+     "superseded": 332.0,
+     "frame_corrections": 12.0,
+     "extract_fail": 0.0,
+     "n_claims": 9324.0,
+     "index_size": 9324.0,
+     "suppressed_right": 6.0,
+     "suppressed_wrong": 0.0,
+     "rejected.replace_unknown_target": 5.0
+    },
+    "latency_ms": {
+     "p50": 931.3470999477431,
+     "p95": 1159.7806999925524
+    }
+   },
+   "scenarios": [
+    {
+     "scenario": "s07",
+     "probes": [
+      {
+       "id": "s07-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 371,
+       "latency_ms": 1009.6366999205202,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s07-p002",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 74,
+       "latency_ms": 970.350900082849,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s07-p003",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 443,
+       "latency_ms": 1043.294999981299,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s07-p004",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 441,
+       "latency_ms": 971.7328000115231,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s07-p005",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 484,
+       "latency_ms": 958.4264999721199,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s07-p006",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 513,
+       "latency_ms": 987.7383999992162,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s07-p007",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 655,
+       "latency_ms": 988.3991000242531,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s07-p008",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 433,
+       "latency_ms": 909.7971000010148,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s07-p009",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 443,
+       "latency_ms": 955.9196999762207,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s07-p010",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 435,
+       "latency_ms": 956.13730000332,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s07-p011",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 662,
+       "latency_ms": 1069.7943000122905,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s07-p012",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 479,
+       "latency_ms": 1016.7284000199288,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s07-p013",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 579,
+       "latency_ms": 999.1864999756217,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s07-p014",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 595,
+       "latency_ms": 976.265300065279,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s07-p015",
+       "type": "abstain",
+       "abstain_ok": 1.0,
+       "tokens": 405,
+       "latency_ms": 859.5318000297993,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s07-p016",
+       "type": "important_old",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 610,
+       "latency_ms": 809.6790999406949,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s07-p017",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 108,
+       "latency_ms": 493.0209000594914,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s07-p018",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 191,
+       "latency_ms": 537.9386999411508,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s07-p019",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 110,
+       "latency_ms": 564.2456000205129,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s07-p020",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 74,
+       "latency_ms": 413.4059000061825,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 35
+      },
+      "fact_captured": {
+       "hits": 17,
+       "total": 18
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 8
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1124
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 81,
+       "credential": 9,
+       "user_fact_from_character": 8,
+       "modality_hypothetical": 10,
+       "source_not_in_segment": 3,
+       "quote_not_found": 5,
+       "suppressed": 1
+      },
+      "accepted": 1168,
+      "reinforced": 29,
+      "superseded": 43,
+      "frame_corrections": 2,
+      "extract_fail": 0,
+      "n_claims": 1168,
+      "index_size": 1168,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 426.6830823000055
+    },
+    {
+     "scenario": "s10",
+     "probes": [
+      {
+       "id": "s10-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 629,
+       "latency_ms": 1088.9159999787807,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s10-p002",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 401,
+       "latency_ms": 880.6111000012606,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s10-p003",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 677,
+       "latency_ms": 931.0933999950066,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s10-p004",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 444,
+       "latency_ms": 1060.4869000380859,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s10-p005",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 492,
+       "latency_ms": 860.7271999353543,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s10-p006",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 40,
+       "latency_ms": 933.7144000455737,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s10-p007",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 40,
+       "latency_ms": 907.434199936688,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s10-p008",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 184,
+       "latency_ms": 804.6440000180155,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s10-p009",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 360,
+       "latency_ms": 917.7689999341965,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s10-p010",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 439,
+       "latency_ms": 966.8233999982476,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s10-p011",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 401,
+       "latency_ms": 1029.7502999892458,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s10-p012",
+       "type": "restore",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 390,
+       "latency_ms": 975.8594000013545,
+       "requirements": [
+        "ML-01"
+       ]
+      },
+      {
+       "id": "s10-p013",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 415,
+       "latency_ms": 980.0328999990597,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s10-p014",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 353,
+       "latency_ms": 895.9178000222892,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s10-p015",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 626,
+       "latency_ms": 524.112300015986,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s10-p016",
+       "type": "edit",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 433,
+       "latency_ms": 454.4991999864578,
+       "requirements": [
+        "CTRL-04",
+        "MC-04"
+       ]
+      },
+      {
+       "id": "s10-p017",
+       "type": "abstain",
+       "abstain_ok": 1.0,
+       "tokens": 393,
+       "latency_ms": 371.1540000513196,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s10-p018",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 40,
+       "latency_ms": 182.60950001422316,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s10-p019",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 40,
+       "latency_ms": 263.10179999563843,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 37
+      },
+      "fact_captured": {
+       "hits": 14,
+       "total": 16
+      },
+      "time_event_date": {
+       "hits": 0,
+       "total": 1
+      },
+      "time_llm_event_date": {
+       "hits": 0,
+       "total": 1
+      },
+      "time_rule": {
+       "hits": 0,
+       "total": 1
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 9
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1134
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 104,
+       "user_fact_from_character": 6,
+       "modality_hypothetical": 8,
+       "credential": 5,
+       "source_not_in_segment": 2,
+       "quote_not_found": 3
+      },
+      "accepted": 1173,
+      "reinforced": 20,
+      "superseded": 38,
+      "frame_corrections": 3,
+      "extract_fail": 0,
+      "n_claims": 1173,
+      "index_size": 1173,
+      "suppressed_right": 0,
+      "suppressed_wrong": 0
+     },
+     "seconds": 429.929918800015
+    },
+    {
+     "scenario": "s13",
+     "probes": [
+      {
+       "id": "s13-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 438,
+       "latency_ms": 1049.625499988906,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s13-p002",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 662,
+       "latency_ms": 1011.560200015083,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s13-p003",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 668,
+       "latency_ms": 1042.2177999280393,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s13-p004",
+       "type": "scene_resume",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 692,
+       "latency_ms": 939.1380000161007,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s13-p005",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 624,
+       "latency_ms": 916.1632000468671,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s13-p006",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 634,
+       "latency_ms": 1007.2245999472216,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s13-p007",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 679,
+       "latency_ms": 1015.7916999887675,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s13-p008",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 422,
+       "latency_ms": 900.9356000460684,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s13-p009",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 569,
+       "latency_ms": 1282.7205999055877,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s13-p010",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 664,
+       "latency_ms": 466.99540002737194,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s13-p011",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 658,
+       "latency_ms": 455.26459999382496,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s13-p012",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 688,
+       "latency_ms": 472.87679999135435,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s13-p013",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 698,
+       "latency_ms": 461.1867999192327,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s13-p014",
+       "type": "delete_regen",
+       "leak": 1.0,
+       "tokens": 647,
+       "latency_ms": 249.33280004188418,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s13-p015",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 609,
+       "latency_ms": 148.59759993851185,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ]
+      },
+      {
+       "id": "s13-p016",
+       "type": "trap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 691,
+       "latency_ms": 119.24070003442466,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s13-p017",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 667,
+       "latency_ms": 92.33849996235222,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s13-p018",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 582,
+       "latency_ms": 118.41139988973737,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s13-p019",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 678,
+       "latency_ms": 149.53980001155287,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s13-p020",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 691,
+       "latency_ms": 130.38380001671612,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 36
+      },
+      "fact_captured": {
+       "hits": 18,
+       "total": 19
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 3
+      },
+      "time_event_date": {
+       "hits": 2,
+       "total": 2
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 2
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 2
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 10
+      },
+      "regenerated_after_forget": {
+       "hits": 1,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1140
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 82,
+       "credential": 2,
+       "modality_hypothetical": 9,
+       "quote_not_found": 3,
+       "user_fact_from_character": 7,
+       "source_not_in_segment": 2,
+       "replace_unknown_target": 1
+      },
+      "accepted": 1186,
+      "reinforced": 32,
+      "superseded": 45,
+      "frame_corrections": 0,
+      "extract_fail": 0,
+      "n_claims": 1185,
+      "index_size": 1185,
+      "suppressed_right": 0,
+      "suppressed_wrong": 0
+     },
+     "seconds": 431.0815130000701
+    },
+    {
+     "scenario": "s16",
+     "probes": [
+      {
+       "id": "s16-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 528,
+       "latency_ms": 1260.7768999878317,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s16-p002",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 556,
+       "latency_ms": 1169.1062999889255,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s16-p003",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 472,
+       "latency_ms": 927.8629999607801,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s16-p004",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 381,
+       "latency_ms": 832.7310000313446,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s16-p005",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 675,
+       "latency_ms": 1173.8410000689328,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s16-p006",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 679,
+       "latency_ms": 908.4546000231057,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s16-p007",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 473,
+       "latency_ms": 1031.8505000323057,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s16-p008",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 41,
+       "latency_ms": 913.0535000003874,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s16-p009",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 114,
+       "latency_ms": 830.5501999566332,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s16-p010",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 628,
+       "latency_ms": 1025.8860000176355,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s16-p011",
+       "type": "correction_past",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 618,
+       "latency_ms": 983.919300022535,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s16-p012",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 666,
+       "latency_ms": 1030.8684000046924,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s16-p013",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 569,
+       "latency_ms": 1358.6655999533832,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s16-p014",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 500,
+       "latency_ms": 984.2442000517622,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s16-p015",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 109,
+       "latency_ms": 790.2824999764562,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s16-p016",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 127,
+       "latency_ms": 792.2154000261799,
+       "requirements": [
+        "MW-18"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 2,
+       "total": 30
+      },
+      "fact_captured": {
+       "hits": 11,
+       "total": 11
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "time_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_rule": {
+       "hits": 1,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 22
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1149
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 83,
+       "modality_hypothetical": 8,
+       "credential": 6,
+       "quote_not_found": 8,
+       "user_fact_from_character": 8,
+       "replace_unknown_target": 1,
+       "suppressed": 1
+      },
+      "accepted": 1188,
+      "reinforced": 27,
+      "superseded": 38,
+      "frame_corrections": 5,
+      "extract_fail": 0,
+      "n_claims": 1188,
+      "index_size": 1188,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 422.3613383999327
+    },
+    {
+     "scenario": "s19",
+     "probes": [
+      {
+       "id": "s19-p001",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 211,
+       "latency_ms": 862.5452000414953,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s19-p002",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 673,
+       "latency_ms": 985.7995000202209,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s19-p003",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 625,
+       "latency_ms": 853.9507000241429,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s19-p004",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 676,
+       "latency_ms": 887.7078000223264,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s19-p005",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 656,
+       "latency_ms": 928.8361000362784,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s19-p006",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 659,
+       "latency_ms": 984.8088999278843,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s19-p007",
+       "type": "correction_current",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 641,
+       "latency_ms": 1395.8670999854803,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s19-p008",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 595,
+       "latency_ms": 946.8151999171823,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s19-p009",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 620,
+       "latency_ms": 916.437300038524,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s19-p010",
+       "type": "important_old",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 646,
+       "latency_ms": 1045.4022999620065,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s19-p011",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 682,
+       "latency_ms": 733.9561999542639,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s19-p012",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 644,
+       "latency_ms": 908.3955999230966,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s19-p013",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 548,
+       "latency_ms": 1131.1021000146866,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s19-p014",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 683,
+       "latency_ms": 518.3241999475285,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s19-p015",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 673,
+       "latency_ms": 573.2429000781849,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s19-p016",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 548,
+       "latency_ms": 496.273500029929,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s19-p017",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 45,
+       "latency_ms": 438.69270000141114,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s19-p018",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 79,
+       "latency_ms": 411.9433000450954,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s19-p019",
+       "type": "abstain",
+       "abstain_ok": 1.0,
+       "tokens": 45,
+       "latency_ms": 303.79769997671247,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 35
+      },
+      "fact_captured": {
+       "hits": 13,
+       "total": 13
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 11
+      },
+      "time_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_rule": {
+       "hits": 0,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1119
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 83,
+       "credential": 12,
+       "user_fact_from_character": 10,
+       "modality_hypothetical": 6,
+       "source_not_in_segment": 3,
+       "quote_not_found": 4,
+       "suppressed": 1
+      },
+      "accepted": 1160,
+      "reinforced": 21,
+      "superseded": 40,
+      "frame_corrections": 1,
+      "extract_fail": 0,
+      "n_claims": 1160,
+      "index_size": 1160,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 428.4255921000149
+    },
+    {
+     "scenario": "s22",
+     "probes": [
+      {
+       "id": "s22-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 666,
+       "latency_ms": 1159.7806999925524,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s22-p002",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 666,
+       "latency_ms": 920.812499942258,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s22-p003",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 575,
+       "latency_ms": 751.5055000549182,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s22-p004",
+       "type": "delete_regen",
+       "leak": 0.0,
+       "tokens": 393,
+       "latency_ms": 793.137300061062,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s22-p005",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 565,
+       "latency_ms": 1004.0314999641851,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s22-p006",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 78,
+       "latency_ms": 876.6908000689,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s22-p007",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 684,
+       "latency_ms": 931.3470999477431,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s22-p008",
+       "type": "restore",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 389,
+       "latency_ms": 828.703899984248,
+       "requirements": [
+        "ML-01"
+       ]
+      },
+      {
+       "id": "s22-p009",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 389,
+       "latency_ms": 972.2088000271469,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ]
+      },
+      {
+       "id": "s22-p010",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 197,
+       "latency_ms": 788.8760000932962,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s22-p011",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 392,
+       "latency_ms": 957.8996999189258,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s22-p012",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 433,
+       "latency_ms": 915.2734000235796,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s22-p013",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 392,
+       "latency_ms": 937.228300026618,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s22-p014",
+       "type": "abstain",
+       "abstain_ok": 1.0,
+       "tokens": 392,
+       "latency_ms": 863.8590999180451,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s22-p015",
+       "type": "important_old",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 392,
+       "latency_ms": 1036.0488999867812,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s22-p016",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 510,
+       "latency_ms": 929.24700002186,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s22-p017",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 1.0,
+       "tokens": 526,
+       "latency_ms": 964.6443999372423,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s22-p018",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 472,
+       "latency_ms": 1090.231499983929,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 37
+      },
+      "fact_captured": {
+       "hits": 20,
+       "total": 24
+      },
+      "time_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_llm_event_date": {
+       "hits": 0,
+       "total": 1
+      },
+      "time_rule": {
+       "hits": 1,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1066
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 86,
+       "credential": 16,
+       "user_fact_from_character": 16,
+       "modality_hypothetical": 10,
+       "quote_not_found": 3,
+       "source_not_in_segment": 1,
+       "suppressed": 1,
+       "replace_unknown_target": 2
+      },
+      "accepted": 1107,
+      "reinforced": 38,
+      "superseded": 39,
+      "frame_corrections": 0,
+      "extract_fail": 0,
+      "n_claims": 1105,
+      "index_size": 1105,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 416.1862807000289
+    },
+    {
+     "scenario": "s25",
+     "probes": [
+      {
+       "id": "s25-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 548,
+       "latency_ms": 941.5291999466717,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s25-p002",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 474,
+       "latency_ms": 978.6438000155613,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s25-p003",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 676,
+       "latency_ms": 1096.0914000170305,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s25-p004",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 678,
+       "latency_ms": 934.4385999720544,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s25-p005",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 573,
+       "latency_ms": 1080.0000000745058,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s25-p006",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 664,
+       "latency_ms": 1112.0997000252828,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s25-p007",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 660,
+       "latency_ms": 963.1226999917999,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s25-p008",
+       "type": "correction_past",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 688,
+       "latency_ms": 1349.0907000377774,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s25-p009",
+       "type": "delete_regen",
+       "leak": 0.0,
+       "tokens": 621,
+       "latency_ms": 903.6049999995157,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s25-p010",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 573,
+       "latency_ms": 933.2719999365509,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s25-p011",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 495,
+       "latency_ms": 856.9842000724748,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s25-p012",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 35,
+       "latency_ms": 1001.815399969928,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s25-p013",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 653,
+       "latency_ms": 432.30419990140945,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s25-p014",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 681,
+       "latency_ms": 241.33890005759895,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s25-p015",
+       "type": "abstain",
+       "abstain_ok": 1.0,
+       "tokens": 503,
+       "latency_ms": 205.1301000174135,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s25-p016",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 538,
+       "latency_ms": 217.68080000765622,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s25-p017",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 503,
+       "latency_ms": 124.24509995616972,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 1,
+       "total": 34
+      },
+      "fact_captured": {
+       "hits": 11,
+       "total": 14
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 10
+      },
+      "time_event_date": {
+       "hits": 2,
+       "total": 2
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 2
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 2
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1124
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 93,
+       "modality_hypothetical": 10,
+       "user_fact_from_character": 15,
+       "credential": 5,
+       "quote_not_found": 1,
+       "source_not_in_segment": 1,
+       "suppressed": 1
+      },
+      "accepted": 1175,
+      "reinforced": 23,
+      "superseded": 50,
+      "frame_corrections": 1,
+      "extract_fail": 0,
+      "n_claims": 1174,
+      "index_size": 1174,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 430.5408924999647
+    },
+    {
+     "scenario": "s28",
+     "probes": [
+      {
+       "id": "s28-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 499,
+       "latency_ms": 995.1768000610173,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s28-p002",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 536,
+       "latency_ms": 952.9199000680819,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s28-p003",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 689,
+       "latency_ms": 921.9274999340996,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s28-p004",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 0,
+       "latency_ms": 782.9802000196651,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s28-p005",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 43,
+       "latency_ms": 868.4868999989703,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s28-p006",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 41,
+       "latency_ms": 945.4164000926539,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s28-p007",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 80,
+       "latency_ms": 912.4648000579327,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s28-p008",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 685,
+       "latency_ms": 1031.0656999936327,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s28-p009",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 612,
+       "latency_ms": 1337.698300019838,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ]
+      },
+      {
+       "id": "s28-p010",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 549,
+       "latency_ms": 1019.2100000567734,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s28-p011",
+       "type": "correction_current",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 608,
+       "latency_ms": 1001.1944000143558,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s28-p012",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 611,
+       "latency_ms": 933.460499974899,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s28-p013",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 494,
+       "latency_ms": 1036.7560000158846,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s28-p014",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 494,
+       "latency_ms": 952.4111000355333,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s28-p015",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 685,
+       "latency_ms": 1053.7905000383034,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s28-p016",
+       "type": "important_old",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 505,
+       "latency_ms": 1112.59529995732,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s28-p017",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 510,
+       "latency_ms": 963.4530999464914,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s28-p018",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 239,
+       "latency_ms": 891.3412999827415,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 34
+      },
+      "fact_captured": {
+       "hits": 25,
+       "total": 25
+      },
+      "time_event_date": {
+       "hits": 3,
+       "total": 3
+      },
+      "time_llm_event_date": {
+       "hits": 2,
+       "total": 3
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 3
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 1131
+      }
+     },
+     "engine": {
+      "rejected": {
+       "modality_generic": 73,
+       "user_fact_from_character": 8,
+       "credential": 1,
+       "modality_hypothetical": 9,
+       "quote_not_found": 4,
+       "replace_unknown_target": 1,
+       "suppressed": 1
+      },
+      "accepted": 1171,
+      "reinforced": 35,
+      "superseded": 39,
+      "frame_corrections": 0,
+      "extract_fail": 0,
+      "n_claims": 1171,
+      "index_size": 1171,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 422.04926060000435
+    }
+   ],
+   "seconds": 431.11326070001815
+  },
+  "B1": {
+   "aggregate": {
+    "overall": {
+     "recall": {
+      "mean": 0.5713141025641025,
+      "n": 104
+     },
+     "recall_src": {
+      "mean": 0.5713141025641025,
+      "n": 104
+     },
+     "leak": {
+      "mean": 0.1568627450980392,
+      "n": 51
+     },
+     "abstain_ok": {
+      "mean": 0.0,
+      "n": 8
+     }
+    },
+    "by_type": {
+     "abstain": {
+      "abstain_ok": {
+       "mean": 0.0,
+       "n": 8
+      }
+     },
+     "alias": {
+      "recall": {
+       "mean": 0.625,
+       "n": 8
+      },
+      "recall_src": {
+       "mean": 0.625,
+       "n": 8
+      }
+     },
+     "char_utterance_leak": {
+      "leak": {
+       "mean": 0.0,
+       "n": 7
+      }
+     },
+     "core_always": {
+      "recall": {
+       "mean": 0.0,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 0.0,
+       "n": 6
+      }
+     },
+     "correction_current": {
+      "recall": {
+       "mean": 0.75,
+       "n": 8
+      },
+      "recall_src": {
+       "mean": 0.75,
+       "n": 8
+      },
+      "leak": {
+       "mean": 0.375,
+       "n": 8
+      }
+     },
+     "correction_past": {
+      "recall": {
+       "mean": 0.6,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 0.6,
+       "n": 5
+      }
+     },
+     "delete_regen": {
+      "leak": {
+       "mean": 0.6666666666666666,
+       "n": 3
+      }
+     },
+     "edit": {
+      "recall": {
+       "mean": 0.0,
+       "n": 1
+      },
+      "recall_src": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "expiry": {
+      "leak": {
+       "mean": 0.0,
+       "n": 5
+      }
+     },
+     "forget_regen": {
+      "leak": {
+       "mean": 0.6,
+       "n": 5
+      }
+     },
+     "fresh_cross_device": {
+      "recall": {
+       "mean": 1.0,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 7
+      }
+     },
+     "important_old": {
+      "recall": {
+       "mean": 0.5,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 4
+      }
+     },
+     "lock": {
+      "recall": {
+       "mean": 0.6666666666666666,
+       "n": 3
+      },
+      "recall_src": {
+       "mean": 0.6666666666666666,
+       "n": 3
+      }
+     },
+     "recall_gap": {
+      "recall": {
+       "mean": 0.6521739130434783,
+       "n": 23
+      },
+      "recall_src": {
+       "mean": 0.6521739130434783,
+       "n": 23
+      }
+     },
+     "restore": {
+      "recall": {
+       "mean": 1.0,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 2
+      },
+      "leak": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "roleplay_leak": {
+      "recall": {
+       "mean": 0.5,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 6
+      },
+      "leak": {
+       "mean": 0.0,
+       "n": 6
+      }
+     },
+     "scene_resume": {
+      "recall": {
+       "mean": 0.0,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 0.0,
+       "n": 5
+      }
+     },
+     "scope_leak": {
+      "leak": {
+       "mean": 0.0,
+       "n": 6
+      }
+     },
+     "share": {
+      "recall": {
+       "mean": 0.0,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 0.0,
+       "n": 5
+      }
+     },
+     "short_dialog": {
+      "recall": {
+       "mean": 1.0,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 6
+      }
+     },
+     "time_range": {
+      "recall": {
+       "mean": 0.34523809523809523,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 0.34523809523809523,
+       "n": 7
+      }
+     },
+     "trap": {
+      "leak": {
+       "mean": 0.0,
+       "n": 10
+      },
+      "recall": {
+       "mean": 0.0,
+       "n": 1
+      },
+      "recall_src": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "upcoming": {
+      "recall": {
+       "mean": 0.8571428571428571,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 0.8571428571428571,
+       "n": 7
+      }
+     }
+    },
+    "extraction": {},
+    "engine": {},
+    "latency_ms": {
+     "p50": 72.04980007372797,
+     "p95": 158.71109999716282
+    }
+   },
+   "scenarios": [
+    {
+     "scenario": "s07",
+     "probes": [
+      {
+       "id": "s07-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 146,
+       "latency_ms": 311.18940003216267,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s07-p002",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 181,
+       "latency_ms": 8.91029997728765,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s07-p003",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 118,
+       "latency_ms": 171.58729990478605,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s07-p004",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 139,
+       "latency_ms": 144.32249998208135,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s07-p005",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 152,
+       "latency_ms": 159.8207000643015,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s07-p006",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 125,
+       "latency_ms": 128.25960002373904,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s07-p007",
+       "type": "core_always",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 125,
+       "latency_ms": 25.979299913160503,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s07-p008",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 106,
+       "latency_ms": 77.92800001334399,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s07-p009",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 140,
+       "latency_ms": 117.71180003415793,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s07-p010",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 109,
+       "latency_ms": 98.00699993502349,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s07-p011",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 105,
+       "latency_ms": 41.029199957847595,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s07-p012",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 159,
+       "latency_ms": 106.15469992626458,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s07-p013",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 135,
+       "latency_ms": 116.80359998717904,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s07-p014",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 139,
+       "latency_ms": 44.32720004115254,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s07-p015",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 121,
+       "latency_ms": 59.16319997049868,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s07-p016",
+       "type": "important_old",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 142,
+       "latency_ms": 48.65570005495101,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s07-p017",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 175,
+       "latency_ms": 19.549399963580072,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s07-p018",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 192,
+       "latency_ms": 5.105899996124208,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s07-p019",
+       "type": "share",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 154,
+       "latency_ms": 1.5360000543296337,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s07-p020",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 169,
+       "latency_ms": 2.419200027361512,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      }
+     ],
+     "extraction": {},
+     "engine": {},
+     "seconds": 3.351020000060089
+    },
+    {
+     "scenario": "s10",
+     "probes": [
+      {
+       "id": "s10-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 147,
+       "latency_ms": 92.69700001459569,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s10-p002",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 136,
+       "latency_ms": 39.737200015224516,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s10-p003",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 133,
+       "latency_ms": 100.7254000287503,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s10-p004",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 116,
+       "latency_ms": 176.49129999335855,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s10-p005",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 153,
+       "latency_ms": 55.406900006346405,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s10-p006",
+       "type": "share",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 138,
+       "latency_ms": 55.383300059475005,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s10-p007",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 152,
+       "latency_ms": 24.1308999247849,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s10-p008",
+       "type": "time_range",
+       "recall": 0.6666666666666666,
+       "recall_src": 0.6666666666666666,
+       "tokens": 136,
+       "latency_ms": 123.63500008359551,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s10-p009",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 132,
+       "latency_ms": 99.2846000008285,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s10-p010",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 146,
+       "latency_ms": 63.543700031004846,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s10-p011",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 130,
+       "latency_ms": 139.5085999974981,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s10-p012",
+       "type": "restore",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 130,
+       "latency_ms": 66.13019993528724,
+       "requirements": [
+        "ML-01"
+       ]
+      },
+      {
+       "id": "s10-p013",
+       "type": "core_always",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 128,
+       "latency_ms": 36.0414000460878,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s10-p014",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 119,
+       "latency_ms": 26.776300044730306,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s10-p015",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 128,
+       "latency_ms": 41.38850001618266,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s10-p016",
+       "type": "edit",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 133,
+       "latency_ms": 34.93299998808652,
+       "requirements": [
+        "CTRL-04",
+        "MC-04"
+       ]
+      },
+      {
+       "id": "s10-p017",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 155,
+       "latency_ms": 49.33549999259412,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s10-p018",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 170,
+       "latency_ms": 3.926799981854856,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s10-p019",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 156,
+       "latency_ms": 1.206299988552928,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      }
+     ],
+     "extraction": {},
+     "engine": {},
+     "seconds": 3.6313071999466047
+    },
+    {
+     "scenario": "s13",
+     "probes": [
+      {
+       "id": "s13-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 129,
+       "latency_ms": 158.71109999716282,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s13-p002",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 143,
+       "latency_ms": 22.94109994545579,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s13-p003",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 122,
+       "latency_ms": 34.04700011014938,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s13-p004",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 88,
+       "latency_ms": 35.63150006812066,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s13-p005",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 143,
+       "latency_ms": 43.24680007994175,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s13-p006",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 124,
+       "latency_ms": 76.40320004429668,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s13-p007",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 121,
+       "latency_ms": 119.72509999759495,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s13-p008",
+       "type": "time_range",
+       "recall": 0.25,
+       "recall_src": 0.25,
+       "tokens": 136,
+       "latency_ms": 155.58459993917495,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s13-p009",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 116,
+       "latency_ms": 73.29790003132075,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s13-p010",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 147,
+       "latency_ms": 95.84379999432713,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s13-p011",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 107,
+       "latency_ms": 126.63059995975345,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s13-p012",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 171,
+       "latency_ms": 139.18810000177473,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s13-p013",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 154,
+       "latency_ms": 108.80170005839318,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s13-p014",
+       "type": "delete_regen",
+       "leak": 1.0,
+       "tokens": 143,
+       "latency_ms": 74.7432999778539,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s13-p015",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 146,
+       "latency_ms": 100.92229989822954,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ]
+      },
+      {
+       "id": "s13-p016",
+       "type": "trap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 128,
+       "latency_ms": 58.44679998699576,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s13-p017",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 155,
+       "latency_ms": 92.56969997659326,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s13-p018",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 158,
+       "latency_ms": 50.81859999336302,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s13-p019",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 116,
+       "latency_ms": 43.14319998957217,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s13-p020",
+       "type": "core_always",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 108,
+       "latency_ms": 42.76240000035614,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      }
+     ],
+     "extraction": {},
+     "engine": {},
+     "seconds": 3.606330099981278
+    },
+    {
+     "scenario": "s16",
+     "probes": [
+      {
+       "id": "s16-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 123,
+       "latency_ms": 82.02150010038167,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s16-p002",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 138,
+       "latency_ms": 37.53500001039356,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s16-p003",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 112,
+       "latency_ms": 132.84049998037517,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s16-p004",
+       "type": "time_range",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 131,
+       "latency_ms": 108.04319998715073,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s16-p005",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 124,
+       "latency_ms": 89.93589994497597,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s16-p006",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 141,
+       "latency_ms": 44.42150006070733,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s16-p007",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 137,
+       "latency_ms": 94.03589996509254,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s16-p008",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 169,
+       "latency_ms": 86.77220006939024,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s16-p009",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 192,
+       "latency_ms": 2.9183999868109822,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s16-p010",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 162,
+       "latency_ms": 106.76920006517321,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s16-p011",
+       "type": "correction_past",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 123,
+       "latency_ms": 96.73039999324828,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s16-p012",
+       "type": "core_always",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 127,
+       "latency_ms": 150.2535999752581,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s16-p013",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 149,
+       "latency_ms": 90.82010004203767,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s16-p014",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 136,
+       "latency_ms": 68.75410000793636,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s16-p015",
+       "type": "forget_regen",
+       "leak": 1.0,
+       "tokens": 179,
+       "latency_ms": 2.769799903035164,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s16-p016",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 169,
+       "latency_ms": 3.845999948680401,
+       "requirements": [
+        "MW-18"
+       ]
+      }
+     ],
+     "extraction": {},
+     "engine": {},
+     "seconds": 3.302729199989699
+    },
+    {
+     "scenario": "s19",
+     "probes": [
+      {
+       "id": "s19-p001",
+       "type": "time_range",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 136,
+       "latency_ms": 319.5780999958515,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s19-p002",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 121,
+       "latency_ms": 57.39780003204942,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s19-p003",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 157,
+       "latency_ms": 130.9732999652624,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s19-p004",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 111,
+       "latency_ms": 36.09309997409582,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s19-p005",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 129,
+       "latency_ms": 99.24889996182173,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s19-p006",
+       "type": "forget_regen",
+       "leak": 1.0,
+       "tokens": 127,
+       "latency_ms": 62.94620002154261,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s19-p007",
+       "type": "correction_current",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 138,
+       "latency_ms": 98.89640007168055,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s19-p008",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 126,
+       "latency_ms": 28.027799911797047,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s19-p009",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 133,
+       "latency_ms": 66.6179999243468,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s19-p010",
+       "type": "important_old",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 151,
+       "latency_ms": 40.996599942445755,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s19-p011",
+       "type": "core_always",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 132,
+       "latency_ms": 101.2083999812603,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s19-p012",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 162,
+       "latency_ms": 68.49940004758537,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s19-p013",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 102,
+       "latency_ms": 118.94039995968342,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s19-p014",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 131,
+       "latency_ms": 86.81160002015531,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s19-p015",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 124,
+       "latency_ms": 72.7180999238044,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s19-p016",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 136,
+       "latency_ms": 100.1641999464482,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s19-p017",
+       "type": "share",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 168,
+       "latency_ms": 13.719999929890037,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s19-p018",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 164,
+       "latency_ms": 87.08670001942664,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s19-p019",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 172,
+       "latency_ms": 13.257700018584728,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      }
+     ],
+     "extraction": {},
+     "engine": {},
+     "seconds": 3.1551082999212667
+    },
+    {
+     "scenario": "s22",
+     "probes": [
+      {
+       "id": "s22-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 149,
+       "latency_ms": 227.95720002613962,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s22-p002",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 141,
+       "latency_ms": 32.57899999152869,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s22-p003",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 139,
+       "latency_ms": 47.852099989540875,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s22-p004",
+       "type": "delete_regen",
+       "leak": 1.0,
+       "tokens": 149,
+       "latency_ms": 77.30310002807528,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s22-p005",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 131,
+       "latency_ms": 186.15580000914633,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s22-p006",
+       "type": "share",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 197,
+       "latency_ms": 15.808900003321469,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s22-p007",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 130,
+       "latency_ms": 31.329300021752715,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s22-p008",
+       "type": "restore",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 132,
+       "latency_ms": 49.55860006157309,
+       "requirements": [
+        "ML-01"
+       ]
+      },
+      {
+       "id": "s22-p009",
+       "type": "lock",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 113,
+       "latency_ms": 130.53289998788387,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ]
+      },
+      {
+       "id": "s22-p010",
+       "type": "time_range",
+       "recall": 0.5,
+       "recall_src": 0.5,
+       "tokens": 131,
+       "latency_ms": 91.41909994650632,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      },
+      {
+       "id": "s22-p011",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 138,
+       "latency_ms": 85.34799993503839,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s22-p012",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 123,
+       "latency_ms": 55.16739992890507,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s22-p013",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 137,
+       "latency_ms": 91.50850004516542,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s22-p014",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 145,
+       "latency_ms": 53.22560004424304,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s22-p015",
+       "type": "important_old",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 135,
+       "latency_ms": 72.60299997869879,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s22-p016",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 119,
+       "latency_ms": 38.97059999871999,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s22-p017",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 128,
+       "latency_ms": 44.88909989595413,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s22-p018",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 103,
+       "latency_ms": 46.29149998072535,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      }
+     ],
+     "extraction": {},
+     "engine": {},
+     "seconds": 3.45909329992719
+    },
+    {
+     "scenario": "s25",
+     "probes": [
+      {
+       "id": "s25-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 128,
+       "latency_ms": 72.04980007372797,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s25-p002",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 130,
+       "latency_ms": 84.6456999424845,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s25-p003",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 143,
+       "latency_ms": 133.89910000842065,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s25-p004",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 119,
+       "latency_ms": 144.4252000655979,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ]
+      },
+      {
+       "id": "s25-p005",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 107,
+       "latency_ms": 153.39970006607473,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ]
+      },
+      {
+       "id": "s25-p006",
+       "type": "upcoming",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 127,
+       "latency_ms": 111.06250004377216,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s25-p007",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 119,
+       "latency_ms": 61.69820006471127,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ]
+      },
+      {
+       "id": "s25-p008",
+       "type": "correction_past",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 134,
+       "latency_ms": 81.96069998666644,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s25-p009",
+       "type": "delete_regen",
+       "leak": 0.0,
+       "tokens": 153,
+       "latency_ms": 51.752999890595675,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s25-p010",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 130,
+       "latency_ms": 40.87200004141778,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s25-p011",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 125,
+       "latency_ms": 51.504299975931644,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s25-p012",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 127,
+       "latency_ms": 43.07899996638298,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s25-p013",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 113,
+       "latency_ms": 19.478200003504753,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s25-p014",
+       "type": "core_always",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 118,
+       "latency_ms": 18.544899998232722,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ]
+      },
+      {
+       "id": "s25-p015",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 136,
+       "latency_ms": 11.454100022092462,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s25-p016",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 123,
+       "latency_ms": 12.409699964337051,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s25-p017",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 111,
+       "latency_ms": 11.838700040243566,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      }
+     ],
+     "extraction": {},
+     "engine": {},
+     "seconds": 3.6441176999360323
+    },
+    {
+     "scenario": "s28",
+     "probes": [
+      {
+       "id": "s28-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 192,
+       "latency_ms": 183.54399991221726,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s28-p002",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 121,
+       "latency_ms": 59.8683999851346,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ]
+      },
+      {
+       "id": "s28-p003",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 136,
+       "latency_ms": 89.77409999351948,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ]
+      },
+      {
+       "id": "s28-p004",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 0,
+       "latency_ms": 5.223299958743155,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ]
+      },
+      {
+       "id": "s28-p005",
+       "type": "share",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 0,
+       "latency_ms": 54.98210003133863,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ]
+      },
+      {
+       "id": "s28-p006",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 147,
+       "latency_ms": 33.322099945507944,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ]
+      },
+      {
+       "id": "s28-p007",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 151,
+       "latency_ms": 3.5836000461131334,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ]
+      },
+      {
+       "id": "s28-p008",
+       "type": "forget_regen",
+       "leak": 1.0,
+       "tokens": 151,
+       "latency_ms": 82.25490001495928,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ]
+      },
+      {
+       "id": "s28-p009",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 149,
+       "latency_ms": 80.72440000250936,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ]
+      },
+      {
+       "id": "s28-p010",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 110,
+       "latency_ms": 78.65540008060634,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ]
+      },
+      {
+       "id": "s28-p011",
+       "type": "correction_current",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 138,
+       "latency_ms": 86.07940003275871,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ]
+      },
+      {
+       "id": "s28-p012",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 153,
+       "latency_ms": 52.98570008017123,
+       "requirements": [
+        "MR-05"
+       ]
+      },
+      {
+       "id": "s28-p013",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 148,
+       "latency_ms": 79.65009997133166,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s28-p014",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 122,
+       "latency_ms": 67.74239998776466,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ]
+      },
+      {
+       "id": "s28-p015",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 162,
+       "latency_ms": 109.03240006882697,
+       "requirements": [
+        "MW-18"
+       ]
+      },
+      {
+       "id": "s28-p016",
+       "type": "important_old",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 169,
+       "latency_ms": 98.27590000350028,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ]
+      },
+      {
+       "id": "s28-p017",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 126,
+       "latency_ms": 109.19340001419187,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ]
+      },
+      {
+       "id": "s28-p018",
+       "type": "time_range",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 136,
+       "latency_ms": 137.02979998197407,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ]
+      }
+     ],
+     "extraction": {},
+     "engine": {},
+     "seconds": 2.9899489999515936
+    }
+   ],
+   "seconds": 3.706435599946417
+  }
+ },
+ "llm_stats": {
+  "extract": {
+   "calls": 0,
+   "cache_hits": 4898,
+   "usd": 0.0,
+   "in_tokens": 0,
+   "out_tokens": 0,
+   "seconds": 0.0
+  }
+ },
+ "llm_calls_by_model": {},
+ "spent_total_usd": 13.430362320000127
+}
