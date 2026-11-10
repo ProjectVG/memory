@@ -158,6 +158,10 @@ class LLM:
                  offline: bool = False, providers: list[dict] | None = None):
         self.model = model
         self.providers = [p for p in (providers or DEFAULT_PROVIDERS) if os.environ.get(p["key_env"])]
+        only = os.environ.get("MEMLAB_PROVIDERS")  # e.g. "gpt-5.4-nano" to skip rate-limited free tiers
+        if only:
+            keep = {x.strip() for x in only.split(",")}
+            self.providers = [dict(p, primary=True) for p in self.providers if p["model"] in keep]
         self.cache = LLMCache(Path(cache_dir))
         b = budget if budget is not None else float(os.environ.get("MEMLAB_BUDGET_USD", "30"))
         self.ledger = Ledger(Path(ledger_path), b)

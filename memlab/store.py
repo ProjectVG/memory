@@ -71,6 +71,7 @@ CREATE TABLE IF NOT EXISTS claims (
   last_recalled REAL
 );
 CREATE INDEX IF NOT EXISTS ix_claim_rel ON claims(user_id, character_id);
+CREATE INDEX IF NOT EXISTS ix_claim_text ON claims(user_id, character_id, text);
 CREATE TABLE IF NOT EXISTS claim_sources (
   claim_id TEXT NOT NULL REFERENCES claims(id) ON DELETE CASCADE,
   message_id TEXT NOT NULL,

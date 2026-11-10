@@ -433,12 +433,14 @@ class MemoryEngine:
                 self.store.log_op(u, "extractor", "reinforce", same, "same_as", ts=src["ts"])
                 self.metrics["reinforced"] += 1
                 return
-        ntext = norm(mem["text"])
-        for cl in self.store.claims(u, c, include_archived=False):
-            if norm(cl["text"]) == ntext and cl["scope"] == scope:
-                self.store.add_source(cl["id"], src["id"], *(span or (None, None)))
-                self.metrics["reinforced"] += 1
-                return
+        # exact-duplicate check via an indexed lookup (was a scan of every claim: O(N^2) write cost at scale)
+        dup = self.store.conn.execute(
+            "SELECT id FROM claims WHERE user_id=? AND character_id=? AND scope=? AND status!='archived' "
+            "AND (text=? OR text=?) LIMIT 1", (u, c, scope, mem["text"], norm(mem["text"]))).fetchone()
+        if dup:
+            self.store.add_source(dup[0], src["id"], *(span or (None, None)))
+            self.metrics["reinforced"] += 1
+            return
         ev_date, ev_end = self._resolve_time(mem, src)
         valid_until = mem.get("valid_until")
         if mem["kind"] == "state" and not valid_until and ev_end:
@@ -840,6 +842,9 @@ class MemoryEngine:
     def archive(self, claim_id: str, reason: str = "user", ts=None, actor: str = "user") -> None:
         cl = self.store.claim(claim_id)
         if cl:
+            if reason not in ("forget", "edited"):
+                for old in self._edit_ancestors(claim_id):
+                    self.store.update_claim(old, status="archived", archived_reason=reason)
             self.store.update_claim(claim_id, status="archived", archived_reason=reason)
             self.store.log_op(cl["user_id"], actor, "archive", claim_id, reason, ts=self._now_ts(ts))
 
@@ -856,12 +861,25 @@ class MemoryEngine:
             self.store.update_claim(claim_id, shared_with=sw)
             self.store.log_op(cl["user_id"], "user", "share", claim_id, None, {"with": sw}, ts=self._now_ts(ts))
 
+    def _edit_ancestors(self, claim_id: str) -> list[str]:
+        """Earlier versions of a memory the user edited (same memory, so they share its fate)."""
+        out, todo = [], [claim_id]
+        while todo:
+            cur = todo.pop()
+            for r in self.store.conn.execute("SELECT old_id FROM supersedes WHERE new_id=? AND actor='user'", (cur,)):
+                if r[0] not in out:
+                    out.append(r[0])
+                    todo.append(r[0])
+        return out
+
     def forget(self, claim_id: str, ts=None, actor: str = "user") -> None:
         """Archive + suppression fingerprint: not used, not re-created (MW-13/14). Restorable."""
         cl = self.store.claim(claim_id)
         if not cl:
             return
         t = self._now_ts(ts)
+        for old in self._edit_ancestors(claim_id):  # forgetting an edited memory must not revive its old text
+            self.archive(old, "forget", t, actor)
         self.archive(claim_id, "forget", t, actor)
         self.store.add_suppression(cl["user_id"], cl["character_id"],
                                    sorted(self._fp(cl["user_id"], cl["text"] + " " + cl["quote"], cl["quote"])), "forget", t)
