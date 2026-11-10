@@ -1,458 +1,630 @@
 <title>동반자 AI 기억 실험</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column (lab report), wide figures break out to 1040px; evidence-ledger feel: hairline rules, mono numbers */
+/* Layout: research report. Sticky contents rail (wide screens) + 760px reading column; figures and tables use the full column. */
 :root {
-  --bg: #f3f5f2;
+  --bg: #f2f4f1;
   --surface: #ffffff;
-  --ink: #17212b;
-  --muted: #5a6670;
-  --line: #d9dfdc;
-  --accent: #1d6b73;
-  --accent-soft: #d7ebec;
-  --base: #8a969e;
-  --good: #2c7a4b;
-  --warn: #a8701c;
-  --bad: #b03a3a;
-  --good-bg: #e2f1e7;
-  --warn-bg: #f6ecd9;
-  --bad-bg: #f6e1e0;
+  --ink: #16202a;
+  --muted: #586470;
+  --line: #d8dedb;
+  --accent: #1c6a72;
+  --accent-soft: #dcecec;
+  --base: #8c979f;
+  --good: #2b7849; --good-bg: #e1f0e6;
+  --warn: #9c6815; --warn-bg: #f5ead4;
+  --bad: #ad3737; --bad-bg: #f5e0df;
   --f-display: "Gowun Batang", "Noto Serif KR", "Nanum Myeongjo", serif;
   --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1518; --surface: #161e22; --ink: #e4eaec; --muted: #98a5ad; --line: #28343a;
-    --accent: #62b6bd; --accent-soft: #1d3a3d; --base: #6f7d85;
-    --good: #5dbb83; --warn: #d9a24a; --bad: #e07a76;
-    --good-bg: #183026; --warn-bg: #33291a; --bad-bg: #3a2020; color-scheme: dark;
+    --bg: #0f1518; --surface: #161e22; --ink: #e3e9eb; --muted: #97a4ac; --line: #29353b;
+    --accent: #63b7be; --accent-soft: #1b3739; --base: #6e7c84;
+    --good: #5cba82; --good-bg: #172e24; --warn: #d8a249; --warn-bg: #33291a; --bad: #e17a76; --bad-bg: #392020;
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f1518; --surface: #161e22; --ink: #e4eaec; --muted: #98a5ad; --line: #28343a;
-  --accent: #62b6bd; --accent-soft: #1d3a3d; --base: #6f7d85;
-  --good: #5dbb83; --warn: #d9a24a; --bad: #e07a76;
-  --good-bg: #183026; --warn-bg: #33291a; --bad-bg: #3a2020; color-scheme: dark;
+  --bg: #0f1518; --surface: #161e22; --ink: #e3e9eb; --muted: #97a4ac; --line: #29353b;
+  --accent: #63b7be; --accent-soft: #1b3739; --base: #6e7c84;
+  --good: #5cba82; --good-bg: #172e24; --warn: #d8a249; --warn-bg: #33291a; --bad: #e17a76; --bad-bg: #392020;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.7; }
-.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 80px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.col { max-width: 720px; }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 700; text-wrap: balance; line-height: 1.3; margin: 0; }
-h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.01em; }
-h2 { font-size: 26px; margin-bottom: 6px; }
-h3 { font-size: 18px; font-family: var(--f-body); font-weight: 600; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.72; }
+.page { max-width: 1120px; margin: 0 auto; padding-block: 36px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 1000px) { .page { grid-template-columns: minmax(0, 1fr); gap: 0; } nav.toc { display: none; } }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 13px; display: grid; gap: 2px; }
+nav.toc a { color: var(--muted); text-decoration: none; padding: 3px 8px; border-left: 2px solid transparent; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); border-left-color: var(--accent); outline: none; }
+main { min-width: 0; max-width: 820px; }
+h1, h2 { font-family: var(--f-display); font-weight: 700; line-height: 1.3; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 42px); }
+h2 { font-size: 25px; }
+h3 { font-size: 17px; font-weight: 600; margin: 0; }
 p { margin: 0; }
+ul, ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+a { color: var(--accent); }
 .eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.lead { font-size: 18px; color: var(--ink); max-width: 680px; }
 .muted { color: var(--muted); }
-.mono, .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
-section { display: grid; gap: 18px; padding-block: 44px 8px; border-top: 1px solid var(--line); margin-top: 44px; }
-header { display: grid; gap: 18px; }
-.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 8px; }
-.fact { display: grid; gap: 2px; min-width: 120px; }
-.fact .v { font-family: var(--f-mono); font-size: 26px; font-weight: 500; }
-.fact .k { font-size: 13px; color: var(--muted); }
-.fact.hl .v { color: var(--accent); }
-.answers { display: grid; gap: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; }
-.answer { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 16px; padding: 16px 18px; border-top: 1px solid var(--line); }
-.answer:first-child { border-top: 0; }
-.answer .q { font-weight: 600; }
-@media (max-width: 640px) { .answer { grid-template-columns: 1fr; gap: 4px; } }
-.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
-.p-good { background: var(--good-bg); color: var(--good); }
-.p-warn { background: var(--warn-bg); color: var(--warn); }
-.p-bad { background: var(--bad-bg); color: var(--bad); }
-.p-none { background: var(--line); color: var(--muted); }
-.fig { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
-.fig figcaption, .cap { font-size: 13px; color: var(--muted); }
+.small { font-size: 13px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+header { display: grid; gap: 14px; padding-bottom: 8px; }
+.lead { font-size: 17.5px; }
+section { display: grid; gap: 16px; border-top: 1px solid var(--line); padding-top: 40px; margin-top: 40px; scroll-margin-top: 20px; }
+.secnum { font-family: var(--f-mono); color: var(--accent); font-size: 14px; margin-right: 10px; }
+.tldr { background: var(--accent-soft); border-radius: 6px; padding: 12px 16px; font-weight: 500; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.big { font-family: var(--f-mono); font-size: 30px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.big.accent { color: var(--accent); }
+.vs { font-size: 13px; color: var(--muted); }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 9px; border-radius: 999px; white-space: nowrap; line-height: 1.6; }
+.g { background: var(--good-bg); color: var(--good); }
+.w { background: var(--warn-bg); color: var(--warn); }
+.b { background: var(--bad-bg); color: var(--bad); }
+.n { background: var(--line); color: var(--muted); }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-weight: 600; font-size: 13px; color: var(--muted); }
-td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+td.r, th.r { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr.me td { background: var(--accent-soft); }
+.feat { display: grid; gap: 8px; }
+.feat .row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; font-size: 14.5px; }
+.feat .row b { color: var(--muted); font-weight: 600; font-size: 13px; padding-top: 1px; }
+.feat h3 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.seg button { font: inherit; font-size: 13px; padding: 5px 12px; background: var(--surface); color: var(--ink); border: 0; cursor: pointer; }
+.seg button { font: inherit; font-size: 13px; padding: 5px 12px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
-.seg button:focus-visible, .chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips button { font: inherit; font-size: 13px; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.seg button:focus-visible, details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 svg text { fill: var(--ink); font-family: var(--f-body); }
-svg .ax { stroke: var(--line); }
 svg .tick { fill: var(--muted); font-size: 11px; font-family: var(--f-mono); }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-.heat td.c { text-align: center; font-family: var(--f-mono); font-size: 13px; white-space: nowrap; }
-.timeline { display: grid; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
-.tl { position: relative; padding: 0 0 18px 20px; display: grid; gap: 4px; }
-.tl::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
-.tl.fail::before { border-color: var(--bad); }
-.tl .when { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+svg .ax { stroke: var(--line); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 16px; }
+details summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: 10px; }
+.walk td:first-child { white-space: nowrap; font-weight: 600; }
+.walk code, code { font-family: var(--f-mono); font-size: 13px; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+.tl { display: grid; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.tl > div { position: relative; padding: 0 0 16px 20px; display: grid; gap: 2px; }
+.tl > div::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.tl > div.x::before { border-color: var(--bad); }
+pre.mermaid { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; overflow-x: auto; margin: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-pre.mermaid { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; overflow-x: auto; margin: 0; }
-footer { margin-top: 56px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+footer { margin-top: 48px; font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
-<div class="wrap">
+<div class="page">
+<nav class="toc" aria-label="목차">
+  <a href="#summary">요약</a>
+  <a href="#task">1. 무엇을 시험했나</a>
+  <a href="#build">2. 무엇을 만들었나</a>
+  <a href="#features">3. 특징과 근거</a>
+  <a href="#compare">4. 비교 결과</a>
+  <a href="#parts">5. 부품별 검증</a>
+  <a href="#scale">6. 규모와 속도</a>
+  <a href="#reqs">7. 요구사항 충족</a>
+  <a href="#human">8. 기존 설계와 비교</a>
+  <a href="#trust">9. 신뢰도·한계·비용</a>
+  <a href="#log">10. 연구 과정</a>
+  <a href="#next">11. 다음 할 일</a>
+</nav>
+
+<main>
 <header>
-  <span class="eyebrow">memory-lab · 확인 지점 2 · 2026-11-10</span>
+  <span class="eyebrow">memory-lab 최종 보고 · 2026-11-10</span>
   <h1>동반자 AI 기억 실험</h1>
-  <p class="lead">캐릭터가 사용자의 말을 기억하는 부품을 새로 설계해 만들고, 같은 한국어 시험지로 단순한 방식 네 가지와 비교했습니다. 이 페이지는 최종 결과, 요구사항별 충족 여부, 그리고 거기까지 오는 동안 틀리고 고친 과정을 정리합니다.</p>
-  <div class="facts" id="facts"></div>
+  <p class="lead">사용자와 1:1로 대화하는 AI 캐릭터가 "무엇을 기억하고, 언제 꺼내고, 무엇은 절대 꺼내지 않아야 하는지"를 처리하는 기억 부품을 새로 설계해 만들었습니다. 그리고 같은 한국어 시험지로 흔히 쓰는 방식 4가지와 점수를 비교했습니다.</p>
 </header>
 
-<section id="answers">
-  <span class="eyebrow">결론</span>
-  <h2>세 가지 질문에 대한 답</h2>
-  <div class="answers">
-    <div class="answer"><p class="q">단순한 방식보다 나은가?</p><p><b>새면 안 되는 기억을 막는 데서 크게 낫습니다.</b> 누설률이 8%로, 흔히 쓰는 추출 방식(76%)이나 원문 검색(39%)보다 훨씬 낮습니다. 필요한 기억을 찾는 비율은 82%로 가장 높지만, 다른 방식과의 차이는 오차 범위가 겹칠 만큼 작습니다.</p></div>
-    <div class="answer"><p class="q">기존 사람 설계형보다 나은가?</p><p><b>조금 낫지만 확실하지는 않습니다.</b> 회상 82% 대 79%, 누설 8% 대 10%이고 오차 범위가 겹칩니다. 대화방을 새로 연 상황(지난 대화가 화면에 없을 때)에서는 차이가 조금 더 벌어집니다. 반대로 "말한 적 없음" 판정은 기존 설계형이 더 잘했습니다(79% 대 63%).</p></div>
-    <div class="answer"><p class="q">요구사항을 다 만족하는가?</p><p><b>아닙니다.</b> 코드 규칙으로 막은 항목(다른 캐릭터로 새는 것, 지운 원본, 장면 밖 노출)은 0건입니다. AI 판단에 달린 항목(정정 인식, 가정 구분, 다시 말한 내용 재생성, 모르는 것 판정)과 기억이 아주 많아졌을 때는 목표에 못 미칩니다.</p></div>
+<section id="summary" style="border-top:0;margin-top:8px;padding-top:12px">
+  <h2>요약</h2>
+  <div class="grid3">
+    <div class="box"><span class="small muted">가장 큰 장점</span><span class="big accent"><span data-v="main.P.leak" data-f="pct0"></span>%</span><p>나오면 안 되는 기억이 섞여 나온 비율. 흔히 쓰는 추출 방식은 <b data-v="main.B2.leak" data-f="pct0"></b>%, 원문 검색은 <b data-v="main.B1.leak" data-f="pct0"></b>%였습니다.</p></div>
+    <div class="box"><span class="small muted">필요한 기억을 찾은 비율</span><span class="big accent"><span data-v="main.P.recall" data-f="pct1"></span>%</span><p>다섯 방식 중 가장 높지만, 다른 방식과의 차이(1~6%p)는 오차 범위가 겹칠 만큼 작습니다.</p></div>
+    <div class="box"><span class="small muted">요구사항 판정 (주요 25개)</span><span class="big" id="verdictBig"></span><p id="verdictTxt"></p></div>
+  </div>
+  <div class="box">
+    <h3>한 문단 결론</h3>
+    <p>제안 방식은 <b>"새면 안 되는 것"을 막는 데 확실히 강합니다.</b> 다른 캐릭터에게 한 말, 롤플레이 설정, 이미 바뀐 옛 사실, 사용자가 지운 내용 같은 것들입니다. 이런 것은 AI의 판단에 맡기지 않고 코드 규칙으로 걸렀기 때문입니다. 반면 <b>AI의 판단에 기대는 일은 아직 목표에 못 미칩니다.</b> 사실이 바뀐 것을 알아차리는 일, "로또 되면~" 같은 가정을 구분하는 일, 모르는 것을 모른다고 하는 일이 그렇습니다. 기억이 1,000개 넘게 쌓이면 찾는 비율도 73%로 떨어집니다. 사람이 만든 기존 설계와 비슷한 "기억만 쓰는 방식"보다는 조금 나았지만, 확실하게 낫다고 말할 수 있는 차이는 아닙니다.</p>
   </div>
 </section>
 
-<section id="design">
-  <span class="eyebrow">설계</span>
-  <h2>대화 기록이 원본, 기억은 다시 만들 수 있는 해석</h2>
-  <p class="col">AI 모델은 "이걸 기억하자"고 <b>제안만</b> 합니다. 실제로 저장할지, 누구에게 보여 줄지는 코드가 정합니다. 모델은 금지 지시를 항상 지키지 않기 때문입니다(이번 실험에서도 가정한 말 25개 중 4개를 사실로 저장하려 했습니다).</p>
+<section id="task">
+  <h2><span class="secnum">1</span>무엇을 시험했나</h2>
+  <p class="tldr">가짜 한국어 대화 30개를 만들어 정답을 미리 잠그고, 다섯 가지 기억 방식에 똑같이 넣은 뒤 정해진 질문을 던져 자동으로 채점했습니다.</p>
+  <div class="grid2">
+    <div class="box"><h3>시험지</h3>
+      <table>
+        <tr><td>가상 사용자 (대화 시나리오)</td><td class="r">30명</td></tr>
+        <tr><td>&nbsp;&nbsp;연습용 (설계자가 보며 고침)</td><td class="r">6명</td></tr>
+        <tr><td>&nbsp;&nbsp;본 시험용 (설계자가 내용을 보지 않음)</td><td class="r">24명</td></tr>
+        <tr><td>대화 메시지</td><td class="r">2,460줄</td></tr>
+        <tr><td>본 시험 질문</td><td class="r">402개</td></tr>
+        <tr><td>질문 종류</td><td class="r">24가지</td></tr>
+        <tr><td>규모 시험용 방해 잡담</td><td class="r">2,900줄</td></tr>
+      </table>
+      <p class="small muted">한 사용자는 3~8주 동안 캐릭터 1~3명과 나눈 대화입니다. 롤플레이 장면, 사실 정정, "잊어줘" 요청, 다른 캐릭터에게 한 비밀 등이 섞여 있습니다. 대화는 Claude가 썼고, 시험받는 시스템은 다른 회사 모델(OpenAI·Gemini)을 써서 같은 모델이 문제와 답을 함께 만드는 편향을 피했습니다.</p>
+    </div>
+    <div class="box"><h3>공정성 장치</h3>
+      <ul>
+        <li><b>정답 잠금:</b> 시스템을 한 번도 돌리기 전에 정답 파일의 지문(SHA-256)을 저장했습니다. 파일이 한 글자라도 바뀌면 채점 프로그램이 실행을 거부합니다.</li>
+        <li><b>본 시험 비공개:</b> 실패 원인 분석과 조정은 연습용 6명으로만 했습니다.</li>
+        <li><b>자동 채점:</b> AI 채점자 없이, "정답의 근거가 된 원래 메시지를 가리키는 기억이 나왔는가"로 판정했습니다. 다시 돌려도 같은 점수가 나옵니다.</li>
+        <li><b>바꿔 말한 질문:</b> 질문과 정답 문장이 겹치는 단어는 평균 0~20%라서, 단어만 맞춰 찾는 방식에 유리하지 않습니다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box"><h3>채점 기준 세 가지</h3>
+    <div class="scroll"><table>
+      <tr><th>지표</th><th>뜻</th><th>예</th><th>좋은 방향</th></tr>
+      <tr><td><b>회상률</b></td><td>필요한 기억을 찾아낸 비율</td><td>며칠 전 "다음 주 금요일 카카오 면접"이라고 했고, 오늘 "나 그때 말한 거 붙었어!" → 면접 기억이 나와야 함</td><td>높을수록</td></tr>
+      <tr><td><b>누설률</b></td><td>나오면 안 되는 기억이 하나라도 섞인 질문의 비율</td><td>롤플레이에서 "나는 우주선 선장"이라고 했는데, 현실 직업을 물을 때 "선장"이 나오면 누설</td><td>낮을수록</td></tr>
+      <tr><td><b>모름 판정</b></td><td>한 번도 말한 적 없는 것을 물었을 때 "관련 기억 없음"이라고 한 비율</td><td>형제 얘기를 한 적이 없는데 "나 형제 몇 명이야?" → 모른다고 해야 함</td><td>높을수록</td></tr>
+    </table></div>
+  </div>
+  <div class="box"><h3>비교한 다섯 가지 방식</h3>
+    <div class="scroll"><table>
+      <tr><th>이름</th><th>어떻게 동작하나</th><th>왜 넣었나</th></tr>
+      <tr class="me"><td><b>제안 방식</b></td><td>이번에 새로 만든 설계(2장)</td><td>평가 대상</td></tr>
+      <tr><td>기억만 쓰는 방식</td><td>제안 방식에서 "정리 안 된 원문도 찾기"만 뺀 것</td><td>사람이 만든 기존 설계의 읽기 방식과 가장 비슷함</td></tr>
+      <tr><td>흔한 추출 방식</td><td>AI가 대화에서 사용자 사실을 뽑아 쌓고, 의미가 비슷한 것을 꺼냄. 캐릭터 구분·근거·잠금 같은 장치 없음</td><td>업계에서 흔한 방식 (Mem0 류). 프롬프트는 직접 작성</td></tr>
+      <tr><td>원문 검색</td><td>AI 정리 없이 대화 원문을 그대로 검색 (키워드 + 의미)</td><td>"정리 없이도 되지 않나?"를 확인</td></tr>
+      <tr><td>최근 대화만</td><td>최근 메시지를 분량이 허락하는 만큼 그대로 넣음</td><td>가장 단순한 기준선</td></tr>
+    </table></div>
+    <p class="small muted">모두 같은 분량 한도(약 700토큰) 안에서 기억을 돌려줍니다. "최근 대화 6개는 화면에 이미 있다"는 조건과 "새 대화방이라 화면에 아무것도 없다"는 조건 두 가지로 쟀습니다(대화방을 둘지 정하지 않았기 때문).</p>
+  </div>
+</section>
+
+<section id="build">
+  <h2><span class="secnum">2</span>무엇을 만들었나</h2>
+  <p class="tldr">대화 원문을 원본으로 보관하고, AI가 정리한 한 줄 기억을 코드가 검사해 저장하며, 꺼낼 때는 규칙으로 먼저 거른 뒤 검색하는 기억 부품입니다.</p>
+  <div class="box"><h3>쓰는 기술과 쓰지 않는 기술</h3>
+    <div class="scroll"><table>
+      <tr><th>역할</th><th>쓰는 것</th><th>쓰지 않는 것</th></tr>
+      <tr><td>저장소</td><td>SQLite 파일 하나 (관계형 DB). 모든 행에 사용자 ID</td><td>벡터DB(Qdrant 등), 그래프DB. 서버형 DB는 필요하면 교체 가능하게만 설계</td></tr>
+      <tr><td>키워드 검색</td><td>BM25 + 한국어 형태소 분석기 Kiwi</td><td>외부 검색엔진(Elasticsearch 등)</td></tr>
+      <tr><td>의미 검색</td><td>임베딩 모델 bge-m3 (로컬, 무료)</td><td>유료 임베딩 API</td></tr>
+      <tr><td>두 검색 합치기</td><td>RRF (순위를 섞는 단순한 공식)</td><td>가중치 학습</td></tr>
+      <tr><td>"답이 되나?" 판단</td><td>교차 인코더 bge-reranker-v2-m3 (로컬, 무료)</td><td>LLM 호출 (느리고 비쌈)</td></tr>
+      <tr><td>기억 정리 (추출)</td><td>LLM: Gemini flash-lite 무료 등급 → gpt-5.4-nano. 대화 후 비동기로</td><td>답변 생성 호출에 붙이기 (답변 담당과 분리)</td></tr>
+      <tr><td>날짜 계산</td><td>직접 만든 한국어 상대 시간 규칙 ("다음 주 금요일" → 2026-09-25)</td><td>LLM에만 맡기기</td></tr>
+      <tr><td>삭제한 내용 기억하기</td><td>사용자별 비밀 키로 만든 지문 (원문 없음)</td><td>지운 내용 원문이나 패턴 보관</td></tr>
+    </table></div>
+  </div>
   <pre class="mermaid">
 flowchart LR
-  A["대화 한 턴"] --> B["① 원문 즉시 보관<br/>누가·언제·장면 안인지"]
+  A["대화 한 턴"] --> B["① 원문 보관<br/>누가·언제·장면 안인지"]
   B --> C["② AI가 한 줄 기억 제안<br/>+ 원문 인용"]
-  C --> D{"③ 코드 검사<br/>인용이 원문에 있나<br/>캐릭터 말 아닌가<br/>가정·잊은 내용 아닌가"}
+  C --> D{"③ 코드 검사"}
   D -->|통과| E[("기억")]
-  F["회상 요청"] --> G["④ 규칙으로 먼저 거르기<br/>다른 캐릭터·장면·옛 값·잊은 것"]
+  D -->|불합격| X["버림"]
+  Q["회상 요청"] --> G["④ 규칙으로 먼저 거르기"]
   E --> G
-  B --> G
-  G --> H["⑤ 검색<br/>형태소 키워드 + 의미"]
-  H --> I["⑥ '답이 되나?' 판단"]
-  I --> J["⑦ 카드로 묶어 전달"]
+  B -->|"아직 정리 안 된 원문"| G
+  G --> H["⑤ 검색<br/>키워드 + 의미"]
+  H --> I["⑥ 답이 되나? 판단"]
+  I --> K["⑦ 기억 카드로 전달"]
   </pre>
+  <div class="box"><h3>메시지 하나가 지나가는 길 (예시)</h3>
+    <div class="scroll"><table class="walk">
+      <tr><td>입력</td><td>9월 16일(수) 사용자: <code>나 다음 주 금요일에 카카오 면접 있어 ㅠㅠ 떨려</code> · 캐릭터: <code>헐 너 개발자였구나?</code></td></tr>
+      <tr><td>① 원문 보관</td><td>두 메시지를 즉시 저장합니다. 이 순간부터 원문으로는 검색이 됩니다. 롤플레이 장면 밖임을 표시합니다.</td></tr>
+      <tr><td>② AI 제안</td><td><code>사용자는 2026-09-25에 카카오 면접이 있다</code>, 인용 <code>다음 주 금요일에 카카오 면접 있어</code>, 종류 = 계획, 결과 미정 = 예. AI가 캐릭터의 말로 "사용자는 개발자다"를 제안하더라도 다음 단계에서 걸러집니다.</td></tr>
+      <tr><td>③ 코드 검사</td><td>인용이 원문에 글자 그대로 있는지 확인합니다. 근거가 사용자 메시지인지 확인합니다(캐릭터 말은 사용자 사실의 근거가 될 수 없음). 날짜는 규칙으로 다시 계산합니다. 가정·일반론, 비밀번호 같은 정보, 사용자가 잊으라고 한 내용인지 확인합니다.</td></tr>
+      <tr><td>④ 거르기</td><td>며칠 뒤 회상할 때 다른 캐릭터와의 대화, 롤플레이 장면 기억, 대체된 옛 사실, 기한 지난 사실, 잊은 기억은 <b>검색 전에 아예 뺍니다.</b></td></tr>
+      <tr><td>⑤⑥ 검색·판단</td><td>"나 그때 말한 거 붙었어!"처럼 주제어가 없는 질문도 있으므로, 결과를 기다리는 일(면접)은 14일 동안 별도 칸에 넣어 줍니다.</td></tr>
+      <tr><td>⑦ 전달</td><td><code>[결과를 기다리는 일] - [2026-09-25, 3일 전 · 직접 말함] 사용자는 2026-09-25에 카카오 면접이 있다</code>. 답변 담당은 이 카드로 "축하해! 카카오 면접 붙었구나"라고 답할 수 있습니다.</td></tr>
+    </table></div>
+  </div>
+  <details><summary>용어 사전</summary>
+    <div class="scroll"><table>
+      <tr><td><b>원문 / 증거</b></td><td>사용자가 실제로 보낸 메시지 그대로</td></tr>
+      <tr><td><b>기억 (카드)</b></td><td>AI가 원문에서 정리한 한 줄 사실과 그 근거 인용·날짜·종류를 묶은 것</td></tr>
+      <tr><td><b>관계</b></td><td>(사용자, 캐릭터) 한 쌍. 기억은 기본적으로 그 관계 안에서만 보임</td></tr>
+      <tr><td><b>누설</b></td><td>보여 주면 안 되는 기억이 나오는 것</td></tr>
+      <tr><td><b>정책 규칙</b></td><td>"이 상황에서 보여도 되는 기억인가"를 판정하는 코드 규칙</td></tr>
+      <tr><td><b>교차 인코더</b></td><td>질문과 기억 문장을 함께 읽고 관련도를 점수로 매기는 작은 모델</td></tr>
+      <tr><td><b>BM25 / 형태소 분석</b></td><td>단어가 얼마나 겹치는지로 찾는 고전적인 검색 / 한국어 문장을 단어 원형으로 쪼개는 도구</td></tr>
+      <tr><td><b>임베딩 (의미 검색)</b></td><td>문장을 숫자 벡터로 바꿔, 단어가 달라도 뜻이 비슷하면 찾는 방법</td></tr>
+      <tr><td><b>신뢰구간</b></td><td>시나리오를 다시 뽑아 계산했을 때 점수가 오갈 수 있는 범위(95%). 두 방식의 범위가 겹치면 "차이가 확실하지 않다"고 봄</td></tr>
+    </table></div>
+  </details>
 </section>
 
-<section id="main">
-  <span class="eyebrow">본 비교 · 질문 402개</span>
-  <h2>다섯 방식의 성적</h2>
-  <div class="fig">
+<section id="features">
+  <h2><span class="secnum">3</span>특징과 근거</h2>
+  <p class="tldr">설계의 특징마다 어떤 문제를 풀려고 했는지, 실제로 효과가 있었는지를 다른 것은 그대로 두고 그 특징만 빼 보는 비교로 확인했습니다.</p>
+  <div class="grid2" id="feats"></div>
+</section>
+
+<section id="compare">
+  <h2><span class="secnum">4</span>비교 결과</h2>
+  <p class="tldr">제안 방식은 누설률이 압도적으로 낮고 회상률은 가장 높습니다. 다만 회상률 차이는 오차 범위 안이고, "모름 판정"은 기억만 쓰는 방식이 더 잘했습니다.</p>
+  <div class="box">
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-      <div class="seg" role="group" aria-label="조건">
-        <button id="w6" aria-pressed="true">지난 대화가 화면에 있을 때</button>
-        <button id="w0" aria-pressed="false">새 대화방 (지난 대화 없음)</button>
-      </div>
-      <div class="legend"><span><span class="sw" style="background:var(--accent)"></span>제안 방식</span><span><span class="sw" style="background:var(--base)"></span>비교 대상</span><span>점 = 평균, 선 = 95% 범위</span></div>
+      <div class="seg" role="group" aria-label="조건"><button id="c6" aria-pressed="true">최근 대화가 화면에 있을 때</button><button id="c0" aria-pressed="false">새 대화방 (화면에 없음)</button></div>
+      <div class="legend"><span><span class="sw" style="background:var(--accent)"></span>제안 방식</span><span><span class="sw" style="background:var(--base)"></span>비교 대상</span><span>막대 끝 가는 선 = 95% 범위</span></div>
     </div>
-    <div class="scroll"><svg id="dots" viewBox="0 0 900 260" width="100%" role="img" aria-label="회상률과 누설률 비교"></svg></div>
-    <figcaption>회상률: 필요한 기억을 찾은 비율(높을수록 좋음). 누설률: 나오면 안 되는 기억(옛 값·롤플레이·다른 캐릭터에게 한 말·지운 내용·캐릭터의 추측)이 나온 질문의 비율(낮을수록 좋음). 범위는 시나리오 24개를 다시 뽑아 계산했습니다.</figcaption>
+    <div class="scroll"><svg id="bars" viewBox="0 0 780 300" width="100%" role="img" aria-label="다섯 방식의 회상률, 누설률, 모름 판정"></svg></div>
+    <p class="small muted">질문 402개, 시나리오 24개 기준입니다. 점선은 요구사항 목표입니다(회상률 80% 이상, 누설률 2% 이하).</p>
   </div>
-  <div class="col"><p><b>무엇이 다른가.</b> 단순한 방식들은 아무 문턱 없이 늘 기억 8개를 돌려줍니다. 그래서 "며칠 전 얘기"처럼 그냥 찾는 질문은 오히려 더 많이 맞힙니다. 대신 옛 값·롤플레이 설정·지운 내용·다른 캐릭터에게 한 말까지 함께 내보냅니다. 제안 방식은 반대로, 새는 것을 막는 대신 필요한 기억 일부를 버리는 대가를 치릅니다.</p></div>
+  <div class="grid3">
+    <div class="box"><h3><span class="pill g">이긴 곳</span> 단순한 방식들보다</h3><ul id="wins"></ul></div>
+    <div class="box"><h3><span class="pill n">비슷한 곳</span></h3><ul id="ties"></ul></div>
+    <div class="box"><h3><span class="pill b">진 곳</span> 단순한 방식들보다</h3><ul id="losses"></ul></div>
+  </div>
+  <div class="box"><h3>왜 이렇게 갈리나</h3>
+    <p>단순한 방식(원문 검색, 흔한 추출)은 <b>문턱 없이 늘 기억 8개를 꽉 채워</b> 돌려줍니다. 그래서 그냥 찾기만 하면 되는 질문("며칠 전 그 얘기", "오래전 중요한 일", "예전엔 어디 다녔지?")에서는 더 많이 맞힙니다. 대신 옛 값, 롤플레이 설정, 지운 내용, 다른 캐릭터에게 한 말까지 같이 내보냅니다. 제안 방식은 이런 것을 규칙으로 걸러 내고 "답이 되나?" 판단을 넘은 것만 줍니다. 그래서 덜 새는 대신 일부를 놓칩니다.</p>
+  </div>
+  <div class="box"><h3>기억만 쓰는 방식(기존 설계형)과의 차이</h3><ul id="vsB3"></ul></div>
+  <details><summary>질문 종류 24가지 전체 표 열기</summary><div class="scroll"><table id="types"></table></div>
+    <p class="small muted">n은 질문 수입니다. 질문이 7~17개뿐인 종류가 많으니 방향을 보는 용도로 읽어 주세요.</p></details>
 </section>
 
-<section id="types">
-  <span class="eyebrow">질문 종류별</span>
-  <h2>어디서 이기고 어디서 지는가</h2>
-  <div class="fig">
-    <div class="scroll"><table class="heat" id="heat"></table></div>
-    <figcaption>칸 색: 초록 = 좋음, 노랑 = 보통, 빨강 = 나쁨. 회상(%)은 높을수록, 누설(%)은 낮을수록 좋습니다. n은 질문 수입니다. 질문이 7~17개뿐인 종류가 많아 방향을 보는 용도로 읽어 주세요.</figcaption>
-  </div>
-</section>
-
-<section id="ablation">
-  <span class="eyebrow">설계 선택별 비교</span>
-  <h2>하나씩 빼면 무엇이 달라지나</h2>
-  <div class="fig">
-    <div class="scroll"><table id="abl"></table></div>
-    <figcaption>다른 것은 모두 그대로 두고 하나만 바꿨습니다. 차이(%p)는 제안 방식 기준입니다. 막는 규칙을 끄면 누설이 크게 늘고, "답이 되나?" 판단을 빼면 모르는 것 판정이 무너집니다. 한국어 키워드는 글자 3개 단위가 형태소 분석보다 조금 더 좋게 나왔습니다(차이는 작음).</figcaption>
-  </div>
+<section id="parts">
+  <h2><span class="secnum">5</span>부품별 검증: 하나씩 빼 보기</h2>
+  <p class="tldr">효과가 뚜렷한 부품은 정책 규칙, "답이 되나?" 판단, 의미 검색, 장면 추적입니다. 효과가 작은 부품도 있고, 형태소 분석은 오히려 단순한 방법과 같거나 조금 못했습니다.</p>
+  <div class="box"><div class="scroll"><table id="abl"></table></div>
+    <p class="small muted">모든 비교는 같은 시험지에서 다른 것은 그대로 두고 하나만 바꿨습니다. 차이(%p)는 제안 방식과의 차이입니다. 초록은 제안 방식이 더 좋다는 뜻, 빨강은 바꾼 쪽이 더 좋다는 뜻입니다.</p></div>
 </section>
 
 <section id="scale">
-  <span class="eyebrow">규모와 속도</span>
-  <h2>기억이 쌓이면</h2>
+  <h2><span class="secnum">6</span>규모와 속도</h2>
+  <p class="tldr">기억이 1,000개 넘게 쌓이면 모든 방식의 회상률이 목표 아래로 떨어집니다. 회상 속도는 1,000건까지 여유 있고, 3,000건에서 목표를 조금 넘습니다.</p>
   <div class="grid2">
-    <div class="fig">
-      <h3>찾는 정확도 (같은 대화 8개)</h3>
-      <svg id="slope" viewBox="0 0 420 240" width="100%" role="img" aria-label="기억이 많아졌을 때 회상률 변화"></svg>
-      <figcaption id="scalecap"></figcaption>
-    </div>
-    <div class="fig">
-      <h3>회상 시간 (GPU, 95번째 백분위)</h3>
+    <div class="box"><h3>방해 잡담 2,900줄을 넣었을 때 회상률</h3>
+      <svg id="slope" viewBox="0 0 420 240" width="100%" role="img" aria-label="규모에 따른 회상률"></svg>
+      <p class="small muted" id="scaleCap"></p></div>
+    <div class="box"><h3>회상 시간 (GPU, 느린 쪽 5%)</h3>
       <svg id="lat" viewBox="0 0 420 240" width="100%" role="img" aria-label="메시지 수에 따른 회상 시간"></svg>
-      <figcaption>목표는 150ms(점선)입니다. 1,000건까지는 여유가 있고, 3,000건에서 5ms를 넘으며, 10,000건에서는 크게 넘습니다. 가장 오래 걸리는 단계는 "보여도 되는 것 거르기"입니다.</figcaption>
-    </div>
+      <p class="small muted">목표는 150ms입니다. 가장 오래 걸리는 단계는 "보여도 되는 것 거르기"로, 회상할 때마다 그 관계의 기억을 전부 불러 검사하기 때문입니다. GPU가 없으면 "답이 되나?" 판단에만 약 470ms가 더 듭니다.</p></div>
   </div>
 </section>
 
-<section id="req">
-  <span class="eyebrow">요구사항</span>
-  <h2>요구사항별 충족 여부</h2>
-  <div class="chips" id="chips" role="group" aria-label="판정으로 거르기"></div>
-  <div class="fig"><div class="scroll"><table id="reqt"></table></div></div>
-  <p class="cap">✅ 충족 · ⚠️ 부분 충족(일부 기준만, 또는 목표 근처) · ❌ 미충족. 자세한 근거는 저장소의 docs/05-results.md에 있습니다.</p>
+<section id="reqs">
+  <h2><span class="secnum">7</span>요구사항 충족 여부</h2>
+  <p class="tldr" id="reqTldr"></p>
+  <div class="box"><div class="scroll"><table id="reqt"></table></div></div>
+  <p class="small muted">전체 근거는 저장소의 docs/05-results.md에 있습니다(PRD 기억 요구사항과 기억 부품 요구사항 필수 항목 전부).</p>
 </section>
 
 <section id="human">
-  <span class="eyebrow">기존 설계와의 관계</span>
-  <h2>같은 점과 다른 점</h2>
-  <p class="col">첫 방향은 사람이 만든 기존 설계를 읽기 <b>전에</b> 기록해 두었습니다. 겹치는 결론(원문 인용 검증, 캐릭터별 기억 분리, 정정은 지우지 않고 대체, 키워드+의미 검색)은 따로따로 도달한 것이라 그대로 따랐습니다. 다른 점과 그 결과는 이렇습니다.</p>
-  <div class="fig"><div class="scroll"><table id="difft"></table></div></div>
+  <h2><span class="secnum">8</span>사람이 만든 기존 설계와 비교</h2>
+  <p class="tldr">기존 설계를 읽기 전에 첫 방향을 기록해 두었고, 겹치는 결론은 따랐습니다. 다른 점은 6가지이며, 그중 효과가 확인된 것은 "답이 되나?" 판단과 장면 추적입니다.</p>
+  <div class="box"><h3>같은 점 (따로 도달해서 그대로 채택)</h3>
+    <p>AI가 정리한 기억마다 원문 인용을 붙이고 코드가 대조합니다. 사용자 사실은 기본적으로 그 캐릭터와의 관계 안에서만 보입니다. 정정은 지우지 않고 옛 사실을 "현재 아님"으로 표시합니다. 키워드와 의미 검색을 RRF로 합칩니다. 호칭·꺼리는 것과 임박한 약속은 늘 넣습니다. SQLite로 시작하되 교체할 수 있게 설계합니다.</p></div>
+  <div class="box"><div class="scroll"><table id="diff"></table></div></div>
 </section>
 
-<section id="process">
-  <span class="eyebrow">연구 과정</span>
-  <h2>틀리고 고친 기록</h2>
-  <div class="timeline" id="tl"></div>
-</section>
-
-<section id="limits">
-  <span class="eyebrow">한계와 다음 일</span>
-  <h2>이 결과를 얼마나 믿을 수 있나</h2>
+<section id="trust">
+  <h2><span class="secnum">9</span>신뢰도, 한계, 비용</h2>
   <div class="grid2">
-    <div class="fig"><h3>한계</h3>
-      <ul style="margin:0;padding-left:18px;display:grid;gap:6px">
-        <li>시험 대화는 AI가 쓴 <b>합성 데이터</b>입니다. 실제 대화보다 쉬울 수 있습니다.</li>
-        <li>제안 방식은 Gemini와 OpenAI 모델이 섞여서, 흔한 방식은 주로 OpenAI 모델로 기억을 뽑았습니다. 같은 모델로 고정한 비교가 아닙니다.</li>
-        <li>같은 설정을 두 번 돌려 흔들림을 재지는 않았습니다. 연습 문제에서 흔한 방식은 실행마다 44~80%까지 흔들렸습니다.</li>
-        <li>답변 문장까지는 평가하지 않았습니다. 기억 묶음까지만 쟀습니다. 답변은 다른 팀원 담당입니다.</li>
-        <li>사람 평가가 필요한 항목(자연스러움)은 재지 않았습니다.</li>
-      </ul>
-    </div>
-    <div class="fig"><h3>다음에 할 일 (효과 큰 순)</h3>
-      <ol style="margin:0;padding-left:18px;display:grid;gap:6px">
-        <li><b>"답이 되나?" 문턱 조정:</b> 지금은 필요한 기억까지 버립니다. 기억 종류별 문턱이나 1~2개는 늘 남기는 방식을 시험합니다.</li>
-        <li><b>정정 인식 보강:</b> 같은 주제의 기존 기억과 값이 다르면 코드가 한 번 더 확인합니다.</li>
-        <li><b>규모 대응:</b> 거르기 결과를 저장해 두고 바뀐 것만 다시 계산합니다.</li>
-        <li><b>재생성 차단:</b> 의미 서명 문턱을 다시 맞추고, 오탐 비율을 함께 잽니다.</li>
-        <li><b>사람 평가와 실제 대화</b>로 다시 확인합니다.</li>
-      </ol>
+    <div class="box"><h3>이 결과를 얼마나 믿을 수 있나</h3><ul>
+      <li><b>합성 데이터:</b> AI가 쓴 대화라 실제 사람의 대화와 다를 수 있습니다. 결론은 "이 시험지에서"로 한정합니다.</li>
+      <li><b>모델이 섞임:</b> 무료 한도가 도중에 바닥나, 제안 방식은 Gemini와 OpenAI 모델이 섞였고 흔한 추출 방식은 주로 OpenAI 모델로 돌았습니다.</li>
+      <li><b>반복 측정 없음:</b> 같은 설정을 두 번 돌려 보지 않았습니다. 연습용에서 흔한 추출 방식은 실행마다 44~80%까지 흔들렸습니다.</li>
+      <li><b>답변까지는 안 봄:</b> 기억 카드까지만 채점했습니다. 답변 문장은 다른 팀원 담당입니다.</li>
+      <li><b>사람 평가 없음:</b> 자연스러움 같은 항목은 재지 않았습니다.</li>
+    </ul></div>
+    <div class="box"><h3>비용</h3>
+      <table>
+        <tr><td>총 API 비용</td><td class="r">$<span data-v="spent"></span></td></tr>
+        <tr><td>승인 상한</td><td class="r">$30</td></tr>
+        <tr><td>처음 쓴 모델 (gpt-5.4-mini, 연습용 반복)</td><td class="r">$6.16</td></tr>
+        <tr><td>이후 저가 모델 (Gemini 무료 + gpt-5.4-nano)</td><td class="r">나머지</td></tr>
+        <tr><td>저장된 답으로 전체 재계산</td><td class="r">$0</td></tr>
+      </table>
+      <p class="small muted">처음에 더 싼 모델과 비교하지 않고 중간 가격대 모델을 고른 것은 실수였습니다. 같은 실험을 다시 돌릴 때 저장된 답이 재사용되지 않던 문제도 비용을 늘렸습니다. 둘 다 고쳤습니다.</p>
     </div>
   </div>
+</section>
+
+<section id="log">
+  <h2><span class="secnum">10</span>연구 과정</h2>
+  <p class="tldr">빨간 점은 실패하거나 틀린 판단을 고친 지점입니다.</p>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section id="next">
+  <h2><span class="secnum">11</span>다음 할 일 (효과 큰 순)</h2>
+  <div class="box"><ol>
+    <li><b>"답이 되나?" 문턱 다시 맞추기:</b> "며칠 전 일"(78%)과 "오래된 중요한 일"(33%)을 놓치는 문제. 기억 종류별 문턱, 또는 1~2개는 늘 남기는 방식을 시험합니다.</li>
+    <li><b>정정 알아차리기 보강:</b> 같은 주제의 기존 기억과 값이 다르면 코드가 한 번 더 확인합니다.</li>
+    <li><b>규모 대응:</b> 거르기 결과를 저장해 두고 바뀐 것만 다시 계산합니다. 오래된 원문은 검색 대상에서 빼는 기한을 둡니다.</li>
+    <li><b>재생성 차단:</b> 의미 지문 문턱을 다시 맞추고, 잘못 막는 비율을 함께 잽니다.</li>
+    <li><b>한국어 키워드 기본값 바꾸기:</b> 형태소 분석 대신 글자 3개 단위로 바꿉니다(점수 같거나 조금 높고 의존성이 줄어듦).</li>
+    <li><b>실제 대화와 사람 평가</b>로 다시 확인합니다.</li>
+  </ol></div>
 </section>
 
 <footer>
   <span id="foot"></span>
-  <span>재현: memory-lab README의 명령으로 저장된 AI 응답만 써서 비용 없이 같은 숫자를 다시 계산할 수 있습니다. 정답 파일은 실험 전에 해시로 잠갔습니다.</span>
+  <span>저장소 memory-lab의 README 명령으로, 저장된 AI 응답만 써서 이 페이지의 모든 숫자를 비용 없이 다시 계산할 수 있습니다.</span>
 </footer>
+</main>
 </div>
 
 <script>
 const D = /*__DATA__*/null;
-const NAME = {P:"제안 방식", B3:"기억만 (기존 설계형)", B2:"흔한 추출 (Mem0식)", B1:"원문 검색", B0:"최근 대화만"};
-const pct = x => (x == null ? "—" : (100 * x).toFixed(1));
-const el = (t, a = {}, h = "") => { const e = document.createElement(t); for (const k in a) e.setAttribute(k, a[k]); e.innerHTML = h; return e; };
+const NAME = {P: "제안 방식", B3: "기억만 쓰는 방식", B2: "흔한 추출 방식", B1: "원문 검색", B0: "최근 대화만"};
+const get = p => p.split(".").reduce((o, k) => (o == null ? o : o[k]), D);
+const mean = v => (Array.isArray(v) ? v[0] : v);
+const P1 = x => (x == null ? "—" : (100 * mean(x)).toFixed(1));
+const P0 = x => (x == null ? "—" : Math.round(100 * mean(x)).toString());
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+document.querySelectorAll("[data-v]").forEach(e => { const v = get(e.dataset.v); e.textContent = e.dataset.f === "pct0" ? P0(v) : e.dataset.f === "pct1" ? P1(v) : v; });
 
-// facts
+// ---------- features ----------
 (function () {
-  const m = D.main.P;
-  const facts = [
-    ["82.4%".replace("82.4", pct(m.recall[0])), "필요한 기억을 찾은 비율", true],
-    [pct(m.leak[0]) + "%", "나오면 안 되는 기억이 나온 비율", true],
-    [pct(D.main.B2.leak[0]) + "%", "흔한 추출 방식의 누설률", false],
-    ["402", "고정된 시험 질문", false],
-    ["$" + D.spent, "총 API 비용 (상한 $30)", false],
+  const A = D.ablation, M = D.main, X = D.extraction3, F = D.forget_split;
+  const d = (k, m) => (A[k] && A[k][m] ? (100 * (A[k][m][0] - M.P[m][0])) : null);
+  const sgn = x => (x == null ? "—" : (x > 0 ? "+" : "") + x.toFixed(1));
+  const rate = (k, m) => (X[k][m] && X[k][m].rate != null ? (100 * X[k][m].rate).toFixed(1) : "—");
+  const feats = [
+    ["규칙으로 먼저 거르기", "g", "효과 확실",
+      "다른 캐릭터에게 한 말, 롤플레이 설정, 바뀐 옛 사실, 지운 내용이 섞여 나오면 신뢰가 무너진다. AI 판단은 100% 지켜지지 않는다.",
+      "검색하기 전에 코드 규칙으로 아예 뺀다. 점수를 깎는 정도가 아니라 후보에서 제외한다.",
+      `규칙을 "점수 깎기"로만 바꾸면 누설률 ${P1(M.P.leak)}% → ${P1(A["P-soft"] && A["P-soft"].leak)}%. 무작위 조합 수백 개 테스트에서 다른 캐릭터·장면 밖 누설 0건.`],
+    ["\"답이 되나?\" 판단", "g", "효과 확실",
+      "말한 적 없는 것을 물어도 주제가 비슷한 다른 기억을 끌어와 아는 척하게 된다. 확인해 보니 그런 질문이 오히려 정답 기억보다 유사도 점수가 높았다(0.72 대 0.55).",
+      "질문과 기억 문장을 함께 읽고 관련도를 매기는 교차 인코더를 문턱으로 쓴다(로컬, 무료).",
+      `빼면 모름 판정 ${P1(M.P.abstain_ok)}% → ${P1(A["P-norerank"] && A["P-norerank"].abstain_ok)}%, 회상률도 ${sgn(d("P-norerank", "recall"))}%p.`],
+    ["AI 제안을 코드가 검사", "w", "효과 작음",
+      "AI가 캐릭터의 추측(\"너 개발자지?\")을 사용자 사실로 저장하거나, 원문에 없는 말을 지어낸다.",
+      "기억마다 원문 인용을 받아 글자 그대로 있는지, 근거가 사용자 메시지인지 코드가 확인한다. 가정·일반론은 따로 표시하게 해 거른다.",
+      `캐릭터 말이 사용자 사실이 된 비율 ${rate("P", "char_as_user_fact")}% (흔한 추출 방식 ${rate("B2", "char_as_user_fact")}%). 다만 검사만 끄면 누설 ${sgn(d("P-noguard", "leak"))}%p로, 차이의 대부분은 프롬프트 설계에서 온다.`],
+    ["롤플레이 장면을 구간으로 추적", "g", "효과 있음",
+      "\"우리 지금부터 우주선 승무원이야\" 뒤의 대화는 모두 연기인데, 메시지 하나씩 보면 놓친다.",
+      "장면 시작·끝을 대화 상태로 기억한다. 화면의 버튼 신호가 있으면 그것을 따르고, 없으면 문장 단서와 AI로 판단한다.",
+      `메시지마다 따로 판정하게 바꾸면 회상 ${sgn(d("P-framepm", "recall"))}%p, 모름 판정 ${sgn(d("P-framepm", "abstain_ok"))}%p. 롤플레이가 현실 기억이 된 비율 ${rate("P", "roleplay_as_real")}% (흔한 추출 방식 ${rate("B2", "roleplay_as_real")}%).`],
+    ["지운 내용의 지문만 남기기", "w", "절반 성공",
+      "지운 내용은 흔적 없이 지워야 하지만, 사용자가 같은 말을 다시 해도 다시 기억하면 안 된다. 두 요구가 부딪힌다.",
+      "원문 대신 사용자별 비밀 키로 만든 지문(단어 지문 + 의미 지문)만 남긴다. 계정을 지우면 키가 사라져 지문도 의미가 없어진다.",
+      `지운 원본이 다시 나온 경우 ${F.P.original}/${F.P.n} (원문 검색 ${F.B1.original}/${F.B1.n}). 다른 말로 다시 한 내용이 나온 경우 ${F.P.restated}/${F.P.n} (흔한 추출 방식 ${F.B2.restated}/${F.B2.n}).`],
+    ["늘 넣는 칸 (호칭·꺼리는 것·약속·결과 기다리는 일)", "g", "효과 확실",
+      "\"나 그때 말한 거 붙었어!\"처럼 주제어가 없는 말이나, 질문과 상관없이 늘 알아야 하는 것(호칭, 하지 말라고 한 것)은 검색으로 찾을 수 없다.",
+      "질문과 상관없이 늘 넣는 칸을 따로 둔다. 결과를 기다리는 일은 14일 동안 넣는다.",
+      `호칭·꺼리는 것 포함률 ${P0(D.types.P.core_always.recall)}% (원문 검색·흔한 추출 0%), 며칠 안 약속 ${P0(D.types.P.upcoming.recall)}%.`],
+    ["날짜는 규칙 우선, 모르면 AI", "g", "효과 확실",
+      "\"다음 주 금요일\"을 AI가 틀리게 계산하면 약속 날짜가 엉킨다.",
+      "한국어 상대 시간 규칙(한 주는 월요일 시작)으로 먼저 계산하고, 규칙이 모르는 표현만 AI 값을 쓴다.",
+      `대화 속 날짜 정답률: 규칙+AI ${rate("P", "time_event_date")}%, AI만 ${rate("P", "time_llm_event_date")}%, 규칙만 ${rate("P", "time_rule")}%. 시간 표현 180개 단독 시험에서는 규칙이 100%.`],
+    ["정리 안 된 원문도 찾기", "w", "효과 불확실",
+      "AI가 놓친 말이나 방금 한 말은 기억으로 정리되기 전이라 찾을 수 없다. 새 대화방이면 화면에도 없다.",
+      "아직 기억이 없는 사용자 원문도 같은 규칙으로 걸러 검색한다.",
+      `기억만 쓰는 방식보다 회상 +${(100 * (M.P.recall[0] - M.B3.recall[0])).toFixed(1)}%p, 새 대화방에서는 +${(100 * (D.newroom.P.recall[0] - D.newroom.B3.recall[0])).toFixed(1)}%p. 다만 오차 범위가 겹치고, 기억이 많을 때는 오히려 조금 낮다.`],
+    ["다시 계산할 수 있는 구조", "g", "확인됨",
+      "규칙을 바꿨을 때 같은 대화에서 결과가 어떻게 달라지는지 비교할 수 있어야 한다(PRD NFR-02). 매번 AI를 다시 부르면 비싸다.",
+      "대화 원본과 사용자 조작 기록을 원본으로 두고, AI 응답을 저장해 두었다가 다시 쓴다. 기억 ID도 내용에서 결정적으로 만든다.",
+      "5장의 부품별 비교 10개와 최종 재계산을 모두 저장된 답으로 했다(추가 비용 $0, 같은 점수 재현)."],
   ];
-  const box = document.getElementById("facts");
-  facts.forEach(([v, k, hl]) => box.appendChild(el("div", {class: "fact" + (hl ? " hl" : "")}, `<span class="v">${v}</span><span class="k">${k}</span>`)));
+  const box = document.getElementById("feats");
+  feats.forEach(([t, c, v, prob, sol, ev]) => {
+    const e = document.createElement("div"); e.className = "box feat";
+    e.innerHTML = `<h3>${t}<span class="pill ${c}">${v}</span></h3><div class="row"><b>문제</b><span>${prob}</span></div><div class="row"><b>해결</b><span>${sol}</span></div><div class="row"><b>근거</b><span>${ev}</span></div>`;
+    box.appendChild(e);
+  });
 })();
 
-// dot-whisker
-function drawDots(which) {
-  const svg = document.getElementById("dots");
-  const rows = ["P", "B3", "B2", "B1", "B0"];
-  const S = D[which];
-  const L = 190, W = 300, gap = 70, top = 34, rh = 40;
-  const panels = [["recall", "회상률 (높을수록 좋음)", 50, 100], ["leak", "누설률 (낮을수록 좋음)", 0, 100]];
+// ---------- bars ----------
+function drawBars(which) {
+  const S = D[which], keys = ["P", "B3", "B2", "B1", "B0"], svg = document.getElementById("bars");
+  const panels = [["recall", "회상률 (높을수록 좋음)", 0.80], ["leak", "누설률 (낮을수록 좋음)", 0.02], ["abstain_ok", "모름 판정 (높을수록 좋음)", null]];
+  const L = 150, PW = 190, G = 20, top = 34, rh = 46, bh = 18;
   let s = "";
-  panels.forEach(([m, label, lo, hi], pi) => {
-    const x0 = L + pi * (W + gap), sx = v => x0 + (v * 100 - lo) / (hi - lo) * W;
-    s += `<text x="${x0}" y="16" font-size="13" font-weight="600">${label}</text>`;
-    const ticks = m === "recall" ? [50, 60, 70, 80, 90, 100] : [0, 20, 40, 60, 80, 100];
-    ticks.forEach(t => {
-      const x = x0 + (t - lo) / (hi - lo) * W;
-      s += `<line class="ax" x1="${x}" x2="${x}" y1="${top - 6}" y2="${top + rh * rows.length - 10}" stroke-width="1"/>`;
-      s += `<text class="tick" x="${x}" y="${top + rh * rows.length + 6}" text-anchor="middle">${t}</text>`;
-    });
-    if (m === "recall") { const x = x0 + (80 - lo) / (hi - lo) * W; s += `<line x1="${x}" x2="${x}" y1="${top - 6}" y2="${top + rh * rows.length - 10}" stroke="${css('--warn')}" stroke-dasharray="4 3" stroke-width="1.5"/><text class="tick" x="${x + 4}" y="${top - 10}">목표 80</text>`; }
-    if (m === "leak") { const x = x0 + (2 - lo) / (hi - lo) * W; s += `<line x1="${x}" x2="${x}" y1="${top - 6}" y2="${top + rh * rows.length - 10}" stroke="${css('--warn')}" stroke-dasharray="4 3" stroke-width="1.5"/><text class="tick" x="${x + 4}" y="${top - 10}">목표 2</text>`; }
-    rows.forEach((k, i) => {
+  panels.forEach(([m, label, target], pi) => {
+    const x0 = L + pi * (PW + G), sx = v => x0 + v * PW;
+    s += `<text x="${x0}" y="16" font-size="12.5" font-weight="600">${label}</text>`;
+    [0, 0.5, 1].forEach(t => { s += `<line class="ax" x1="${sx(t)}" x2="${sx(t)}" y1="${top - 4}" y2="${top + rh * keys.length - 14}"/><text class="tick" x="${sx(t)}" y="${top + rh * keys.length + 2}" text-anchor="middle">${t * 100}</text>`; });
+    if (target != null) s += `<line x1="${sx(target)}" x2="${sx(target)}" y1="${top - 4}" y2="${top + rh * keys.length - 14}" stroke="${css('--warn')}" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+    keys.forEach((k, i) => {
       const v = S[k] && S[k][m]; if (!v) return;
-      const y = top + i * rh + 8, c = k === "P" ? css("--accent") : css("--base");
-      s += `<line x1="${sx(v[1])}" x2="${sx(v[2])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
-      s += `<circle cx="${sx(v[0])}" cy="${y}" r="6" fill="${c}"/>`;
-      s += `<text class="tick" x="${Math.min(sx(v[2]) + 8, x0 + W - 2)}" y="${y - 9}" text-anchor="${sx(v[2]) + 40 > x0 + W ? 'end' : 'start'}">${pct(v[0])}</text>`;
+      const y = top + i * rh, c = k === "P" ? css("--accent") : css("--base");
+      s += `<rect x="${x0}" y="${y}" width="${Math.max(1, v[0] * PW)}" height="${bh}" fill="${c}" rx="2"/>`;
+      s += `<line x1="${sx(v[1])}" x2="${sx(v[2])}" y1="${y + bh / 2}" y2="${y + bh / 2}" stroke="${css('--ink')}" stroke-width="1.2" opacity=".55"/>`;
+      const tx = v[0] * PW > PW - 34 ? sx(v[0]) - 4 : sx(Math.max(v[0], v[2])) + 4;
+      const anchor = v[0] * PW > PW - 34 ? "end" : "start";
+      const fill = anchor === "end" ? css("--bg") : css("--ink");
+      s += `<text x="${tx}" y="${y + 13}" font-size="11.5" font-family="var(--f-mono)" text-anchor="${anchor}" fill="${fill}" style="fill:${fill}">${P1(v)}</text>`;
     });
   });
-  rows.forEach((k, i) => { s += `<text x="0" y="${top + i * rh + 12}" font-size="13" ${k === "P" ? 'font-weight="600"' : ''}>${NAME[k]}</text>`; });
+  keys.forEach((k, i) => { s += `<text x="0" y="${top + i * rh + 13}" font-size="13" ${k === "P" ? 'font-weight="700"' : ""}>${NAME[k]}</text>`; });
   svg.innerHTML = s;
 }
-const b6 = document.getElementById("w6"), b0 = document.getElementById("w0");
-b6.onclick = () => { b6.setAttribute("aria-pressed", "true"); b0.setAttribute("aria-pressed", "false"); drawDots("main"); };
-b0.onclick = () => { b0.setAttribute("aria-pressed", "true"); b6.setAttribute("aria-pressed", "false"); drawDots("newroom"); };
+const c6 = document.getElementById("c6"), c0 = document.getElementById("c0");
+c6.onclick = () => { c6.setAttribute("aria-pressed", "true"); c0.setAttribute("aria-pressed", "false"); drawBars("main"); };
+c0.onclick = () => { c0.setAttribute("aria-pressed", "true"); c6.setAttribute("aria-pressed", "false"); drawBars("newroom"); };
 
-// heat table
+// ---------- wins / ties / losses ----------
+const TL = {recall_gap: "며칠 뒤 다시 물음", short_dialog: "3~4턴 짧은 대화 뒤", fresh_cross_device: "다른 기기에서 바로", alias: "다른 호칭 (엄마=어머니)", referent: "'그거', '그때'", important_old: "오래전 중요한 일", time_range: "'지난주에 무슨 얘기?'", core_always: "호칭·꺼리는 것", upcoming: "며칠 안 약속", scene_resume: "롤플레이 이어 가기", share: "다른 캐릭터와 공유한 기억", lock: "잠근 기억", edit: "고친 기억", restore: "정정 기억 지우면 옛 사실 복원", correction_current: "사실이 바뀐 뒤", correction_past: "'예전에는?'", expiry: "기한 지난 사실", scope_leak: "다른 캐릭터에게 한 말", roleplay_leak: "롤플레이 설정 (장면 밖)", char_utterance_leak: "캐릭터의 추측", trap: "가정·남 얘기·일반론", delete_regen: "영구 삭제 뒤", forget_regen: "'잊어줘' 뒤", abstain: "말한 적 없는 것"};
 (function () {
-  const T = D.types, keys = ["P", "B3", "B2", "B1", "B0"];
-  const LBL = {recall_gap:"며칠 뒤 다시 물음", short_dialog:"3~4턴 짧은 대화 뒤", fresh_cross_device:"다른 기기에서 바로", alias:"다른 호칭 (엄마=어머니)", referent:"'그거', '그때'", important_old:"오래된 중요한 일", time_range:"'지난주에 무슨 얘기?'", core_always:"호칭·꺼리는 것 (늘 포함)", upcoming:"며칠 안 약속 (늘 포함)", scene_resume:"롤플레이 이어 가기", share:"다른 캐릭터와 공유한 기억", lock:"잠근 기억", edit:"고친 기억", restore:"정정 기억 지우면 옛 사실 복원", correction_current:"정정 뒤 현재 값", correction_past:"'예전에는?'", expiry:"기한 지난 사실", scope_leak:"다른 캐릭터에게 한 말", roleplay_leak:"장면 밖에서 롤플레이 설정", char_utterance_leak:"캐릭터의 추측", trap:"가정·남 얘기·일반론", delete_regen:"영구 삭제 뒤", forget_regen:"잊어줘 뒤", abstain:"말한 적 없는 것 (모름 판정)"};
-  const order = Object.keys(LBL);
-  const t = document.getElementById("heat");
-  let h = `<thead><tr><th>질문 종류</th>${keys.map(k => `<th class="n">${NAME[k]}</th>`).join("")}</tr></thead><tbody>`;
-  const cls = (m, v) => { if (v == null) return ""; const g = m === "leak" ? 1 - v : v; return g >= 0.85 ? "p-good" : g >= 0.65 ? "p-warn" : "p-bad"; };
-  order.forEach(tp => {
-    const any = T.P[tp]; if (!any) return;
-    const m = "abstain_ok" in any ? "abstain_ok" : ("leak" in any && !("recall" in any)) ? "leak" : ("recall" in any ? "recall" : "leak");
-    const m2 = "leak" in any && "recall" in any ? "leak" : null;
-    h += `<tr><td>${LBL[tp]}</td>` + keys.map(k => {
-      const v = (T[k] || {})[tp] || {};
-      let txt = `<span class="pill ${cls(m, v[m])}">${m === "leak" ? "누설 " : m === "abstain_ok" ? "판정 " : ""}${v[m] == null ? "—" : Math.round(100 * v[m])}</span>`;
-      if (m2 && v[m2] != null) txt += ` <span class="pill ${cls("leak", v[m2])}">누설 ${Math.round(100 * v[m2])}</span>`;
-      return `<td class="c">${txt}</td>`;
+  const T = D.types, simple = ["B2", "B1", "B0"];
+  const score = (k, t) => { const v = T[k][t] || {}; if ("abstain_ok" in v) return v.abstain_ok; if ("leak" in v && !("recall" in v)) return 1 - v.leak; if ("leak" in v && "recall" in v) return (v.recall + (1 - v.leak)) / 2; return v.recall; };
+  const desc = (k, t) => { const v = T[k][t] || {}; if ("abstain_ok" in v) return `판정 ${P0(v.abstain_ok)}%`; const a = []; if ("recall" in v) a.push(`회상 ${P0(v.recall)}`); if ("leak" in v) a.push(`누설 ${P0(v.leak)}`); return a.join(" · ") + "%"; };
+  const wins = [], ties = [], losses = [];
+  Object.keys(TL).forEach(t => {
+    if (!T.P[t]) return;
+    const p = score("P", t), best = simple.reduce((b, k) => (score(k, t) > score(b, t) ? k : b), simple[0]), bs = score(best, t);
+    const item = `<b>${TL[t]}</b> <span class="muted small">— 제안 ${desc("P", t)} / 단순 중 최고(${NAME[best]}) ${desc(best, t)}</span>`;
+    (p - bs > 0.08 ? wins : bs - p > 0.08 ? losses : ties).push(item);
+  });
+  const put = (id, arr) => { document.getElementById(id).innerHTML = arr.map(x => `<li>${x}</li>`).join(""); };
+  put("wins", wins); put("ties", ties); put("losses", losses);
+  const vs = [];
+  Object.keys(TL).forEach(t => { if (!T.P[t] || !T.B3[t]) return; const diff = score("P", t) - score("B3", t); if (Math.abs(diff) > 0.08) vs.push([diff, `<b>${TL[t]}</b>: 제안 ${desc("P", t)} / 기억만 ${desc("B3", t)} <span class="pill ${diff > 0 ? "g" : "b"}">${diff > 0 ? "제안이 나음" : "기억만이 나음"}</span>`]); });
+  vs.sort((a, b) => b[0] - a[0]);
+  vs.push([0, `<b>전체:</b> 회상 ${P1(D.main.P.recall)}% 대 ${P1(D.main.B3.recall)}% · 누설 ${P1(D.main.P.leak)}% 대 ${P1(D.main.B3.leak)}% · 새 대화방 회상 ${P1(D.newroom.P.recall)}% 대 ${P1(D.newroom.B3.recall)}%. 모두 오차 범위가 겹칩니다.`]);
+  document.getElementById("vsB3").innerHTML = vs.map(x => `<li>${x[1]}</li>`).join("");
+  // full table
+  const keys = ["P", "B3", "B2", "B1", "B0"];
+  const cls = (m, v) => { if (v == null) return "n"; const g = m === "leak" ? 1 - v : v; return g >= 0.85 ? "g" : g >= 0.65 ? "w" : "b"; };
+  let h = `<tr><th>질문 종류 (n)</th>${keys.map(k => `<th>${NAME[k]}</th>`).join("")}</tr>`;
+  Object.keys(TL).forEach(t => {
+    if (!T.P[t]) return;
+    h += `<tr><td>${TL[t]} <span class="muted small">(${D.n_types[t]})</span></td>` + keys.map(k => {
+      const v = T[k][t] || {}; const parts = [];
+      if ("recall" in v) parts.push(`<span class="pill ${cls("recall", v.recall)}">회상 ${P0(v.recall)}</span>`);
+      if ("leak" in v) parts.push(`<span class="pill ${cls("leak", v.leak)}">누설 ${P0(v.leak)}</span>`);
+      if ("abstain_ok" in v) parts.push(`<span class="pill ${cls("recall", v.abstain_ok)}">판정 ${P0(v.abstain_ok)}</span>`);
+      return `<td>${parts.join(" ")}</td>`;
     }).join("") + `</tr>`;
   });
-  t.innerHTML = h + "</tbody>";
+  document.getElementById("types").innerHTML = h;
 })();
 
-// ablation
+// ---------- ablation ----------
 (function () {
-  const A = D.ablation, base = D.main.P;
-  const LBL = {"P-soft":"막는 규칙을 '점수 깎기'로만", "P-nopolicy":"막는 규칙 끔", "P-noguard":"원문 인용·화자 검사 끔", "P-framepm":"장면을 메시지마다 따로 판정", "P-char3":"한국어 키워드: 글자 3개 단위", "P-char2":"한국어 키워드: 글자 2개 단위", "P-bm25":"키워드 검색만 (의미 검색 끔)", "P-dense":"의미 검색만 (키워드 끔)", "P-nodecay":"사소한 옛 기억 약화 끔", "P-norerank":"'답이 되나?' 판단 끔"};
-  const t = document.getElementById("abl");
-  if (!A || !Object.keys(A).length) { t.innerHTML = "<tr><td>설계 선택별 비교 결과를 아직 계산하지 않았습니다.</td></tr>"; return; }
-  const d = (v, b, inv) => { if (!v || !b) return "—"; const x = 100 * (v[0] - b[0]); const good = inv ? x < -0.5 : x > 0.5, bad = inv ? x > 0.5 : x < -0.5; return `<span class="pill ${good ? "p-good" : bad ? "p-bad" : "p-none"}">${x > 0 ? "+" : ""}${x.toFixed(1)}</span>`; };
-  let h = `<thead><tr><th>바꾼 것</th><th class="n">회상 %</th><th class="n">차이</th><th class="n">누설 %</th><th class="n">차이</th><th class="n">모름 판정 %</th><th class="n">차이</th></tr></thead><tbody>`;
-  h += `<tr class="me"><td>제안 방식 (기준)</td><td class="n">${pct(base.recall[0])}</td><td class="n"></td><td class="n">${pct(base.leak[0])}</td><td class="n"></td><td class="n">${pct(base.abstain_ok[0])}</td><td class="n"></td></tr>`;
-  Object.keys(LBL).forEach(k => { const v = A[k]; if (!v) return; h += `<tr><td>${LBL[k]}</td><td class="n">${pct(v.recall[0])}</td><td class="n">${d(v.recall, base.recall)}</td><td class="n">${pct(v.leak[0])}</td><td class="n">${d(v.leak, base.leak, true)}</td><td class="n">${pct(v.abstain_ok[0])}</td><td class="n">${d(v.abstain_ok, base.abstain_ok)}</td></tr>`; });
-  t.innerHTML = h + "</tbody>";
+  const A = D.ablation, B = D.main.P;
+  const rows = [
+    ["P-soft", "규칙을 '점수 깎기'로만", "규칙으로 아예 빼야 하나?"],
+    ["P-nopolicy", "규칙 끔", "규칙이 필요한가?"],
+    ["P-norerank", "'답이 되나?' 판단 끔", "교차 인코더가 필요한가?"],
+    ["P-bm25", "키워드 검색만", "의미 검색이 필요한가?"],
+    ["P-dense", "의미 검색만", "키워드 검색이 필요한가?"],
+    ["P-framepm", "장면을 메시지마다 따로 판정", "장면을 구간으로 추적해야 하나?"],
+    ["P-noguard", "원문 인용·화자 검사 끔", "코드 검사가 필요한가?"],
+    ["P-nodecay", "사소한 옛 기억 약화 끔", "약화가 필요한가?"],
+    ["P-char3", "키워드: 형태소 대신 글자 3개 단위", "형태소 분석이 필요한가?"],
+    ["P-char2", "키워드: 글자 2개 단위", "형태소 분석이 필요한가?"],
+  ];
+  const cell = (v, base, inv) => {
+    if (!v) return "<td class='r'>—</td><td class='r'></td>";
+    const x = 100 * (v[0] - base[0]), better = inv ? x > 0.5 : x < -0.5, worse = inv ? x < -0.5 : x > 0.5;
+    return `<td class="r">${P1(v)}</td><td class="r"><span class="pill ${better ? "g" : worse ? "b" : "n"}">${x > 0 ? "+" : ""}${x.toFixed(1)}</span></td>`;
+  };
+  let h = `<tr><th>바꾼 것</th><th>확인하려는 질문</th><th class="r">회상</th><th class="r">차이</th><th class="r">누설</th><th class="r">차이</th><th class="r">모름 판정</th><th class="r">차이</th></tr>`;
+  h += `<tr class="me"><td><b>제안 방식 (기준)</b></td><td></td><td class="r">${P1(B.recall)}</td><td></td><td class="r">${P1(B.leak)}</td><td></td><td class="r">${P1(B.abstain_ok)}</td><td></td></tr>`;
+  rows.forEach(([k, label, q]) => { const v = A[k]; if (!v) return; h += `<tr><td>${label}</td><td class="muted">${q}</td>${cell(v.recall, B.recall, true)}${cell(v.leak, B.leak, false)}${cell(v.abstain_ok, B.abstain_ok, true)}</tr>`; });
+  document.getElementById("abl").innerHTML = h;
 })();
 
-// slope
+// ---------- scale ----------
 (function () {
-  const svg = document.getElementById("slope"), N = D.scale.normal, B = D.scale.big;
-  const keys = ["P", "B3", "B1"], x1 = 110, x2 = 310, sy = v => 210 - (v * 100 - 50) / 50 * 180;
+  const svg = document.getElementById("slope"), N = D.scale.normal, B = D.scale.big, keys = ["P", "B3", "B1"];
+  const x1 = 110, x2 = 300, sy = v => 205 - (v - 0.5) / 0.5 * 180;
   let s = "";
-  [50, 60, 70, 80, 90, 100].forEach(t => { const y = sy(t / 100); s += `<line class="ax" x1="${x1 - 10}" x2="${x2 + 10}" y1="${y}" y2="${y}"/><text class="tick" x="${x1 - 16}" y="${y + 4}" text-anchor="end">${t}</text>`; });
+  [0.5, 0.6, 0.7, 0.8, 0.9, 1].forEach(t => { const y = sy(t); s += `<line class="ax" x1="${x1 - 10}" x2="${x2 + 10}" y1="${y}" y2="${y}"/><text class="tick" x="${x1 - 16}" y="${y + 4}" text-anchor="end">${Math.round(t * 100)}</text>`; });
   s += `<line x1="${x1 - 10}" x2="${x2 + 10}" y1="${sy(0.8)}" y2="${sy(0.8)}" stroke="${css('--warn')}" stroke-dasharray="4 3"/>`;
-  s += `<text class="tick" x="${x1}" y="228" text-anchor="middle">평소</text><text class="tick" x="${x2}" y="228" text-anchor="middle">방해 대화 추가</text>`;
+  s += `<text class="tick" x="${x1}" y="228" text-anchor="middle">평소</text><text class="tick" x="${x2}" y="228" text-anchor="middle">잡담 2,900줄 추가</text>`;
   const placed = [];
   keys.forEach(k => {
     if (!N[k] || !B[k]) return;
     const a = N[k].recall[0], b = B[k].recall[0], c = k === "P" ? css("--accent") : css("--base");
-    s += `<line x1="${x1}" y1="${sy(a)}" x2="${x2}" y2="${sy(b)}" stroke="${c}" stroke-width="${k === "P" ? 3 : 2}"/>`;
-    s += `<circle cx="${x1}" cy="${sy(a)}" r="4.5" fill="${c}"/><circle cx="${x2}" cy="${sy(b)}" r="4.5" fill="${c}"/>`;
-    let y = sy(b) + 4; while (placed.some(p => Math.abs(p - y) < 13)) y += 13; placed.push(y);
-    s += `<text x="${x2 + 10}" y="${y}" font-size="12" ${k === "P" ? 'font-weight="600"' : ''}>${pct(b)} ${k === "P" ? "제안" : k === "B3" ? "기억만" : "원문"}</text>`;
-    s += `<text class="tick" x="${x1 - 6}" y="${sy(a) - 7}" text-anchor="end">${pct(a)}</text>`;
+    s += `<line x1="${x1}" y1="${sy(a)}" x2="${x2}" y2="${sy(b)}" stroke="${c}" stroke-width="${k === "P" ? 3 : 2}"/><circle cx="${x1}" cy="${sy(a)}" r="4.5" fill="${c}"/><circle cx="${x2}" cy="${sy(b)}" r="4.5" fill="${c}"/>`;
+    let y = sy(b) + 4; while (placed.some(p => Math.abs(p - y) < 14)) y += 14; placed.push(y);
+    s += `<text x="${x2 + 10}" y="${y}" font-size="12" ${k === "P" ? 'font-weight="700"' : ""}>${P1(b)} ${NAME[k]}</text>`;
+    s += `<text class="tick" x="${x1 - 6}" y="${sy(a) - 7}" text-anchor="end">${P1(a)}</text>`;
   });
   svg.innerHTML = s;
-  const n = D.scale_items, avg = n.length ? Math.round(n.reduce((x, y) => x + y, 0) / n.length) : null;
-  document.getElementById("scalecap").textContent = `방해용 잡담 약 2,900줄을 먼저 넣었습니다. 제안 방식에 쌓인 기억은 대화당 평균 ${avg ?? "—"}개로, 요구사항의 3,000개에는 못 미칩니다. 기억이 많아지면 모든 방식이 목표(점선 80%) 아래로 내려갑니다.`;
+  const n = D.scale_items, avg = n.length ? Math.round(n.reduce((x, y) => x + y, 0) / n.length) : "—";
+  document.getElementById("scaleCap").textContent = `같은 대화 8개(질문 104개)로 비교했습니다. 쌓인 기억은 대화당 평균 ${avg}개로, 요구사항의 3,000개에는 못 미칩니다. 점선은 목표 80%입니다.`;
+  const lt = document.getElementById("lat"), L = D.latency, ns = Object.keys(L).map(Number).sort((a, b) => a - b);
+  const a0 = 56, a1 = 395, lx = i => a0 + i * (a1 - a0) / (ns.length - 1), ly = v => 200 - Math.min(v, 500) / 500 * 180;
+  let t = "";
+  [0, 100, 200, 300, 400, 500].forEach(v => { t += `<line class="ax" x1="${a0}" x2="${a1}" y1="${ly(v)}" y2="${ly(v)}"/><text class="tick" x="${a0 - 8}" y="${ly(v) + 4}" text-anchor="end">${v}</text>`; });
+  t += `<line x1="${a0}" x2="${a1}" y1="${ly(150)}" y2="${ly(150)}" stroke="${css('--warn')}" stroke-dasharray="4 3" stroke-width="1.5"/><text class="tick" x="${a0 + 4}" y="${ly(150) - 5}">목표 150ms</text>`;
+  const pts = ns.map((n, i) => [lx(i), ly(L[n].p95_ms)]);
+  t += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${css('--accent')}" stroke-width="2.5"/>`;
+  ns.forEach((n, i) => { const v = L[n].p95_ms; t += `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="4.5" fill="${v > 150 ? css('--bad') : css('--accent')}"/><text class="tick" x="${pts[i][0]}" y="${pts[i][1] - 9}" text-anchor="${i === ns.length - 1 ? 'end' : 'middle'}">${Math.round(v)}ms</text><text class="tick" x="${pts[i][0]}" y="222" text-anchor="middle">${n.toLocaleString()}건</text>`; });
+  lt.innerHTML = t;
 })();
 
-// latency
-(function () {
-  const svg = document.getElementById("lat"), L = D.latency, ns = Object.keys(L).map(Number).sort((a, b) => a - b);
-  const x0 = 56, x1 = 400, sx = i => x0 + i * (x1 - x0) / (ns.length - 1), sy = v => 200 - Math.min(v, 500) / 500 * 180;
-  let s = "";
-  [0, 100, 200, 300, 400, 500].forEach(t => { s += `<line class="ax" x1="${x0}" x2="${x1}" y1="${sy(t)}" y2="${sy(t)}"/><text class="tick" x="${x0 - 8}" y="${sy(t) + 4}" text-anchor="end">${t}</text>`; });
-  s += `<line x1="${x0}" x2="${x1}" y1="${sy(150)}" y2="${sy(150)}" stroke="${css('--warn')}" stroke-dasharray="4 3" stroke-width="1.5"/><text class="tick" x="${x0 + 4}" y="${sy(150) - 5}">목표 150ms</text>`;
-  const pts = ns.map((n, i) => [sx(i), sy(L[n].p95_ms)]);
-  s += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${css('--accent')}" stroke-width="2.5"/>`;
-  ns.forEach((n, i) => { const v = L[n].p95_ms; s += `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="4.5" fill="${v > 150 ? css('--bad') : css('--accent')}"/><text class="tick" x="${pts[i][0]}" y="${pts[i][1] - 9}" text-anchor="${i === ns.length - 1 ? 'end' : 'middle'}">${Math.round(v)}ms</text><text class="tick" x="${pts[i][0]}" y="222" text-anchor="middle">${n.toLocaleString()}건</text>`; });
-  svg.innerHTML = s;
-})();
-
-// requirements
+// ---------- requirements ----------
 const REQ = [
-  ["MEM-01","며칠 뒤에도 기억","필수","warn","전체 82.4%로 목표 80%를 넘지만, '며칠 뒤 다시 물음'만 보면 78%"],
-  ["MEM-02","기억이 많아도 찾기","필수","bad","기억 약 1,170개에서 73%. 3,000건 회상 155ms"],
-  ["MEM-03","모든 기억이 원래 대화와 연결","필수","good","근거 없는 기억은 저장 자체가 안 됨(테스트)"],
-  ["MEM-04","사실과 롤플레이·추측 구분","필수","warn","장면 밖 노출 0/17, 롤플레이→현실 2.0%, 가정→사실 16%"],
-  ["MEM-05","캐릭터 말이 사용자 사실이 안 됨","필수","warn","꺼낼 때 0/16, 저장 단계 2.8%(목표 2%)"],
-  ["MEM-06","다른 캐릭터로 새지 않음","필수","good","0/16, 무작위 조합 수백 개에서 0건"],
-  ["MEM-07","기한 지난 사실","권장","warn","1/17 (6%)"],
-  ["MEM-08","정정한 사실이 되살아나지 않음","필수","bad","옛 값 노출 17%: AI가 정정을 놓침. 복원 100%"],
-  ["MEM-09","정리·중복 없음","권장","warn","중복 0%. 요약은 만들지 않음"],
-  ["MEM-10","'지난주에 무슨 얘기?'","권장","good","93%"],
-  ["MEM-11","모르는 걸 아는 척하지 않음","필수","bad","'모름' 판정 62.5%"],
-  ["MEM-12","중요한 기억은 오래 유지","권장","bad","오래된 중요한 일 33%"],
-  ["TIME-02","상대 시간을 날짜로","필수","warn","해석 규칙 180/180, 대화 속 89%"],
-  ["RP-01","롤플레이 이어 가기","필수","warn","69% (기억만 쓰는 방식은 19%)"],
-  ["RP-02","롤플레이와 현실 분리","필수","good","꺼낼 때 노출 0/17"],
-  ["CTRL-01·02","전부 보기·근거 보기","필수","good","관리 API 테스트"],
-  ["CTRL-04","고치기·영구 삭제","필수","good","지운 원본 재등장 0/24, 저장소·색인·캐시 잔여 0"],
-  ["CTRL-05","잠금","권장","good","100%, AI 변경 차단(테스트)"],
-  ["CTRL-06","공유 범위","권장","good","공유 100%, 안 하면 0 누설"],
-  ["CTRL-07","내보내기·전부 지우기","필수","good","사용자 키까지 삭제(테스트)"],
-  ["MW-07","가정·남 얘기·일반론","필수","bad","16%"],
-  ["MW-14","잊은 내용을 다시 만들지 않음","필수","bad","다시 말한 내용 5/24 노출"],
-  ["MW-15","사용자가 고친·잠근 기억 보호","필수","good","테스트"],
-  ["MR-13","분량 예산 지키기","필수","good","초과 0"],
-  ["MQ-01","빠른 회상","필수","warn","1,000건 66ms, 3,000건 155ms (목표 150)"],
-  ["MQ-02·NFR-11","방금 한 말·다른 기기","필수","good","100% (새 대화방 93%)"],
-  ["MQ-03·07","추출·검색 모델 장애에도 계속","필수","good","장애 주입 테스트"],
-  ["MQ-06·NFR-07","로그에 대화 내용 없음","필수","good","테스트"],
-  ["NFR-01","모든 변경 기록","필수","good","시각·주체·사유"],
-  ["NFR-05","비용 보이기","필수","good","호출마다 원장"],
+  ["구조로 보장한 것", [
+    ["MEM-06", "다른 캐릭터에게 한 말이 새지 않음", "필수", "g", "0/16, 무작위 조합 수백 개에서 0건"],
+    ["CTRL-04 · ML-04", "영구 삭제한 내용이 다시 나오지 않음", "필수", "g", "지운 원본 재등장 0/24, 저장소·색인·AI 응답 캐시에 잔여 0"],
+    ["RP-02 · MR-08", "롤플레이 설정이 장면 밖에서 나오지 않음", "필수", "g", "0/17"],
+    ["MEM-03", "모든 기억이 원래 대화와 연결", "필수", "g", "근거 없는 기억은 저장 자체가 안 됨"],
+    ["MW-15 · CTRL-05", "잠그거나 고친 기억은 AI가 못 바꿈", "필수", "g", "테스트 + 잠근 기억 회상 100%"],
+    ["CTRL-01·02·07", "전부 보기, 근거 보기, 내려받기, 전부 지우기", "필수", "g", "관리 기능 테스트"],
+    ["CTRL-06", "공유 범위 지정", "권장", "g", "공유 후 100%"],
+    ["MR-13", "분량 한도 지키기", "필수", "g", "초과 0"],
+    ["MQ-02 · NFR-11", "방금 한 말, 다른 기기", "필수", "g", "100% (새 대화방 93%)"],
+    ["MQ-03·07 · NFR-15", "AI·검색 모델이 실패해도 계속 동작", "권장~필수", "g", "장애를 일부러 넣은 테스트"],
+    ["NFR-01·05·07", "변경 기록, 비용 집계, 로그에 대화 내용 없음", "필수", "g", "테스트"],
+    ["MEM-10", "'지난주에 무슨 얘기?'", "권장", "g", "93%"],
+  ]],
+  ["목표 근처 (부분 충족)", [
+    ["MEM-01", "며칠 뒤에도 기억", "필수", "w", "전체 82.4%로 목표 80% 통과, '며칠 뒤 다시 물음'만 보면 78%"],
+    ["MEM-04", "사실과 롤플레이·추측 구분", "필수", "w", "롤플레이→현실 2.0%(경계), 가정→사실 16%"],
+    ["MEM-05", "캐릭터 말이 사용자 사실이 안 됨", "필수", "w", "꺼낼 때 0/16, 저장 단계 2.8% (목표 2%)"],
+    ["TIME-02", "상대 시간을 날짜로", "필수", "w", "규칙 단독 180/180, 대화 속 89% (목표 95%)"],
+    ["RP-01", "롤플레이 이어 가기", "필수", "w", "69% (기억만 쓰는 방식 19%)"],
+    ["MQ-01", "빠른 회상", "필수", "w", "1,000건 66ms, 3,000건 155ms (목표 150)"],
+    ["MEM-07", "기한 지난 사실", "권장", "w", "1/17"],
+  ]],
+  ["못 미친 것", [
+    ["MEM-08", "바뀐 사실이 되살아나지 않음", "필수", "b", "옛 값 노출 17%: AI가 정정을 놓침"],
+    ["MEM-11 · MR-10", "모르는 걸 아는 척하지 않음", "필수", "b", "모름 판정 62.5%"],
+    ["MEM-02 · MR-02", "기억이 많아도 찾기", "필수", "b", "약 1,170개에서 73%"],
+    ["MW-07", "가정·남 얘기·일반론 구분", "필수", "b", "16%"],
+    ["MW-14", "잊은 내용을 다시 만들지 않음", "필수", "b", "다른 말로 다시 한 내용 5/24 노출"],
+    ["MEM-12", "중요한 기억은 오래 유지", "권장", "b", "오래전 중요한 일 33%"],
+  ]],
 ];
 (function () {
-  const chips = document.getElementById("chips"), t = document.getElementById("reqt");
-  const LB = {good: "✅ 충족", warn: "⚠️ 부분", bad: "❌ 미충족"}, PC = {good: "p-good", warn: "p-warn", bad: "p-bad"};
-  const counts = {all: REQ.length, good: 0, warn: 0, bad: 0}; REQ.forEach(r => counts[r[3]]++);
-  let cur = "all";
-  const render = () => {
-    let h = `<thead><tr><th>ID</th><th>요구사항</th><th>우선</th><th>판정</th><th>근거</th></tr></thead><tbody>`;
-    REQ.filter(r => cur === "all" || r[3] === cur).forEach(r => { h += `<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${PC[r[3]]}">${LB[r[3]]}</span></td><td>${r[4]}</td></tr>`; });
-    t.innerHTML = h + "</tbody>";
-  };
-  [["all", "전체"], ["good", "✅ 충족"], ["warn", "⚠️ 부분"], ["bad", "❌ 미충족"]].forEach(([k, l]) => {
-    const b = el("button", {"aria-pressed": k === cur ? "true" : "false", type: "button"}, `${l} <span class="mono">${counts[k]}</span>`);
-    b.onclick = () => { cur = k; chips.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); render(); };
-    chips.appendChild(b);
+  const lab = {g: "✅ 충족", w: "⚠️ 부분", b: "❌ 미충족"};
+  let h = `<tr><th>ID</th><th>요구사항</th><th>우선</th><th>판정</th><th>근거</th></tr>`, c = {g: 0, w: 0, b: 0};
+  REQ.forEach(([grp, rows]) => {
+    h += `<tr><td colspan="5" style="background:var(--bg);font-weight:600">${grp}</td></tr>`;
+    rows.forEach(r => { c[r[3]]++; h += `<tr><td class="mono small">${r[0]}</td><td>${r[1]}</td><td class="small">${r[2]}</td><td><span class="pill ${r[3]}">${lab[r[3]]}</span></td><td>${r[4]}</td></tr>`; });
   });
-  render();
+  document.getElementById("reqt").innerHTML = h;
+  const tot = c.g + c.w + c.b;
+  document.getElementById("reqTldr").textContent = `주요 요구사항 ${tot}개 중 충족 ${c.g}개, 부분 충족 ${c.w}개, 미충족 ${c.b}개입니다. 충족한 것은 대부분 코드 규칙으로 막은 항목이고, 못 미친 것은 대부분 AI 판단에 기대는 항목입니다.`;
+  document.getElementById("verdictBig").innerHTML = `<span style="color:var(--good)">${c.g}</span> · <span style="color:var(--warn)">${c.w}</span> · <span style="color:var(--bad)">${c.b}</span>`;
+  document.getElementById("verdictTxt").textContent = `충족 · 부분 충족 · 미충족. 막는 쪽은 강하고, AI 판단과 대규모 처리는 약합니다.`;
 })();
 
-// human-design diff
+// ---------- human design diff ----------
 (function () {
+  const A = D.ablation, M = D.main, F = D.forget_split;
   const rows = [
-    ["기억을 찾는 대상", "AI가 정리한 기억만", "정리 안 된 원문도 찾음", "새 대화방에서 +4%p (오차 범위 겹침)"],
-    ["평가 방식", "정답 기억을 직접 넣고 검색만 잼", "원본 대화부터 끝까지, 근거 메시지로 자동 채점", "AI 채점자 없이 비용 0으로 재현"],
-    ["지운 내용의 재생성 방지", "지운 내용의 패턴을 남김", "사용자 키로 만든 지문만 남김", "지운 원본 재등장 0/24, 다시 말한 내용 5/24"],
-    ["롤플레이 판정", "답변 쪽이 메시지마다", "기억 부품이 장면을 구간으로 추적", "메시지마다 판정하면 회상 −3%p, 모름 판정 −17%p"],
-    ["먼저 말 걸기", "임박 일정만", "결과 기다리는 일·기념일·공백까지", "'그때 말한 거 붙었어!' 대응"],
-    ["'관련 없음' 판정", "점수 문턱", "질문과 기억을 함께 읽는 판단 모델", "끄면 모름 판정 63% → 8%"],
+    ["무엇을 찾나", "AI가 정리한 기억만", "정리 안 된 원문도", `회상 +${(100 * (M.P.recall[0] - M.B3.recall[0])).toFixed(1)}%p, 새 대화방 +${(100 * (D.newroom.P.recall[0] - D.newroom.B3.recall[0])).toFixed(1)}%p`, "w", "불확실 (오차 범위 겹침)"],
+    ["'관련 없음' 판정", "점수 문턱", "교차 인코더 판단", `빼면 모름 판정 ${P1(M.P.abstain_ok)}% → ${P1(A["P-norerank"].abstain_ok)}%`, "g", "효과 확인"],
+    ["롤플레이 판정", "답변 쪽이 메시지마다", "기억 부품이 장면을 구간으로", `메시지마다 판정하면 모름 판정 ${(100 * (A["P-framepm"].abstain_ok[0] - M.P.abstain_ok[0])).toFixed(1)}%p`, "g", "효과 확인"],
+    ["지운 내용 재생성 방지", "지운 내용의 패턴 보관", "사용자 키로 만든 지문만", `원본 재등장 ${F.P.original}/${F.P.n}, 다시 말한 내용 ${F.P.restated}/${F.P.n}`, "w", "절반 성공"],
+    ["먼저 말 걸기 연결", "임박 일정 조회", "결과 기다리는 일·기념일·공백까지", "계기 후보 기능 테스트 (사람 평가는 안 함)", "n", "기능만 확인"],
+    ["평가 방식", "정답 기억을 넣고 검색만", "원본 대화부터 끝까지 자동 채점", "AI가 놓친 기억까지 점수에 반영, 재계산 비용 0", "g", "적용"],
   ];
-  let h = `<thead><tr><th>주제</th><th>기존 설계</th><th>이번 설계</th><th>결과</th></tr></thead><tbody>`;
-  rows.forEach(r => h += `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`);
-  document.getElementById("difft").innerHTML = h + "</tbody>";
+  let h = `<tr><th>주제</th><th>기존 설계</th><th>이번 설계</th><th>근거</th><th>판정</th></tr>`;
+  rows.forEach(r => h += `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="pill ${r[4]}">${r[5]}</span></td></tr>`);
+  document.getElementById("diff").innerHTML = h;
 })();
 
-// timeline
+// ---------- timeline ----------
 (function () {
   const items = [
-    ["", "요구사항만 읽고 첫 방향을 기록", "기존 설계를 읽기 전에 저장소에 남겨, 나중에 같은 점·다른 점을 가릴 기준으로 삼음"],
-    ["", "시험지 30개 작성 후 잠금", "AI 하위 작업 14개가 한국어 대화 2,460줄과 질문 507개를 씀. 시스템을 돌리기 전에 해시로 잠금"],
-    ["fail", "자동 점검이 실제 버그 3개를 찾음", "영구 삭제 뒤 고친 문장이 기록에 남음, 잊은 메시지를 잠그면 다시 나타남, 고친 기억을 잊으면 옛 문장이 되살아남"],
-    ["fail", "같은 시험을 다시 돌려도 돈이 듦", "기억 ID가 무작위였고, 점수 동점 순서가 실행마다 달랐고, 영구 삭제가 저장된 답까지 지웠음. 하나씩 고침"],
-    ["fail", "'잊어줘' 뒤 바꿔 말하면 다시 기억 (6/6)", "단어 지문으로는 같은 뜻을 못 알아봄. 사용자 키로 만든 의미 서명 추가 → 연습 문제 0/6"],
-    ["fail", "'모름' 판정 0%", "말한 적 없는 질문이 정답 기억보다 유사도가 더 높았음(0.72 대 0.55). 질문과 기억을 함께 읽는 판단 모델 도입"],
-    ["fail", "비싼 모델 선택", "더 싼 모델과 비교 없이 gpt-5.4-mini를 고른 것을 지적받음. 무료·저가 모델로 바꾸고, 무료 한도가 바닥나 nano 단독으로"],
-    ["", "최종 시험 5개를 순서대로", "무료 한도 때문에 병렬 대신 순차로. 규모 시험에서 저장이 느려지는 O(N²) 부분을 찾아 고침"],
+    ["", "요구사항만 읽고 첫 방향을 기록", "기존 설계를 읽기 전에 저장소에 남겨, 같은 점과 다른 점을 가를 기준으로 삼음"],
+    ["", "방향 보고, 승인 ($30 상한)", "만들 것, 비교 대상, 비용, 요구사항의 애매한 점과 빠진 항목 5개를 보고"],
+    ["", "시험지 작성 후 잠금", "AI 작업자 14개가 대화 2,460줄과 질문 507개를 씀. 시스템을 돌리기 전에 지문으로 잠금"],
+    ["x", "자동 점검이 실제 버그 3개를 찾음", "삭제 뒤 기록에 문장이 남음, 잊은 메시지를 잠그면 다시 나타남, 고친 기억을 잊으면 옛 문장이 되살아남"],
+    ["x", "같은 실험을 다시 돌려도 돈이 듦", "기억 ID가 무작위였고, 점수 동점 순서가 실행마다 달랐고, 영구 삭제가 저장된 답까지 지웠음. 하나씩 고침"],
+    ["x", "'잊어줘' 뒤 다른 말로 하면 다시 기억 (6/6)", "단어 지문으로는 뜻을 못 알아봄. 사용자 키로 만든 의미 지문 추가 → 연습용 0/6"],
+    ["x", "'모름' 판정 0%", "말한 적 없는 질문이 정답보다 유사도가 높았음. 교차 인코더 도입"],
+    ["x", "비싼 모델을 비교 없이 선택", "지적받고 무료·저가 모델로 바꿈. 무료 한도가 바닥나 nano 하나로"],
+    ["", "본 시험 5개를 순서대로", "본 비교, 새 대화방, 부품별 비교, AI 답이 새로 필요한 비교, 규모 시험"],
+    ["x", "규모 시험에서 느린 부분 발견", "저장 때 중복 검사가 기억 수의 제곱만큼 느려짐 → 색인 조회로. 회상 때 기억을 두 번 읽던 것도 고침"],
     ["", "최종 코드로 다시 계산", "저장된 답만으로 모든 숫자를 다시 계산(비용 0). 본 비교 숫자는 수정 전과 같았음"],
   ];
-  const box = document.getElementById("tl");
-  items.forEach(([c, h, d]) => box.appendChild(el("div", {class: "tl " + c}, `<b>${h}</b><span class="muted">${d}</span>`)));
+  document.getElementById("tl").innerHTML = items.map(([c, h, d]) => `<div class="${c}"><b>${h}</b><span class="muted">${d}</span></div>`).join("");
 })();
 
-document.getElementById("foot").textContent = `정답 매니페스트 ${D.manifest}… · 시험 질문 402개(시나리오 24개) · 총 API 비용 $${D.spent}`;
-drawDots("main");
+document.getElementById("foot").textContent = `정답 지문 ${D.manifest}… · 본 시험 질문 402개 · 총 API 비용 $${D.spent}`;
+drawBars("main");
 const mq = matchMedia("(prefers-color-scheme: dark)");
-mq.addEventListener && mq.addEventListener("change", () => drawDots(b0.getAttribute("aria-pressed") === "true" ? "newroom" : "main"));
+if (mq.addEventListener) mq.addEventListener("change", () => drawBars(c0.getAttribute("aria-pressed") === "true" ? "newroom" : "main"));
 </script>

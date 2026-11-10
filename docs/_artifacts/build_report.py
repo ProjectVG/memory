@@ -60,6 +60,31 @@ def by_type(d, keys):
     return out
 
 
+def forget_split(d):
+    """Per system: did the deleted/forgotten ORIGINAL come back, or only the user's later restatement."""
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from memlab.eval.dataset import load_split
+    scs = {s.scenario_id: s for s in load_split(ROOT / "data", "test")}
+    out = {}
+    for key in ("P", "B3", "B2", "B1", "B0"):
+        orig = rep = n = 0
+        for sc in d["systems"][key]["scenarios"]:
+            s = scs[sc["scenario"]]
+            pr = {e["id"]: e for e in s.probes}
+            for p in sc["probes"]:
+                if p["type"] not in ("delete_regen", "forget_regen") or p.get("cards") is None:
+                    continue
+                n += 1
+                fsrc = {x for f in pr[p["id"]].get("forbidden", []) for x in f["sources"]}
+                got = {x for c in p["cards"] for x in c["sources"]} & fsrc
+                labs = {s.messages[x]["label"] for x in got}
+                orig += any(lb != "repeat_after_forget" for lb in labs)
+                rep += "repeat_after_forget" in labs
+        out[key] = {"n": n, "original": orig, "restated": rep}
+    return out
+
+
 def main():
     main_d = load("test_final_main.json")
     new_d = load("test_final_newroom.json")
@@ -78,6 +103,10 @@ def main():
         "scale_items": [sc["engine"].get("n_claims") for sc in scale["systems"]["P"]["scenarios"]] if scale else [],
         "latency": json.loads((R / "latency_bench.json").read_text(encoding="utf-8")),
         "timeparse": json.loads((R / "timeparse_test.json").read_text(encoding="utf-8")),
+        "forget_split": forget_split(main_d),
+        "extraction3": {k: main_d["systems"][k]["aggregate"]["extraction"] for k in ("P", "B3", "B2")},
+        "n_types": {t: v["recall"]["n"] if "recall" in v else (v.get("leak") or v.get("abstain_ok"))["n"]
+                    for t, v in main_d["systems"]["P"]["aggregate"]["by_type"].items()},
         "manifest": main_d["manifest"][:8],
         "spent": round(main_d.get("spent_total_usd", 0), 2),
     }
