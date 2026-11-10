@@ -848,9 +848,14 @@ class MemoryEngine:
         sup = self._superseded_set(u)
         cids = [cid for cid in self.store.claims_from_message(message_id)]
         live = [cid for cid in cids if self.store.claim(cid) and cid not in sup] or cids
-        self.store.log_op(u, "user", "control", message_id, action,
-                          {"action": action, "new_text": new_text, "share_with": share_with}, ts=self._now_ts(ts))
+        payload = {"action": action}
+        if action == "edit":
+            payload["new_text"] = new_text  # needed for replay; scrubbed if the memory is later deleted
+        if action == "share":
+            payload["share_with"] = share_with
+        self.store.log_op(u, "user", "control", message_id, action, payload, ts=self._now_ts(ts))
         if action == "delete":
+            self.store.scrub_ops_payload(u, message_id)
             for cid in cids:
                 self.delete(cid, ts)
             if not cids or self.store.message(message_id)["text"].replace("␡", "").strip():
