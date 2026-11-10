@@ -254,6 +254,7 @@ class NaiveExtract:
             q = " ".join(m["text"] for m in seg)
             mine = {i for i, v in self.mems.items() if v["user"] == u}
             ranked, _, _ = self.index.search(u, q, mine, k=10, mode="dense")
+            ranked = ranked[:10]
             existing = [{"id": i, "text": self.mems[i]["text"]} for i, _ in ranked[:10]]
             payload = {"now": seg[-1]["ts"][:10],
                        "conversation": [{"n": k, "role": "user" if m["speaker"] == "user" else "assistant",
@@ -268,7 +269,9 @@ class NaiveExtract:
             for o in out["ops"]:
                 src = [seg[o["msg"]]["id"]] if 0 <= o["msg"] < len(seg) else [m["id"] for m in seg]
                 if o["op"] == "ADD" and o["text"]:
-                    i = "nv_" + uuid.uuid4().hex[:12]
+                    i = "nv_" + __import__("hashlib").sha1(f"{u}|{src}|{o['text']}|{seg[-1]['t']}".encode()).hexdigest()[:12]
+                    while i in self.mems:
+                        i += "x"
                     self.mems[i] = {"user": u, "text": o["text"], "sources": src, "t": seg[-1]["t"]}
                     self.index.upsert(u, i, o["text"])
                 elif o["op"] == "UPDATE" and o["id"] in self.mems:

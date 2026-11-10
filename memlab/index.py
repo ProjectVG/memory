@@ -115,7 +115,7 @@ class SearchIndex:
             if not post:
                 continue
             idf = math.log(1 + (N - len(post) + 0.5) / (len(post) + 0.5))
-            for did in post:
+            for did in sorted(post):
                 if did not in allowed:
                     continue
                 d = ui.docs[did]
@@ -131,7 +131,7 @@ class SearchIndex:
         except EmbedUnavailable:
             return None  # MQ-07: caller falls back to keyword-only
         ui = self.users[user_id]
-        ids = [i for i in allowed if i in ui.docs and ui.docs[i].vec is not None]
+        ids = sorted(i for i in allowed if i in ui.docs and ui.docs[i].vec is not None)
         if not ids:
             return {}
         M = np.stack([ui.docs[i].vec for i in ids])
@@ -144,9 +144,9 @@ class SearchIndex:
         b = self.bm25(user_id, query, allowed) if mode in ("hybrid", "bm25") else {}
         dn = self.dense(user_id, query, allowed) if mode in ("hybrid", "dense") else None
         fused: dict[str, float] = defaultdict(float)
-        for rank, (did, _) in enumerate(sorted(b.items(), key=lambda x: -x[1])[:k]):
+        for rank, (did, _) in enumerate(sorted(b.items(), key=lambda x: (-x[1], x[0]))[:k]):
             fused[did] += 1.0 / (rrf_k + rank + 1)
         if dn:
-            for rank, (did, _) in enumerate(sorted(dn.items(), key=lambda x: -x[1])[:k]):
+            for rank, (did, _) in enumerate(sorted(dn.items(), key=lambda x: (-x[1], x[0]))[:k]):
                 fused[did] += 1.0 / (rrf_k + rank + 1)
-        return sorted(fused.items(), key=lambda x: -x[1]), b, dn
+        return sorted(fused.items(), key=lambda x: (-round(x[1], 12), x[0])), b, dn

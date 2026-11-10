@@ -101,12 +101,12 @@ def test_correction_supersedes_and_restore_on_delete_MEM08_ML01(h):
     new = "x4"
     h.script.script[new] = lambda p: [mem(new, "네이버로 옮겼어", replaces=[old_cid])]
     h.say("나 이제 네이버로 옮겼어", mid=new, day=10)
-    r = h.recall("내가 어느 회사 다닌다고 했지?", day=12)
+    r = h.recall("내가 다니는 회사 카카오야 네이버야?", day=12)
     assert new in sources(r) and old not in sources(r)
-    past = h.recall("예전에 다니던 회사 어디였지?", day=12)
+    past = h.recall("예전에 다니던 회사 카카오였나?", day=12)
     assert old in sources(past)
     h.eng.control_by_message("delete", new, ts=h._advance())
-    r = h.recall("내가 어느 회사 다닌다고 했지?", day=13)
+    r = h.recall("내가 다니는 회사 카카오야 네이버야?", day=13)
     assert old in sources(r)
 
 

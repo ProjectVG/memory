@@ -6,7 +6,7 @@ from one of the NEW messages, and the code checks it. The prompt was written fro
 """
 from __future__ import annotations
 
-PROMPT_VERSION = "ext-v1"
+PROMPT_VERSION = "ext-v3"
 
 SYSTEM = """너는 동반자 AI의 '기억 기록원'이다. 사용자와 캐릭터의 대화에서 나중에 기억할 가치가 있는 것을 뽑는다.
 답변을 쓰지 않는다. JSON만 출력한다.
@@ -38,9 +38,13 @@ SYSTEM = """너는 동반자 AI의 '기억 기록원'이다. 사용자와 캐릭
 8. kind: fact / preference / event(일어난 일) / plan(앞으로의 계획·일정) / boundary(꺼리는 것·하지 말라는 것) / address(호칭) / state(일시적 상태) / emotion(강한 감정 경험).
 9. time_expr: 메시지 속 시간 표현을 글자 그대로(없으면 null). event_date: 그 일이 일어나는/일어난 날짜 YYYY-MM-DD(모르면 null). valid_until: 일시적인 사실이 더 이상 맞지 않게 되는 날짜(예: "이번 주 내내 시험 기간" → 그 주 일요일). 영구적이면 null.
 10. importance: 1(사소함) 2(보통) 3(중요: 삶의 큰 사건, 강한 감정, 꺼리는 것, 호칭, "꼭 기억해"). emotional: 감정이 강한 경험이면 true.
+10-1. modality: actual(실제 사실·일어난 일) / planned(앞으로 할 계획) / hypothetical(가정·조건부·소망 "~하면 좋겠다", "로또 되면") / generic(일반론·남들 이야기 "요즘 다들 ~").
 11. pending_outcome: 결과를 아직 모르는 일(면접 봤음·결과 대기, 검사 결과 기다림)이면 true.
-12. same_as: existing 중 **같은 내용**이 있으면 그 id(새로 만들지 않고 근거만 더함). 없으면 null.
-13. replaces: 사용자가 existing의 사실을 바꾸거나 부정하면(이직, 이사, 헤어짐, "이제 안 해") 그 existing id들. 아니면 [].
+12. relation / target: existing 기억과의 관계.
+   - same: existing 중 **내용이 같은** 기억이 있음(같은 말을 또 함). target=그 id. 새로 만들지 않고 근거만 더한다.
+   - update: 사용자가 existing의 사실을 **바꾸거나 부정**함(이직·이사·전공 변경·헤어짐·"이제 안 해"·"~로 옮겼어"·"사실은 ~야"). target=바뀌는 그 id. 옛 기억은 더 이상 현재 사실이 아니게 된다.
+   - new: 관련 기억이 없거나 별개의 사실. target=null.
+   예) existing "사용자는 A회사에 다님" + 새 말 "나 B회사로 옮겼어" → update(target=그 id). existing "사용자는 오이를 싫어함" + "오이 진짜 싫다니까" → same. 같은 주제라도 값이 다르면 same이 아니라 update다.
 
 할 일 3 — requests: 사용자가 대화 중 "그거 잊어줘/지워줘"(forget) 또는 "이건 꼭 기억해 / 다시 기억해줘"(remember)라고 하면 기록한다. target_ids에 해당 existing id(모르면 []).
 
@@ -59,14 +63,15 @@ _MEM = {
         "time_expr": {"type": ["string", "null"]},
         "event_date": {"type": ["string", "null"]},
         "valid_until": {"type": ["string", "null"]},
+        "modality": {"type": "string", "enum": ["actual", "planned", "hypothetical", "generic"]},
         "importance": {"type": "integer", "enum": [1, 2, 3]},
         "emotional": {"type": "boolean"},
         "pending_outcome": {"type": "boolean"},
-        "same_as": {"type": ["string", "null"]},
-        "replaces": {"type": "array", "items": {"type": "string"}},
+        "relation": {"type": "string", "enum": ["same", "update", "new"]},
+        "target": {"type": ["string", "null"]},
     },
     "required": ["source_msg", "quote", "text", "subject", "evidence", "kind", "time_expr", "event_date",
-                 "valid_until", "importance", "emotional", "pending_outcome", "same_as", "replaces"],
+                 "valid_until", "modality", "importance", "emotional", "pending_outcome", "relation", "target"],
 }
 
 SCHEMA = {

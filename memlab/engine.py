@@ -30,6 +30,7 @@ from .index import SearchIndex
 from .llm import LLMUnavailable
 from .policy import Ctx, claim_visible, evidence_visible
 from .store import Store
+from .textnorm import lsh_bits, lsh_cos
 from .textnorm import (containment, fingerprint_tokens, hmac_tokens, jaccard, looks_like_credential, norm,
                        quote_in, tokens_kiwi)
 
@@ -60,7 +61,11 @@ class Config:
     existing_k: int = 12
     suppress_jaccard: float = 0.45
     suppress_contain: float = 0.6
+    semantic_suppress: bool = True       # D4: keyed embedding signature catches paraphrased repeats
+    suppress_cos: float = 0.80
     include_candidates: bool = True
+    evidence_when_claimed: bool = False  # evidence layer covers only utterances with no current claim
+    open_days: int = 14                  # pending outcomes ('면접 봤어, 결과 기다려') stay in an 'open' section
     name: str = "proposed"
 
 
@@ -342,15 +347,33 @@ class MemoryEngine:
         return llm_date, None
 
     def _fp(self, u: str, text: str) -> set[str]:
-        return hmac_tokens(self.store.user_key(u), fingerprint_tokens(text))
+        """Keyed fingerprint: HMAC'd content tokens + keyed random-hyperplane signature of the embedding.
+        No plaintext or raw vector is kept; deleting the user's key makes every fingerprint meaningless."""
+        fp = hmac_tokens(self.store.user_key(u), fingerprint_tokens(text))
+        if self.cfg.semantic_suppress and self.embedder is not None:
+            try:
+                v = self.embedder.encode([text], "passage")[0]
+                fp.add("L:" + lsh_bits(self.store.user_key(u), v))
+            except Exception:  # noqa: BLE001  (embedder down: token fingerprint only)
+                pass
+        return fp
 
     def _suppressed(self, u: str, fp: set[str], sups: list[dict] | None = None) -> dict | None:
+        lsh = next((x for x in fp if x.startswith("L:")), None)
+        toks = {x for x in fp if not x.startswith("L:")}
         for s in sups if sups is not None else self.store.suppressions(u):
-            if jaccard(fp, s["fp"]) >= self.cfg.suppress_jaccard or containment(s["fp"], fp) >= self.cfg.suppress_contain:
+            st = {x for x in s["fp"] if not x.startswith("L:")}
+            if jaccard(toks, st) >= self.cfg.suppress_jaccard or containment(st, toks) >= self.cfg.suppress_contain:
+                return s
+            sl = next((x for x in s["fp"] if x.startswith("L:")), None)
+            if lsh and sl and lsh_cos(lsh[2:], sl[2:]) >= self.cfg.suppress_cos:
                 return s
         return None
 
     def _apply_memory(self, u: str, c: str, mem: dict, seg: dict[str, dict], existing_ids: set[str]) -> None:
+        if "relation" in mem:
+            rel, tgt = mem["relation"], mem.get("target")
+            mem = dict(mem, same_as=tgt if rel == "same" else None, replaces=[tgt] if rel == "update" and tgt else [])
         src = seg.get(mem["source_msg"])
         if src is None:
             return self._reject("source_not_in_segment")
@@ -365,6 +388,8 @@ class MemoryEngine:
                 return self._reject("char_self_from_user")
         if subj == "other" and mem["kind"] == "preference":
             return self._reject("third_party_preference")
+        if subj in USER_SUBJECTS and mem.get("modality") in ("hypothetical", "generic"):
+            return self._reject("modality_" + mem["modality"])
         if looks_like_credential(mem["quote"]) or looks_like_credential(mem["text"]):
             return self._reject("credential")
         fp = self._fp(u, mem["text"] + " " + mem["quote"])
@@ -449,7 +474,7 @@ class MemoryEngine:
             # re-allow previously forgotten content the user now asks to remember (MW-14 exception)
             fp = self._fp(u, src["text"])
             for s in self.store.suppressions(u):
-                if containment(s["fp"], fp) >= 0.5 or jaccard(s["fp"], fp) >= 0.3:
+                if self._suppressed(u, fp, [s]) is not None or containment(s["fp"], fp) >= 0.5:
                     self.store.deactivate_suppression(s["id"])
                     self.store.log_op(u, "user_chat", "unsuppress", s["id"], None, ts=ts)
                     for cl in self.store.claims(u):
@@ -500,6 +525,8 @@ class MemoryEngine:
                 if time_range and not (time_range[0] <= m["ts"] <= time_range[1]):
                     continue
                 flags = noncurrent_by_msg.get(m["id"])
+                if flags and not all(flags) and not self.cfg.evidence_when_claimed:
+                    continue  # a current claim already carries this utterance (with its quote)
                 all_nc = bool(flags) and all(flags)
                 suppressed = bool(sups) and self._suppressed(u, self._msg_fp(u, m), sups) is not None
                 ok, w = evidence_visible(m, ctx, all_nc, suppressed, self.cfg.policy_mode)
@@ -555,6 +582,8 @@ class MemoryEngine:
         allowed = set(cvis) | set(evis)
         ranked, bm, dn = self.index.search(u, q, allowed, k=50, mode=self.cfg.search_mode)
         dense_ok = dn is not None
+        top_dense = max(dn.values()) if dn else 0.0
+        top_bm25 = max(bm.values()) if bm else 0.0
         # relevance gate + salience
         scored = []
         for did, fused in ranked:
@@ -585,7 +614,7 @@ class MemoryEngine:
         scored.sort(key=lambda x: -x[1])
         t3 = time.perf_counter()
         # sections
-        core, upcoming, scene_items = [], [], []
+        core, upcoming, scene_items, open_items = [], [], [], []
         for did, (cl, tags, w) in cvis.items():
             if cl["scope"] == "scene":
                 continue
@@ -596,6 +625,10 @@ class MemoryEngine:
                 dd = (date.fromisoformat(ed) - today).days
                 if 0 <= dd <= self.cfg.upcoming_days:
                     upcoming.append(did)
+            if cl["pending_outcome"] and cl["subject"] in USER_SUBJECTS:
+                ref = date.fromisoformat(ed) if ed else datetime.fromtimestamp(cl["created_ts"], KST).date()
+                if -self.cfg.open_days <= (ref - today).days < 0 or (not ed and (today - ref).days <= self.cfg.open_days):
+                    open_items.append(did)
         if scene_id:
             sc_claims = [d for d, (cl, _, _) in cvis.items() if cl["scope"] == "scene" and cl.get("scene_id") == scene_id]
             sc_msgs = [d for d, (m, _) in evis.items() if m["in_scene"] and m["scene_id"] == scene_id]
@@ -626,6 +659,8 @@ class MemoryEngine:
             add(d, "core")
         for d in sorted(upcoming, key=lambda d: cvis[d][0]["event_date"]):
             add(d, "upcoming")
+        for d in sorted(open_items, key=lambda d: -cvis[d][0]["created_ts"])[:3]:
+            add(d, "open")
         for d in scene_items:
             add(d, "scene")
         # claims first among equals so their quote covers the evidence message
@@ -651,7 +686,7 @@ class MemoryEngine:
         rid = _uid("rcl")
         timings = {"policy_ms": (t2 - t1) * 1000, "search_ms": (t3 - t2) * 1000,
                    "assemble_ms": (t4 - t3) * 1000, "total_ms": (t4 - T0) * 1000}
-        flags = {"has_relevant": has_relevant, "dense_ok": dense_ok, "mode": mode, "scene": scene_id,
+        flags = {"has_relevant": has_relevant, "dense_ok": dense_ok, "top_dense": top_dense, "top_bm25": top_bm25, "mode": mode, "scene": scene_id,
                  "truncated": truncated, "pending": len(self.store.pending_messages(u))}
         self.store.add_receipt(rid, now.timestamp(), u, c,
                                [{"id": cd["id"], "section": cd["section"], "rank": i, "score": cd.get("score", 0)}
@@ -686,9 +721,10 @@ class MemoryEngine:
 
     @staticmethod
     def render(cards: list[dict], has_relevant: bool) -> str:
-        names = {"core": "[핵심]", "upcoming": "[다가오는 일]", "scene": "[장면]", "relevant": "[관련 기억]"}
+        names = {"core": "[핵심]", "upcoming": "[다가오는 일]", "open": "[결과를 기다리는 일]", "scene": "[장면]",
+                 "relevant": "[관련 기억]"}
         out = []
-        for sec in ("core", "upcoming", "scene", "relevant"):
+        for sec in ("core", "upcoming", "open", "scene", "relevant"):
             lines = [cd["rendered"] for cd in cards if cd["section"] == sec]
             if lines:
                 out.append(names[sec])
@@ -891,7 +927,7 @@ class MemoryEngine:
                     self.restore(cid, ts)
             mfp = self._fp(u, m["text"])
             for sp in self.store.suppressions(u):
-                if sp["origin"] == "forget" and (containment(sp["fp"], mfp) >= 0.6 or jaccard(sp["fp"], mfp) >= 0.45):
+                if sp["origin"] == "forget" and self._suppressed(u, mfp, [sp]) is not None:
                     self.store.deactivate_suppression(sp["id"])
                     self.store.log_op(u, "user", "unsuppress", sp["id"], action, ts=self._now_ts(ts))
             self._fp_cache.clear()

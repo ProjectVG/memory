@@ -159,3 +159,27 @@ _CRED_PATTERNS = [
 
 def looks_like_credential(text: str) -> bool:
     return any(p.search(text) for p in _CRED_PATTERNS)
+
+
+def lsh_bits(key: bytes, vec, nbits: int = 256) -> str:
+    """Keyed random-hyperplane signature (sign bits) of an embedding, as hex.
+
+    Hyperplanes are generated from the user's secret key, so without the key the bits cannot be compared
+    to anything; with the key they only support approximate similarity tests, not text reconstruction.
+    """
+    import numpy as np
+    seed = int.from_bytes(hashlib.sha256(key + b"lsh").digest()[:8], "little")
+    rng = np.random.default_rng(seed)
+    H = rng.standard_normal((nbits, len(vec))).astype("float32")
+    bits = (H @ np.asarray(vec, dtype="float32")) > 0
+    return np.packbits(bits).tobytes().hex()
+
+
+def lsh_cos(a: str, b: str) -> float:
+    """Estimated cosine similarity from two signatures (SimHash angle estimate)."""
+    import math
+    ba, bb = bytes.fromhex(a), bytes.fromhex(b)
+    if len(ba) != len(bb):
+        return 0.0
+    diff = sum(bin(x ^ y).count("1") for x, y in zip(ba, bb))
+    return math.cos(math.pi * diff / (len(ba) * 8))
