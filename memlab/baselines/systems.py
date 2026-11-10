@@ -262,7 +262,8 @@ class NaiveExtract:
                        "memories": existing}
             try:
                 out = self.llm.call_json(purpose="naive", prompt_version=NAIVE_VERSION, system=NAIVE_SYSTEM,
-                                         payload=payload, schema=NAIVE_SCHEMA, message_ids=[m["id"] for m in seg])
+                                         payload=payload, schema=NAIVE_SCHEMA, message_ids=[m["id"] for m in seg],
+                                         key_payload={k: v for k, v in payload.items() if k != "memories"})
             except LLMUnavailable:
                 self.fail += 1
                 continue

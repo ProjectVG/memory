@@ -280,8 +280,12 @@ class MemoryEngine:
         }
         ids = [m["id"] for m in prior] + [m["id"] for m in seg]
         tl = time.perf_counter()
+        # Cache identity excludes the 'existing' list: it comes from float retrieval scores that can differ
+        # slightly across processes, which made cached responses unreplayable. Responses are still validated
+        # against the CURRENT existing ids (unknown targets are rejected).
         out = self.llm.call_json(purpose="extract", prompt_version=X.PROMPT_VERSION, system=X.SYSTEM,
-                                 payload=payload, schema=X.SCHEMA, message_ids=ids)
+                                 payload=payload, schema=X.SCHEMA, message_ids=ids,
+                                 key_payload={k: v for k, v in payload.items() if k != "existing"})
         self.metrics["extract_calls"] += 1
         self.metrics["extract_seconds"] += time.perf_counter() - tl
         self._apply_frames(u, c, seg, out.get("frames", []), st)
@@ -640,7 +644,7 @@ class MemoryEngine:
                         texts.append(cl["text"] + " / " + cl["quote"])
                     else:
                         texts.append(evis[did][0]["text"].replace("␡", " "))
-                rr = self.reranker.score(q, texts)
+                rr = self.reranker.score(text, texts)  # current message only (what the floor was calibrated on)
                 mults = {}
                 for did in pool:
                     imp, emo, ts = ((cvis[did][0]["importance"], cvis[did][0]["emotional"], cvis[did][0]["created_ts"])

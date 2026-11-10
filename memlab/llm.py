@@ -184,9 +184,10 @@ class LLM:
         return [p for p in order if self._cool.get(p["model"], 0) <= now] + [p for p in order if self._cool.get(p["model"], 0) > now]
 
     def call_json(self, *, purpose: str, prompt_version: str, system: str, payload: dict,
-                  schema: dict, message_ids: list[str]) -> dict:
+                  schema: dict, message_ids: list[str], key_payload: dict | None = None) -> dict:
         st = self.stats.setdefault(purpose, CallStats())
-        k = self.key(self.model, prompt_version, {"system": system, "payload": payload, "schema": schema})
+        k = self.key(self.model, prompt_version, {"system": system, "payload": key_payload if key_payload is not None
+                                                  else payload, "schema": schema})
         hit = self.cache.get(k)
         if hit is not None:
             st.cache_hits += 1
@@ -244,7 +245,7 @@ class FakeLLM:
         self.cache = None
         self.model = "fake"
 
-    def call_json(self, *, purpose, prompt_version, system, payload, schema, message_ids):
+    def call_json(self, *, purpose, prompt_version, system, payload, schema, message_ids, key_payload=None):
         st = self.stats.setdefault(purpose, CallStats())
         if self.fail_next > 0:
             self.fail_next -= 1
