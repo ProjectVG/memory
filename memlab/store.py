@@ -281,6 +281,13 @@ class Store:
     def claim_sources(self, cid: str) -> list[dict]:
         return [dict(r) for r in self.conn.execute("SELECT * FROM claim_sources WHERE claim_id=?", (cid,))]
 
+    def all_sources(self, user_id: str) -> dict[str, list[str]]:
+        out: dict[str, list[str]] = {}
+        for r in self.conn.execute("SELECT s.claim_id, s.message_id FROM claim_sources s JOIN claims c ON c.id=s.claim_id "
+                                   "WHERE c.user_id=? ORDER BY s.rowid", (user_id,)):
+            out.setdefault(r[0], []).append(r[1])
+        return out
+
     def claims_from_message(self, mid: str) -> list[str]:
         return [r[0] for r in self.conn.execute("SELECT claim_id FROM claim_sources WHERE message_id=?", (mid,))]
 

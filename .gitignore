@@ -7,3 +7,5 @@ __pycache__/
 *.sqlite-shm
 results/tmp/
 .env
+cache/emb_*
+.fake_llm_cache/

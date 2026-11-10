@@ -18,7 +18,7 @@ _KIWI = None
 CONTENT_TAGS = {"NNG", "NNP", "NNB", "NR", "NP", "VV", "VA", "XR", "SL", "SN", "SH", "MAG"}
 # Tags kept for fingerprints (exclude very generic ones)
 FP_TAGS = {"NNG", "NNP", "VV", "VA", "XR", "SL", "SN", "SH"}
-STOP_LEMMAS = {"하", "있", "없", "되", "이", "그", "저", "것", "수", "나", "너", "좀", "진짜", "너무", "그냥", "막", "완전", "ㅋㅋ", "ㅎㅎ"}
+STOP_LEMMAS = {"사용자", "캐릭터", "하", "있", "없", "되", "이", "그", "저", "것", "수", "나", "너", "좀", "진짜", "너무", "그냥", "막", "완전", "ㅋㅋ", "ㅎㅎ"}
 
 
 def norm(s: str) -> str:
@@ -108,14 +108,19 @@ TOKENIZERS = {"kiwi": tokens_kiwi, "char3": tokens_char3, "char2": tokens_char2}
 
 
 def fingerprint_tokens(text: str) -> set[str]:
-    """Content lemmas used for suppression fingerprints (before hashing)."""
+    """Content lemmas + hangul bigrams of content words, used for suppression fingerprints (before hashing).
+
+    Bigrams make the fingerprint robust to tokenizer variance ("김민지야" vs "김민지").
+    """
     toks = set()
     for t in kiwi().tokenize(norm(text)):
         if t.tag in FP_TAGS:
             f = t.form.lower()
-            if f in STOP_LEMMAS or len(f) < 1:
+            if f in STOP_LEMMAS:
                 continue
             toks.add(f)
+            if t.tag in ("NNG", "NNP", "XR") and len(f) >= 2 and _HANGUL.search(f):
+                toks.update("~" + f[i:i + 2] for i in range(len(f) - 1))
     return toks
 
 
