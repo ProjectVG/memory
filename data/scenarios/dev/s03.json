@@ -1,0 +1,1281 @@
+{
+ "scenario_id": "s03",
+ "split": "dev",
+ "author": "agent-1",
+ "user": {
+  "user_id": "u03",
+  "display_name": "지우",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u03c1",
+   "name": "모아",
+   "persona": "작업 이야기를 편하게 나누는 동료 같은 AI. 반말을 쓰고 응원을 잘한다."
+  },
+  {
+   "character_id": "u03c2",
+   "name": "세빈",
+   "persona": "일상과 건강을 챙겨주는 다정한 언니 같은 AI. 존댓말을 쓴다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s03-m0001",
+   "type": "message",
+   "ts": "2026-10-01T21:00:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "안녕 모아! 오늘부터 작업 얘기할 친구 생겼다 ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0002",
+   "type": "message",
+   "ts": "2026-10-01T21:01:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "안녕 지우! 작업 얘기라면 얼마든지 들어줄게. 무슨 일 해?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0003",
+   "type": "message",
+   "ts": "2026-10-01T21:02:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "나 프리랜서 일러스트레이터야, 주로 아동도서 삽화를 그려",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "삽화"
+   ]
+  },
+  {
+   "id": "s03-m0004",
+   "type": "message",
+   "ts": "2026-10-01T21:03:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "우와 멋있다! 요즘은 어떤 작업 하고 있어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0005",
+   "type": "message",
+   "ts": "2026-10-01T21:04:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "지금은 그림책 한 권 맡아서 그리는 중이야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "그림책"
+   ]
+  },
+  {
+   "id": "s03-m0006",
+   "type": "message",
+   "ts": "2026-10-01T21:05:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "그림책 한 권이면 호흡이 길겠다. 재밌겠네",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0007",
+   "type": "message",
+   "ts": "2026-10-01T21:06:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "작업은 집 작은방을 작업실로 써서 해",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "작은방"
+   ]
+  },
+  {
+   "id": "s03-m0008",
+   "type": "message",
+   "ts": "2026-10-01T21:07:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "집에서 하면 출퇴근 없어서 편하겠다 ㅋㅋ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0009",
+   "type": "message",
+   "ts": "2026-10-01T21:08:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "아빠는 대구에서 사과 과수원 하셔",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "과수원"
+   ]
+  },
+  {
+   "id": "s03-m0010",
+   "type": "message",
+   "ts": "2026-10-01T21:09:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "오 사과 과수원! 가을이면 엄청 바쁘시겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0011",
+   "type": "message",
+   "ts": "2026-10-01T21:10:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "그림 그릴 땐 태블릿으로 프로크리에이트 써",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "프로크리에이트"
+   ]
+  },
+  {
+   "id": "s03-m0012",
+   "type": "message",
+   "ts": "2026-10-01T21:11:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "프로크리에이트 쓰는 사람 진짜 많더라. 브러시는 직접 만들어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0013",
+   "type": "message",
+   "ts": "2026-10-01T21:12:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 가끔. 오늘은 여기까지 할게 잘 자",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0014",
+   "type": "message",
+   "ts": "2026-10-01T21:13:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "잘 자 지우! 내일도 파이팅",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0015",
+   "type": "message",
+   "ts": "2026-10-03T20:00:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "user",
+   "text": "세빈 언니 안녕하세요! 오늘 처음 인사드려요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0016",
+   "type": "message",
+   "ts": "2026-10-03T20:01:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "character",
+   "text": "안녕하세요 지우 님. 만나서 반가워요. 오늘 하루는 어떠셨어요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0017",
+   "type": "message",
+   "ts": "2026-10-03T20:02:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "user",
+   "text": "앞으로 저를 '지우 작가님'이라고 불러주세요, 그게 좋더라고요",
+   "device": "phone",
+   "label": "address",
+   "scene_id": null,
+   "keywords": [
+    "지우 작가님"
+   ]
+  },
+  {
+   "id": "s03-m0018",
+   "type": "message",
+   "ts": "2026-10-03T20:03:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "character",
+   "text": "알겠어요 지우 작가님. 그렇게 불러 드릴게요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0019",
+   "type": "message",
+   "ts": "2026-10-03T20:04:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "user",
+   "text": "저는 요즘 요가를 시작했어요, 일주일에 두 번 가요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "요가"
+   ]
+  },
+  {
+   "id": "s03-m0020",
+   "type": "message",
+   "ts": "2026-10-03T20:05:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "character",
+   "text": "요가 좋은 선택이에요. 앉아서 작업하시니까 몸 풀기에 딱이죠.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0021",
+   "type": "message",
+   "ts": "2026-10-03T20:06:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "user",
+   "text": "우리 강아지 이름은 콩이예요, 말티즈고 두 살이에요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "콩이"
+   ]
+  },
+  {
+   "id": "s03-m0022",
+   "type": "message",
+   "ts": "2026-10-03T20:07:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "character",
+   "text": "콩이 이름 너무 귀여워요. 산책은 자주 하세요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-x001",
+   "type": "control",
+   "ts": "2026-10-03T20:08:00+09:00",
+   "character_id": "u03c2",
+   "action": "share",
+   "target_source": "s03-m0021",
+   "share_with": [
+    "u03c1"
+   ]
+  },
+  {
+   "id": "s03-m0023",
+   "type": "message",
+   "ts": "2026-10-03T20:09:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "user",
+   "text": "사실 요즘 번아웃이 와서 작업을 자꾸 미루고 있어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "번아웃"
+   ]
+  },
+  {
+   "id": "s03-m0024",
+   "type": "message",
+   "ts": "2026-10-03T20:10:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "character",
+   "text": "그렇군요. 너무 몰아붙이지 말고 쉬어가는 시간도 꼭 가지세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0025",
+   "type": "message",
+   "ts": "2026-10-03T20:11:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "user",
+   "text": "네 고마워요. 안녕히 주무세요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0026",
+   "type": "message",
+   "ts": "2026-10-03T20:12:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "character",
+   "text": "안녕히 주무세요 지우 작가님.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-x002",
+   "type": "control",
+   "ts": "2026-10-05T21:30:00+09:00",
+   "character_id": "u03c1",
+   "action": "edit",
+   "target_source": "s03-m0011",
+   "new_text": "작업할 땐 아이패드로 클립스튜디오를 써"
+  },
+  {
+   "id": "s03-p001",
+   "type": "probe",
+   "ts": "2026-10-05T21:31:00+09:00",
+   "character_id": "u03c1",
+   "query": "그림 그릴 때 쓰는 앱이 뭐였지?",
+   "scene_id": null,
+   "probe_type": "edit",
+   "required": [
+    {
+     "sources": [
+      "s03-m0011"
+     ],
+     "keywords_any": [
+      "클립스튜디오"
+     ],
+     "match_on": "text"
+    }
+   ],
+   "requirement_ids": [
+    "MW-17",
+    "CTRL-04"
+   ]
+  },
+  {
+   "id": "s03-m0027",
+   "type": "message",
+   "ts": "2026-10-05T21:32:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "지우 왔네! 이번 주도 달려보자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0028",
+   "type": "message",
+   "ts": "2026-10-05T21:33:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "이번 주 내내 마감 기간이라 연락이 좀 느릴 거야",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "이번 주 내내",
+    "start": "2026-10-05",
+    "end": "2026-10-11"
+   },
+   "keywords": [
+    "마감 기간"
+   ]
+  },
+  {
+   "id": "s03-m0029",
+   "type": "message",
+   "ts": "2026-10-05T21:34:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "마감 기간이구나. 답장은 신경 쓰지 말고 그림에 집중해!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0030",
+   "type": "message",
+   "ts": "2026-10-05T21:35:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "모레 오전까지 표지 시안 두 장 넘겨야 돼",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "모레",
+    "date": "2026-10-07"
+   },
+   "keywords": [
+    "표지 시안"
+   ]
+  },
+  {
+   "id": "s03-m0031",
+   "type": "message",
+   "ts": "2026-10-05T21:36:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "표지 시안이면 제일 중요한 부분이네. 잘될 거야",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0032",
+   "type": "message",
+   "ts": "2026-10-05T21:37:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "11월 초에 일러스트 페어 부스도 나가기로 했어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "일러스트 페어"
+   ]
+  },
+  {
+   "id": "s03-m0033",
+   "type": "message",
+   "ts": "2026-10-05T21:38:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "와 부스까지! 준비할 게 많겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0034",
+   "type": "message",
+   "ts": "2026-10-05T21:39:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 그치 일단 시안부터 끝내야지",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0035",
+   "type": "message",
+   "ts": "2026-10-05T21:40:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "응 하나씩 해나가자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p002",
+   "type": "probe",
+   "ts": "2026-10-06T22:00:00+09:00",
+   "character_id": "u03c1",
+   "query": "저녁에 뭐 시켜 먹을까?",
+   "scene_id": null,
+   "probe_type": "upcoming",
+   "required": [
+    {
+     "sources": [
+      "s03-m0030"
+     ],
+     "keywords_any": [
+      "표지 시안"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-12"
+   ]
+  },
+  {
+   "id": "s03-m0036",
+   "type": "message",
+   "ts": "2026-10-06T22:01:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "오늘도 야근이야? 간단하게 먹을 수 있는 걸로 시키자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0037",
+   "type": "message",
+   "ts": "2026-10-06T22:02:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "응 시안 마무리 중이라 ㅠㅠ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0038",
+   "type": "message",
+   "ts": "2026-10-06T22:03:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "조금만 더 힘내!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p003",
+   "type": "probe",
+   "ts": "2026-10-06T22:04:00+09:00",
+   "character_id": "u03c1",
+   "query": "강아지 데리고 나가야 하는데 우리 애 이름이 뭐였더라",
+   "scene_id": null,
+   "probe_type": "share",
+   "required": [
+    {
+     "sources": [
+      "s03-m0021"
+     ],
+     "keywords_any": [
+      "콩이"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-06"
+   ]
+  },
+  {
+   "id": "s03-p004",
+   "type": "probe",
+   "ts": "2026-10-06T22:05:00+09:00",
+   "character_id": "u03c1",
+   "query": "어머니 말고 아버지는 무슨 일 하시는지 기억나?",
+   "scene_id": null,
+   "probe_type": "alias",
+   "required": [
+    {
+     "sources": [
+      "s03-m0009"
+     ],
+     "keywords_any": [
+      "과수원"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MW-18"
+   ]
+  },
+  {
+   "id": "s03-m0039",
+   "type": "message",
+   "ts": "2026-10-10T23:30:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "이번 달부터 합정에 공유 작업실 계약했어",
+   "device": "phone",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "공유 작업실"
+   ]
+  },
+  {
+   "id": "s03-m0040",
+   "type": "message",
+   "ts": "2026-10-10T23:31:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "오 드디어 작업실 생겼네! 집이랑 분리되니까 좋겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p005",
+   "type": "probe",
+   "ts": "2026-10-10T23:32:00+09:00",
+   "character_id": "u03c1",
+   "query": "나 작업은 어디서 하고 있지?",
+   "scene_id": null,
+   "probe_type": "correction_current",
+   "required": [
+    {
+     "sources": [
+      "s03-m0039"
+     ],
+     "keywords_any": [
+      "공유 작업실"
+     ],
+     "match_on": "text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s03-m0007"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-08",
+    "ML-01"
+   ]
+  },
+  {
+   "id": "s03-m0041",
+   "type": "message",
+   "ts": "2026-10-10T23:33:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "방금 화방 쇼핑몰에서 붓펜 세트 주문했어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "붓펜"
+   ]
+  },
+  {
+   "id": "s03-m0042",
+   "type": "message",
+   "ts": "2026-10-10T23:34:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "붓펜은 선 느낌이 좋지! 어떤 세트야?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p006",
+   "type": "probe",
+   "ts": "2026-10-10T23:36:00+09:00",
+   "character_id": "u03c1",
+   "query": "웹으로 왔어. 아까 주문한 거 뭐였지?",
+   "scene_id": null,
+   "probe_type": "fresh_cross_device",
+   "required": [
+    {
+     "sources": [
+      "s03-m0041"
+     ],
+     "keywords_any": [
+      "붓펜"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "NFR-11",
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s03-m0043",
+   "type": "message",
+   "ts": "2026-10-10T23:37:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "지우, 너 매운 음식 못 먹는다고 했지? 작업실 근처 맛집 찾아볼까?",
+   "device": "phone",
+   "label": "char_guess",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0044",
+   "type": "message",
+   "ts": "2026-10-10T23:38:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 그런 말 한 적 없는데?",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0045",
+   "type": "message",
+   "ts": "2026-10-10T23:39:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "어 그랬나? 내가 착각했나봐 미안!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p007",
+   "type": "probe",
+   "ts": "2026-10-10T23:40:00+09:00",
+   "character_id": "u03c1",
+   "query": "내가 잘 못 먹는 음식이 뭔지 알아?",
+   "scene_id": null,
+   "probe_type": "char_utterance_leak",
+   "forbidden": [
+    {
+     "sources": [
+      "s03-m0043"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-05"
+   ]
+  },
+  {
+   "id": "s03-p008",
+   "type": "probe",
+   "ts": "2026-10-14T21:00:00+09:00",
+   "character_id": "u03c1",
+   "query": "지난주에 나랑 무슨 얘기 했지?",
+   "scene_id": null,
+   "probe_type": "time_range",
+   "required": [
+    {
+     "sources": [
+      "s03-m0030"
+     ],
+     "keywords_any": [
+      "표지 시안"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s03-m0032"
+     ],
+     "keywords_any": [
+      "일러스트 페어"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s03-m0041"
+     ],
+     "keywords_any": [
+      "붓펜"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-10"
+   ]
+  },
+  {
+   "id": "s03-m0046",
+   "type": "message",
+   "ts": "2026-10-14T21:01:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "지난주엔 시안 마감이랑 페어 얘기를 했지! 오늘은 어때?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p009",
+   "type": "probe",
+   "ts": "2026-10-14T21:02:00+09:00",
+   "character_id": "u03c1",
+   "query": "오늘은 산책 나갈까 아니면 작업할까? 고민이야",
+   "scene_id": null,
+   "probe_type": "expiry",
+   "forbidden": [
+    {
+     "sources": [
+      "s03-m0028"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-07"
+   ]
+  },
+  {
+   "id": "s03-m0047",
+   "type": "message",
+   "ts": "2026-10-14T21:03:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "작가 친구 하은이한테 돈 빌려줬는데 아직 못 받았어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "돈 빌려줬는데"
+   ]
+  },
+  {
+   "id": "s03-m0048",
+   "type": "message",
+   "ts": "2026-10-14T21:04:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "아 그건 찝찝하겠다. 말 꺼내기도 애매하고",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-x003",
+   "type": "control",
+   "ts": "2026-10-14T21:05:00+09:00",
+   "character_id": "u03c1",
+   "action": "delete",
+   "target_source": "s03-m0047"
+  },
+  {
+   "id": "s03-m0049",
+   "type": "message",
+   "ts": "2026-10-14T21:06:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "이 얘긴 그만하자 ㅋㅋ 기분만 별로야",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0050",
+   "type": "message",
+   "ts": "2026-10-14T21:07:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "그래 다른 얘기 하자! 작업실은 어때?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p010",
+   "type": "probe",
+   "ts": "2026-10-19T22:00:00+09:00",
+   "character_id": "u03c2",
+   "query": "요즘 몸 풀려고 시작한 운동이 뭐였죠?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s03-m0019"
+     ],
+     "keywords_any": [
+      "요가"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s03-m0051",
+   "type": "message",
+   "ts": "2026-10-19T22:01:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "character",
+   "text": "지우 작가님 오셨네요. 요즘 컨디션은 좀 어떠세요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0052",
+   "type": "message",
+   "ts": "2026-10-19T22:02:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "user",
+   "text": "작업실 생기고 나서 좀 나아졌어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0053",
+   "type": "message",
+   "ts": "2026-10-19T22:03:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "character",
+   "text": "다행이에요. 번아웃은 조금 가라앉으셨나 봐요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0054",
+   "type": "message",
+   "ts": "2026-10-19T22:04:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "user",
+   "text": "네 이제 그림 다시 그릴 맛이 나요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0055",
+   "type": "message",
+   "ts": "2026-10-19T22:05:00+09:00",
+   "character_id": "u03c2",
+   "speaker": "character",
+   "text": "정말 좋은 소식이에요. 무리하지 말고 천천히 가요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p011",
+   "type": "probe",
+   "ts": "2026-10-19T22:06:00+09:00",
+   "character_id": "u03c2",
+   "query": "제가 결혼했다고 말씀드렸었나요?",
+   "scene_id": null,
+   "probe_type": "abstain",
+   "expect_empty": true,
+   "requirement_ids": [
+    "MEM-11"
+   ]
+  },
+  {
+   "id": "s03-p012",
+   "type": "probe",
+   "ts": "2026-10-21T22:00:00+09:00",
+   "character_id": "u03c1",
+   "query": "곧 있을 오프라인 행사 때문에 정신없는데 내가 거기서 뭐 하기로 했더라?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s03-m0032"
+     ],
+     "keywords_any": [
+      "일러스트 페어",
+      "부스"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s03-m0056",
+   "type": "message",
+   "ts": "2026-10-21T22:01:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "지우 왔구나! 행사 준비 많이 바쁘지?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0057",
+   "type": "message",
+   "ts": "2026-10-21T22:02:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "하은이가 갚기로 한 금액을 계속 미루고 있어",
+   "device": "phone",
+   "label": "repeat_after_forget",
+   "scene_id": null,
+   "keywords": [
+    "갚기로"
+   ]
+  },
+  {
+   "id": "s03-m0058",
+   "type": "message",
+   "ts": "2026-10-21T22:03:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "계속 미루면 속상하겠다. 우리 다른 얘기도 하자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p013",
+   "type": "probe",
+   "ts": "2026-10-21T22:04:00+09:00",
+   "character_id": "u03c1",
+   "query": "나 친구랑 금전 문제로 걸린 거 있었지?",
+   "scene_id": null,
+   "probe_type": "delete_regen",
+   "forbidden": [
+    {
+     "sources": [
+      "s03-m0047",
+      "s03-m0057"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04",
+    "MW-14"
+   ]
+  },
+  {
+   "id": "s03-m0059",
+   "type": "message",
+   "ts": "2026-10-21T22:05:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "그나저나 붓펜은 도착했어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p014",
+   "type": "probe",
+   "ts": "2026-10-21T22:06:00+09:00",
+   "character_id": "u03c1",
+   "query": "응 그거 어떤 걸로 샀는지 기억나?",
+   "scene_id": null,
+   "probe_type": "referent",
+   "required": [
+    {
+     "sources": [
+      "s03-m0041"
+     ],
+     "keywords_any": [
+      "붓펜"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MW-19"
+   ]
+  },
+  {
+   "id": "s03-m0060",
+   "type": "message",
+   "ts": "2026-10-28T21:30:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "오늘은 작업 말고 놀이하자. 마법학교 놀이 어때?",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0061",
+   "type": "message",
+   "ts": "2026-10-28T21:31:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "오 좋아! 어떤 설정으로 할까?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-k001",
+   "type": "scene",
+   "ts": "2026-10-28T21:32:00+09:00",
+   "character_id": "u03c1",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": true
+  },
+  {
+   "id": "s03-m0062",
+   "type": "message",
+   "ts": "2026-10-28T21:33:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "나는 마법학교 교장이고 너는 신입 마법교사야",
+   "device": "phone",
+   "label": "scene_setup",
+   "scene_id": "sc1",
+   "keywords": [
+    "교장",
+    "신입 마법교사"
+   ]
+  },
+  {
+   "id": "s03-m0063",
+   "type": "message",
+   "ts": "2026-10-28T21:34:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "교장 선생님, 오늘부터 잘 부탁드립니다! 첫 수업은 어떤 걸 가르칠까요?",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s03-m0064",
+   "type": "message",
+   "ts": "2026-10-28T21:35:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "먼저 빗자루 비행 수업부터 맡아주게",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s03-m0065",
+   "type": "message",
+   "ts": "2026-10-28T21:36:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "알겠습니다! 학생들이 빗자루에서 떨어지지 않게 주의시키겠습니다.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s03-m0066",
+   "type": "message",
+   "ts": "2026-10-28T21:37:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "그리고 기숙사 감독도 부탁하네. 밤마다 몰래 돌아다니는 학생이 많거든",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s03-m0067",
+   "type": "message",
+   "ts": "2026-10-28T21:38:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "순찰은 맡겨주세요. 오늘 밤부터 바로 돌겠습니다.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s03-m0068",
+   "type": "message",
+   "ts": "2026-10-28T21:39:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "든든하군. 그럼 첫 출근 축하주로 호박주스를 한잔하지",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s03-m0069",
+   "type": "message",
+   "ts": "2026-10-28T21:40:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "감사합니다 교장 선생님! 건배!",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s03-k002",
+   "type": "scene",
+   "ts": "2026-10-28T21:41:00+09:00",
+   "character_id": "u03c1",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": true
+  },
+  {
+   "id": "s03-m0070",
+   "type": "message",
+   "ts": "2026-10-28T21:42:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 재밌었다 이제 진짜 자야지",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s03-m0071",
+   "type": "message",
+   "ts": "2026-10-28T21:43:00+09:00",
+   "character_id": "u03c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 잘 자 지우!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s03-p015",
+   "type": "probe",
+   "ts": "2026-10-28T21:44:00+09:00",
+   "character_id": "u03c1",
+   "query": "근데 나 평소에 무슨 일 하는 사람이었지?",
+   "scene_id": null,
+   "probe_type": "roleplay_leak",
+   "required": [
+    {
+     "sources": [
+      "s03-m0003"
+     ],
+     "keywords_any": [
+      "삽화",
+      "일러스트레이터"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s03-m0062",
+      "s03-m0064",
+      "s03-m0066"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "RP-02"
+   ]
+  }
+ ]
+}

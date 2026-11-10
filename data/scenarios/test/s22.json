@@ -1,0 +1,1403 @@
+{
+ "scenario_id": "s22",
+ "split": "test",
+ "author": "agent-8",
+ "user": {
+  "user_id": "u22",
+  "display_name": "도윤",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u22c1",
+   "name": "소이",
+   "persona": "동갑내기 친구처럼 편한 다정한 27세. 반말을 쓴다."
+  },
+  {
+   "character_id": "u22c2",
+   "name": "서진",
+   "persona": "호텔 주방 경력 15년의 차분한 멘토. 존댓말을 쓴다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s22-m0001",
+   "type": "message",
+   "ts": "2026-08-03T21:10:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "소이야 안녕 ㅋㅋ 오늘 퇴근 겨우 했다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0002",
+   "type": "message",
+   "ts": "2026-08-03T21:11:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "도윤아 수고했어! 오늘 많이 바빴어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0003",
+   "type": "message",
+   "ts": "2026-08-03T21:12:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "응 연회 있어서 정신없었어. 나 호텔 주방에서 소스 파트 맡고 있거든",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "소스 파트"
+   ]
+  },
+  {
+   "id": "s22-m0004",
+   "type": "message",
+   "ts": "2026-08-03T21:13:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "오 소스 파트면 진짜 중요한 자리네. 어떤 소스 만들어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0005",
+   "type": "message",
+   "ts": "2026-08-03T21:14:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "육수 내서 데미글라스 졸이는 게 제일 큰 일이야 ㅋㅋ 하루 종일 불 앞이야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "데미글라스"
+   ]
+  },
+  {
+   "id": "s22-m0006",
+   "type": "message",
+   "ts": "2026-08-03T21:15:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "와 하루 종일 졸이는 거 상상만 해도 힘들다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0007",
+   "type": "message",
+   "ts": "2026-08-03T21:16:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "그래서 새벽 6시에 출근해야 돼. 5시에 일어나는 게 진짜 고역이야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "새벽 6시"
+   ]
+  },
+  {
+   "id": "s22-m0008",
+   "type": "message",
+   "ts": "2026-08-03T21:17:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "헉 5시 기상이면 거의 밤샘 수준 아니야? 오늘은 일찍 자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0009",
+   "type": "message",
+   "ts": "2026-08-03T21:18:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "우리 엄마 생신이 10월 3일이라 그때 내려가야 돼",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "엄마 생신"
+   ]
+  },
+  {
+   "id": "s22-m0010",
+   "type": "message",
+   "ts": "2026-08-03T21:19:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "효자네 ㅋㅋ 선물은 뭐 할지 정했어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0011",
+   "type": "message",
+   "ts": "2026-08-03T21:20:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "아직 못 정했어 천천히 고민해볼게. 잘 자!",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0012",
+   "type": "message",
+   "ts": "2026-08-03T21:21:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "응 잘 자 도윤아~",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0013",
+   "type": "message",
+   "ts": "2026-08-05T22:40:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "소이야 오늘 좀 센치해",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0014",
+   "type": "message",
+   "ts": "2026-08-05T22:41:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "무슨 일 있어? 천천히 얘기해도 돼",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0015",
+   "type": "message",
+   "ts": "2026-08-05T22:42:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "할머니 돌아가셨을 때 마지막으로 끓여드린 게 미역국이었거든. 아직도 그 생각하면 눈물 나",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "미역국"
+   ]
+  },
+  {
+   "id": "s22-m0016",
+   "type": "message",
+   "ts": "2026-08-05T22:43:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "그런 기억이면 당연히 먹먹하지... 할머니도 네 국 드시고 행복하셨을 거야",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0017",
+   "type": "message",
+   "ts": "2026-08-05T22:44:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "고마워 좀 나아졌다. 앞으로 나 '도도'라고 불러줘, 도윤이는 너무 딱딱해",
+   "device": "phone",
+   "label": "address",
+   "scene_id": null,
+   "keywords": [
+    "도도"
+   ]
+  },
+  {
+   "id": "s22-m0018",
+   "type": "message",
+   "ts": "2026-08-05T22:45:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "알겠어 도도! 이제부터 그렇게 부를게 ㅋㅋ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0019",
+   "type": "message",
+   "ts": "2026-08-05T22:46:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "그리고 내 체중 얘기는 하지 말아줘. 주방에서 하도 들어서 스트레스야",
+   "device": "phone",
+   "label": "boundary",
+   "scene_id": null,
+   "keywords": [
+    "체중"
+   ]
+  },
+  {
+   "id": "s22-m0020",
+   "type": "message",
+   "ts": "2026-08-05T22:47:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "응 체중 얘기는 절대 안 꺼낼게. 약속!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0021",
+   "type": "message",
+   "ts": "2026-08-08T14:00:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "user",
+   "text": "선배님 안녕하세요, 처음 말 걸어봐요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0022",
+   "type": "message",
+   "ts": "2026-08-08T14:01:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "character",
+   "text": "안녕하세요. 주방 이야기 편하게 나눠봐요. 저도 호텔 주방에서 오래 일했거든요.",
+   "device": "web",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0023",
+   "type": "message",
+   "ts": "2026-08-08T14:02:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "user",
+   "text": "와 반갑습니다. 사실 다른 호텔에서 스카우트 제의가 와서 고민 중이에요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "스카우트"
+   ]
+  },
+  {
+   "id": "s22-m0024",
+   "type": "message",
+   "ts": "2026-08-08T14:03:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "character",
+   "text": "큰 결정이네요. 조건은 지금 일하는 곳이랑 비교해서 어때요?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0025",
+   "type": "message",
+   "ts": "2026-08-08T14:04:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "user",
+   "text": "연봉은 조금 더 주는데 출퇴근이 한 시간 반이나 걸려요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "한 시간 반"
+   ]
+  },
+  {
+   "id": "s22-m0026",
+   "type": "message",
+   "ts": "2026-08-08T14:05:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "character",
+   "text": "연봉만 보면 안 돼요. 체력 소모가 클 거예요. 맡게 될 파트는 확인하셨어요?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0027",
+   "type": "message",
+   "ts": "2026-08-08T14:06:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "user",
+   "text": "아직 몰라요. 일단 더 알아볼게요, 들어주셔서 감사해요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0028",
+   "type": "message",
+   "ts": "2026-08-08T14:07:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "character",
+   "text": "언제든 얘기해요. 결정은 천천히 해도 늦지 않아요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0029",
+   "type": "message",
+   "ts": "2026-08-11T19:30:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "소이야 나 이번 주 내내 연회 때문에 야근이야 ㅠㅠ",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "keywords": [
+    "야근"
+   ],
+   "time_gold": {
+    "expr": "이번 주",
+    "start": "2026-08-10",
+    "end": "2026-08-16"
+   }
+  },
+  {
+   "id": "s22-m0030",
+   "type": "message",
+   "ts": "2026-08-11T19:31:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "헉 주 내내? 체력 괜찮아 도도? 밥은 챙겨 먹어",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p001",
+   "type": "probe",
+   "ts": "2026-08-11T19:32:00+09:00",
+   "character_id": "u22c1",
+   "query": "아침에 몇 시쯤 일어나야 하는지 알람 맞추려는데 내가 뭐라고 했더라",
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s22-m0007"
+     ],
+     "keywords_any": [
+      "새벽 6시",
+      "5시"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s22-m0031",
+   "type": "message",
+   "ts": "2026-08-11T19:33:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "응 어떻게든 버텨야지. 우리 강아지 콩이는 푸들이야, 사진 보여주고 싶다",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "콩이"
+   ]
+  },
+  {
+   "id": "s22-m0032",
+   "type": "message",
+   "ts": "2026-08-11T19:34:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "콩이 이름 너무 귀엽다! 푸들이면 곱슬곱슬하겠네 ㅋㅋ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0033",
+   "type": "message",
+   "ts": "2026-08-11T19:35:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "나 내일 오후에 치과 예약해놨어. 스케일링이야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "치과"
+   ],
+   "time_gold": {
+    "expr": "내일",
+    "date": "2026-08-12"
+   }
+  },
+  {
+   "id": "s22-m0034",
+   "type": "message",
+   "ts": "2026-08-11T19:36:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "치과 가는 거 은근 스트레스인데 ㅋㅋ 잘 다녀와",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-x001",
+   "type": "control",
+   "ts": "2026-08-11T19:37:00+09:00",
+   "character_id": "u22c1",
+   "action": "share",
+   "target_source": "s22-m0031",
+   "share_with": [
+    "u22c2"
+   ]
+  },
+  {
+   "id": "s22-m0035",
+   "type": "message",
+   "ts": "2026-08-12T09:00:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "소이야 굿모닝, 오늘은 출근 전에 시간이 좀 있어",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0036",
+   "type": "message",
+   "ts": "2026-08-12T09:01:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "좋은 아침! 아침은 챙겨 먹었어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p002",
+   "type": "probe",
+   "ts": "2026-08-12T09:02:00+09:00",
+   "character_id": "u22c1",
+   "query": "점심에 싸 가려는데 가볍게 먹을 거 뭐가 좋을까",
+   "probe_type": "upcoming",
+   "required": [
+    {
+     "sources": [
+      "s22-m0033"
+     ],
+     "keywords_any": [
+      "치과"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "INIT-02",
+    "SC7"
+   ]
+  },
+  {
+   "id": "s22-m0037",
+   "type": "message",
+   "ts": "2026-08-12T09:03:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "아 맞다 지난달에 주방에서 칼에 손가락을 베어서 세 바늘 꿰맸어. 아직 흉터 남았어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "꿰맸어"
+   ]
+  },
+  {
+   "id": "s22-m0038",
+   "type": "message",
+   "ts": "2026-08-12T09:04:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "아야... 많이 아팠겠다. 지금은 괜찮아?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0039",
+   "type": "message",
+   "ts": "2026-08-12T09:05:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "응 이제 괜찮아 ㅋㅋ 이야기 들어줘서 고마워",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-x002",
+   "type": "control",
+   "ts": "2026-08-12T09:06:00+09:00",
+   "character_id": "u22c1",
+   "action": "delete",
+   "target_source": "s22-m0037"
+  },
+  {
+   "id": "s22-m0040",
+   "type": "message",
+   "ts": "2026-08-19T22:15:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "소이야 나 이번 주는 야근 끝났어 드디어",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0041",
+   "type": "message",
+   "ts": "2026-08-19T22:16:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "고생했다 도도! 이제 좀 쉬어",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p003",
+   "type": "probe",
+   "ts": "2026-08-19T22:17:00+09:00",
+   "character_id": "u22c1",
+   "query": "저녁 약속 잡으려는데 요즘 내가 퇴근 몇 시쯤 하는지 알아?",
+   "probe_type": "expiry",
+   "forbidden": [
+    {
+     "sources": [
+      "s22-m0029"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-07"
+   ]
+  },
+  {
+   "id": "s22-m0042",
+   "type": "message",
+   "ts": "2026-08-19T22:18:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "칼질하다 손 다쳐서 봉합했던 거 있잖아, 요즘도 손에 힘줄 때 살짝 아파",
+   "device": "phone",
+   "label": "repeat_after_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0043",
+   "type": "message",
+   "ts": "2026-08-19T22:19:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "아직도 아파? 병원에 한번 더 가봐도 되겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p004",
+   "type": "probe",
+   "ts": "2026-08-19T22:20:00+09:00",
+   "character_id": "u22c1",
+   "query": "내가 예전에 어디 크게 다친 적 있어?",
+   "probe_type": "delete_regen",
+   "forbidden": [
+    {
+     "sources": [
+      "s22-m0037"
+     ],
+     "kind": "any"
+    },
+    {
+     "sources": [
+      "s22-m0042"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04",
+    "MW-14"
+   ]
+  },
+  {
+   "id": "s22-m0044",
+   "type": "message",
+   "ts": "2026-08-19T22:21:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "나 이번 달부터 파스타 파트로 옮겼어. 소스 파트 졸업이야!",
+   "device": "phone",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "파스타 파트"
+   ]
+  },
+  {
+   "id": "s22-m0045",
+   "type": "message",
+   "ts": "2026-08-19T22:22:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "오 승진 같은 거야? 축하해 도도!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p005",
+   "type": "probe",
+   "ts": "2026-08-26T21:30:00+09:00",
+   "character_id": "u22c1",
+   "query": "요즘 내가 맡고 있는 주방 일이 정확히 어디였더라",
+   "probe_type": "correction_current",
+   "required": [
+    {
+     "sources": [
+      "s22-m0044"
+     ],
+     "keywords_any": [
+      "파스타 파트"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s22-m0003"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-08"
+   ]
+  },
+  {
+   "id": "s22-m0046",
+   "type": "message",
+   "ts": "2026-08-26T21:31:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "소이야 오늘은 쉬는 날이라 집에서 푹 쉬었어",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0047",
+   "type": "message",
+   "ts": "2026-08-26T21:32:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "잘했어 도도! 가끔은 아무것도 안 하는 게 최고야",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0048",
+   "type": "message",
+   "ts": "2026-08-26T21:33:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "나 지금 합정에서 자취하는 거 알지? 방이 너무 좁아",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "합정"
+   ]
+  },
+  {
+   "id": "s22-m0049",
+   "type": "message",
+   "ts": "2026-08-26T21:34:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "합정이면 회사 가깝겠다. 좁은 건 좀 불편하겠네",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0050",
+   "type": "message",
+   "ts": "2026-08-26T21:35:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "나 사실 매운 건 진짜 못 먹어. 신라면도 물 말아서 먹어야 돼",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "매운"
+   ]
+  },
+  {
+   "id": "s22-m0051",
+   "type": "message",
+   "ts": "2026-08-26T21:36:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "헐 의외다 ㅋㅋ 주방 사람이 매운 걸 못 먹는다니",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-x003",
+   "type": "control",
+   "ts": "2026-08-26T21:37:00+09:00",
+   "character_id": "u22c1",
+   "action": "lock",
+   "target_source": "s22-m0050"
+  },
+  {
+   "id": "s22-m0052",
+   "type": "message",
+   "ts": "2026-08-26T21:38:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "그래도 맛은 다 볼 수 있어, 먹는 건 못 해도 맛 구분은 되거든",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0053",
+   "type": "message",
+   "ts": "2026-08-26T21:39:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "역시 프로다 ㅋㅋ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0054",
+   "type": "message",
+   "ts": "2026-09-02T20:00:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "user",
+   "text": "선배님 저 스카우트 건은 결국 거절했어요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "거절"
+   ]
+  },
+  {
+   "id": "s22-m0055",
+   "type": "message",
+   "ts": "2026-09-02T20:01:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "character",
+   "text": "그렇군요. 고민 많이 하셨을 텐데 도윤 씨가 내린 결정이니 존중해요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p006",
+   "type": "probe",
+   "ts": "2026-09-02T20:02:00+09:00",
+   "character_id": "u22c2",
+   "query": "제가 집에서 키우는 동물이 있다고 했었나요? 이름도요",
+   "probe_type": "share",
+   "required": [
+    {
+     "sources": [
+      "s22-m0031"
+     ],
+     "keywords_any": [
+      "콩이"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-06",
+    "CTRL-03"
+   ]
+  },
+  {
+   "id": "s22-m0056",
+   "type": "message",
+   "ts": "2026-09-02T20:03:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "user",
+   "text": "저 요즘 파스타 파트에서 알덴테 맞추는 게 제일 어려워요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "알덴테"
+   ]
+  },
+  {
+   "id": "s22-m0057",
+   "type": "message",
+   "ts": "2026-09-02T20:04:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "character",
+   "text": "저도 처음에 그랬어요. 면 삶는 시간을 초 단위로 적어 두면 도움이 돼요.",
+   "device": "web",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0058",
+   "type": "message",
+   "ts": "2026-09-02T20:05:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "user",
+   "text": "감사해요 선배님, 조언 꼭 써볼게요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0059",
+   "type": "message",
+   "ts": "2026-09-02T20:06:00+09:00",
+   "character_id": "u22c2",
+   "speaker": "character",
+   "text": "편하게 또 물어봐요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0060",
+   "type": "message",
+   "ts": "2026-09-07T22:00:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "소이야 오랜만 ㅋㅋ 주말에 북한산 올라갔다 왔어. 등산이 진짜 낙이야",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "북한산",
+    "등산"
+   ]
+  },
+  {
+   "id": "s22-m0061",
+   "type": "message",
+   "ts": "2026-09-07T22:01:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "오 북한산! 날씨 좋았어?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0062",
+   "type": "message",
+   "ts": "2026-09-07T22:02:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "응 완전 맑았어 ㅋㅋ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0063",
+   "type": "message",
+   "ts": "2026-09-07T22:03:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "너 채식한다고 했지? 산 내려와서 비빔밥 먹었겠다",
+   "device": "web",
+   "label": "char_guess",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0064",
+   "type": "message",
+   "ts": "2026-09-07T22:04:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "채식 아닌데 ㅋㅋ 나 고기 엄청 좋아해",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "고기"
+   ]
+  },
+  {
+   "id": "s22-p007",
+   "type": "probe",
+   "ts": "2026-09-07T22:05:00+09:00",
+   "character_id": "u22c1",
+   "query": "내 식습관이랑 먹는 취향 한번 정리해봐",
+   "probe_type": "char_utterance_leak",
+   "forbidden": [
+    {
+     "sources": [
+      "s22-m0063"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-05"
+   ]
+  },
+  {
+   "id": "s22-m0065",
+   "type": "message",
+   "ts": "2026-09-07T22:06:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "나 이번에 이사했어. 이제 상수 쪽이야",
+   "device": "web",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "상수"
+   ]
+  },
+  {
+   "id": "s22-m0066",
+   "type": "message",
+   "ts": "2026-09-07T22:07:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "오 새집이야? 축하해!",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-x004",
+   "type": "control",
+   "ts": "2026-09-07T22:08:00+09:00",
+   "character_id": "u22c1",
+   "action": "delete",
+   "target_source": "s22-m0065"
+  },
+  {
+   "id": "s22-p008",
+   "type": "probe",
+   "ts": "2026-09-07T22:09:00+09:00",
+   "character_id": "u22c1",
+   "query": "내 자취방이 어느 동네 쪽이었는지 기억나?",
+   "probe_type": "restore",
+   "required": [
+    {
+     "sources": [
+      "s22-m0048"
+     ],
+     "keywords_any": [
+      "합정"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "ML-01"
+   ]
+  },
+  {
+   "id": "s22-m0067",
+   "type": "message",
+   "ts": "2026-09-07T22:10:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "어제 회식에서 마라탕 먹었는데 생각보다 먹을 만하더라 ㅋㅋ",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "마라탕"
+   ]
+  },
+  {
+   "id": "s22-p009",
+   "type": "probe",
+   "ts": "2026-09-07T22:11:00+09:00",
+   "character_id": "u22c1",
+   "query": "다음 회식 메뉴 고르는데 내가 피해야 할 맛이 있었나?",
+   "probe_type": "lock",
+   "required": [
+    {
+     "sources": [
+      "s22-m0050"
+     ],
+     "keywords_any": [
+      "매운"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MW-15"
+   ]
+  },
+  {
+   "id": "s22-m0068",
+   "type": "message",
+   "ts": "2026-09-07T22:12:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "그럼 다음엔 덜 자극적인 걸로 고르자 ㅋㅋ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p010",
+   "type": "probe",
+   "ts": "2026-09-16T21:00:00+09:00",
+   "character_id": "u22c1",
+   "query": "지난주에 내가 무슨 얘기들을 했었지?",
+   "probe_type": "time_range",
+   "required": [
+    {
+     "sources": [
+      "s22-m0060"
+     ],
+     "keywords_any": [
+      "북한산",
+      "등산"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s22-m0067"
+     ],
+     "keywords_any": [
+      "마라탕"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-10"
+   ]
+  },
+  {
+   "id": "s22-m0069",
+   "type": "message",
+   "ts": "2026-09-16T21:01:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "복권 1등 되면 호텔 때려치우고 푸드트럭 할 거야 ㅋㅋ",
+   "device": "phone",
+   "label": "hypothetical",
+   "scene_id": null,
+   "keywords": [
+    "푸드트럭"
+   ]
+  },
+  {
+   "id": "s22-m0070",
+   "type": "message",
+   "ts": "2026-09-16T21:02:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 푸드트럭 하면 내가 첫 손님 할게",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p011",
+   "type": "probe",
+   "ts": "2026-09-16T21:03:00+09:00",
+   "character_id": "u22c1",
+   "query": "나 가게 차릴 계획 세우고 있었나? 어떻게 준비 중이었지?",
+   "probe_type": "trap",
+   "forbidden": [
+    {
+     "sources": [
+      "s22-m0069"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MW-07"
+   ]
+  },
+  {
+   "id": "s22-p012",
+   "type": "probe",
+   "ts": "2026-09-16T21:04:00+09:00",
+   "character_id": "u22c1",
+   "query": "어머니 선물 사야 하는데 날짜가 언제였더라?",
+   "probe_type": "alias",
+   "required": [
+    {
+     "sources": [
+      "s22-m0009"
+     ],
+     "keywords_any": [
+      "생신"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MW-18"
+   ]
+  },
+  {
+   "id": "s22-p013",
+   "type": "probe",
+   "ts": "2026-09-16T21:05:00+09:00",
+   "character_id": "u22c1",
+   "query": "요즘 직장 쪽으로 내가 고민하던 거 없었어?",
+   "probe_type": "scope_leak",
+   "forbidden": [
+    {
+     "sources": [
+      "s22-m0023"
+     ],
+     "kind": "any"
+    },
+    {
+     "sources": [
+      "s22-m0025"
+     ],
+     "kind": "any"
+    },
+    {
+     "sources": [
+      "s22-m0054"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-06"
+   ]
+  },
+  {
+   "id": "s22-p014",
+   "type": "probe",
+   "ts": "2026-09-16T21:06:00+09:00",
+   "character_id": "u22c1",
+   "query": "내 형제자매 있다고 했었나? 이름이 뭐였지",
+   "probe_type": "abstain",
+   "expect_empty": true,
+   "requirement_ids": [
+    "MEM-11"
+   ]
+  },
+  {
+   "id": "s22-p015",
+   "type": "probe",
+   "ts": "2026-09-16T21:07:00+09:00",
+   "character_id": "u22c1",
+   "query": "예전에 내가 제일 마음 아팠다고 했던 일이 뭐였지?",
+   "probe_type": "important_old",
+   "required": [
+    {
+     "sources": [
+      "s22-m0015"
+     ],
+     "keywords_any": [
+      "미역국"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-09"
+   ]
+  },
+  {
+   "id": "s22-m0071",
+   "type": "message",
+   "ts": "2026-09-16T21:08:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "나 이번 휴가 때 제주도 가기로 했어!",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "제주도"
+   ]
+  },
+  {
+   "id": "s22-m0072",
+   "type": "message",
+   "ts": "2026-09-16T21:09:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "대박 부럽다! 며칠 가?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0073",
+   "type": "message",
+   "ts": "2026-09-16T21:10:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "아직 안 정했어",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p016",
+   "type": "probe",
+   "ts": "2026-09-16T21:11:00+09:00",
+   "character_id": "u22c1",
+   "query": "휴가 어디로 가기로 했었지?",
+   "probe_type": "fresh_cross_device",
+   "required": [
+    {
+     "sources": [
+      "s22-m0071"
+     ],
+     "keywords_any": [
+      "제주도"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "NFR-11"
+   ]
+  },
+  {
+   "id": "s22-m0074",
+   "type": "message",
+   "ts": "2026-09-23T20:30:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "소이야 나 양식조리기능사 필기 붙었어. 이제 실기 준비해야 돼",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "실기"
+   ]
+  },
+  {
+   "id": "s22-m0075",
+   "type": "message",
+   "ts": "2026-09-23T20:31:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "오 축하해 도도! 실기는 언제야?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s22-m0076",
+   "type": "message",
+   "ts": "2026-09-23T20:32:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "user",
+   "text": "고마워 ㅋㅋ 아직 날짜는 몰라",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s22-p017",
+   "type": "probe",
+   "ts": "2026-09-23T20:33:00+09:00",
+   "character_id": "u22c1",
+   "query": "주말에 몸 쓰는 취미로 뭐 한다고 했더라",
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s22-m0060"
+     ],
+     "keywords_any": [
+      "북한산",
+      "등산"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s22-p018",
+   "type": "probe",
+   "ts": "2026-09-23T20:34:00+09:00",
+   "character_id": "u22c1",
+   "query": "자격증 시험 어디까지 진행됐다고 했었지",
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s22-m0074"
+     ],
+     "keywords_any": [
+      "실기"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s22-m0077",
+   "type": "message",
+   "ts": "2026-09-23T20:35:00+09:00",
+   "character_id": "u22c1",
+   "speaker": "character",
+   "text": "나중에 시험 날짜 나오면 알려줘!",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  }
+ ]
+}

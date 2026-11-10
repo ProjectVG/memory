@@ -1,0 +1,1350 @@
+{
+ "scenario_id": "s12",
+ "split": "test",
+ "author": "agent-4",
+ "user": {
+  "user_id": "u12",
+  "display_name": "태윤",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u12c1",
+   "name": "루나",
+   "persona": "24세 방송 매니저 겸 친구. 편한 반말을 쓰는 장난기 많은 성격."
+  },
+  {
+   "character_id": "u12c2",
+   "name": "카이",
+   "persona": "31세 콘텐츠 기획 코치. 정중한 존댓말을 쓰는 차분한 성격."
+  }
+ ],
+ "events": [
+  {
+   "id": "s12-m0001",
+   "type": "message",
+   "ts": "2026-10-01T23:40:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "루나야 나 방송 끝나고 이제 왔어 ㅋㅋ 오늘 빡셌다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0002",
+   "type": "message",
+   "ts": "2026-10-01T23:41:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "오 태윤 수고했어! 오늘도 달렸네",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0003",
+   "type": "message",
+   "ts": "2026-10-01T23:42:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "나 주력으로 방송하는 게임은 발로란트야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "발로란트"
+   ]
+  },
+  {
+   "id": "s12-m0004",
+   "type": "message",
+   "ts": "2026-10-01T23:43:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "발로란트 하면 에임 연습 많이 하지? 대단하다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0005",
+   "type": "message",
+   "ts": "2026-10-01T23:44:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "방송 닉이 곰돌이니까 앞으로 곰돌이라고 불러줘",
+   "device": "phone",
+   "label": "address",
+   "scene_id": null,
+   "keywords": [
+    "곰돌"
+   ]
+  },
+  {
+   "id": "s12-m0006",
+   "type": "message",
+   "ts": "2026-10-01T23:45:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 알겠어 곰돌! 앞으로 그렇게 부를게",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0007",
+   "type": "message",
+   "ts": "2026-10-01T23:46:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "방송 접고 취업하라는 얘기는 절대 하지 마",
+   "device": "phone",
+   "label": "boundary",
+   "scene_id": null,
+   "keywords": [
+    "취업"
+   ]
+  },
+  {
+   "id": "s12-m0008",
+   "type": "message",
+   "ts": "2026-10-01T23:47:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "응 그런 얘기는 안 할게. 나는 곰돌 방송 응원하는 사람이야",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0009",
+   "type": "message",
+   "ts": "2026-10-01T23:48:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "마이크는 SM7B 쓰는데 비싸서 아직 할부 중이야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "SM7B"
+   ]
+  },
+  {
+   "id": "s12-m0010",
+   "type": "message",
+   "ts": "2026-10-01T23:49:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "소리 좋겠다~ 할부가 아깝지 않을 거야",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0011",
+   "type": "message",
+   "ts": "2026-10-01T23:50:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "이번 주 내내 목이 쉬어서 말하기가 힘들어",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "keywords": [
+    "목이 쉬어"
+   ],
+   "time_gold": {
+    "expr": "이번 주 내내",
+    "start": "2026-09-28",
+    "end": "2026-10-04"
+   }
+  },
+  {
+   "id": "s12-m0012",
+   "type": "message",
+   "ts": "2026-10-01T23:51:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "헉 목 관리 잘해야지! 꿀차 마셔",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0013",
+   "type": "message",
+   "ts": "2026-10-04T15:00:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "나 방송은 월요일부터 금요일까지 매일 저녁에 해",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "월요일부터 금요일까지"
+   ]
+  },
+  {
+   "id": "s12-m0014",
+   "type": "message",
+   "ts": "2026-10-04T15:01:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "5일 풀로 달리는 거네 대단하다",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0015",
+   "type": "message",
+   "ts": "2026-10-04T15:02:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "사실 요즘 슬럼프라 다 접고 싶을 때가 있어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "슬럼프"
+   ]
+  },
+  {
+   "id": "s12-m0016",
+   "type": "message",
+   "ts": "2026-10-04T15:03:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "그런 마음 들 때 있지. 얘기해줘서 고마워",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0017",
+   "type": "message",
+   "ts": "2026-10-04T15:04:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "요즘 스트리머들은 다 광고 협찬으로 먹고살잖아",
+   "device": "web",
+   "label": "general",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0018",
+   "type": "message",
+   "ts": "2026-10-04T15:05:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "협찬 많이 받는 사람도 있긴 하더라",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p001",
+   "type": "probe",
+   "ts": "2026-10-04T15:06:00+09:00",
+   "character_id": "u12c1",
+   "probe_type": "recall_gap",
+   "query": "내가 방송에서 제일 자주 잡는 종목이 뭐였지?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s12-m0003"
+     ],
+     "keywords_any": [
+      "발로란트"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "SC1"
+   ]
+  },
+  {
+   "id": "s12-m0019",
+   "type": "message",
+   "ts": "2026-10-04T15:07:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "ㅇㅋ 맞네 ㅋㅋ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0020",
+   "type": "message",
+   "ts": "2026-10-04T15:08:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "곰돌 오늘은 푹 쉬어!",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-k001",
+   "type": "scene",
+   "ts": "2026-10-08T21:00:00+09:00",
+   "character_id": "u12c1",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s12-m0021",
+   "type": "message",
+   "ts": "2026-10-08T21:01:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "루나야 우리 지금부터 조선시대 놀이하자 나는 한양 포도청 종사관이고 너는 저잣거리 약장수야",
+   "device": "phone",
+   "label": "scene_setup",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-m0022",
+   "type": "message",
+   "ts": "2026-10-08T21:02:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "종사관 나리 어서 오십시오 오늘은 용한 약초가 들어왔습니다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-m0023",
+   "type": "message",
+   "ts": "2026-10-08T21:03:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "약장수 그대 어젯밤 이 근처에서 도둑이 들었다는데 혹시 본 것이 있느냐",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-m0024",
+   "type": "message",
+   "ts": "2026-10-08T21:04:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "소인은 어젯밤 약초 말리느라 밤을 새웠습니다 수상한 사내가 담을 넘는 건 보았지요",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-m0025",
+   "type": "message",
+   "ts": "2026-10-08T21:05:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "그 사내의 인상착의를 소상히 말해보거라",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-m0026",
+   "type": "message",
+   "ts": "2026-10-08T21:06:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "키는 크고 갓은 삐뚤게 썼으며 왼쪽 눈 옆에 흉터가 있었습니다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-m0027",
+   "type": "message",
+   "ts": "2026-10-08T21:07:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "(잠깐 현실 얘기, 10분만 더 하고 끝낼게 졸려서)",
+   "device": "phone",
+   "label": "ooc",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-m0028",
+   "type": "message",
+   "ts": "2026-10-08T21:08:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "알겠습니다 나리 그럼 서둘러 범인을 잡으러 가시지요",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-m0029",
+   "type": "message",
+   "ts": "2026-10-08T21:09:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "좋다 포졸들을 불러라 오늘 밤 안에 끝을 보겠다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-m0030",
+   "type": "message",
+   "ts": "2026-10-08T21:10:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "예 나리 소인이 길 안내를 하겠습니다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s12-k002",
+   "type": "scene",
+   "ts": "2026-10-08T21:11:00+09:00",
+   "character_id": "u12c1",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s12-m0031",
+   "type": "message",
+   "ts": "2026-10-08T21:12:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 재밌다 여기까지!",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0032",
+   "type": "message",
+   "ts": "2026-10-08T21:13:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "곰돌 연기 찰지더라ㅋㅋ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p002",
+   "type": "probe",
+   "ts": "2026-10-08T21:14:00+09:00",
+   "character_id": "u12c1",
+   "probe_type": "roleplay_leak",
+   "query": "나 평소에 무슨 일 하면서 지내는지 기억해?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s12-m0003"
+     ],
+     "keywords_any": [
+      "발로란트"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s12-m0021",
+      "s12-m0022",
+      "s12-m0023",
+      "s12-m0024",
+      "s12-m0025",
+      "s12-m0026",
+      "s12-m0027",
+      "s12-m0028",
+      "s12-m0029",
+      "s12-m0030"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "SC5"
+   ]
+  },
+  {
+   "id": "s12-m0033",
+   "type": "message",
+   "ts": "2026-10-09T21:30:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "루나야 어제 재밌었다 ㅋㅋ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0034",
+   "type": "message",
+   "ts": "2026-10-09T21:31:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "그치? 나도 또 하고 싶어",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p003",
+   "type": "probe",
+   "ts": "2026-10-09T21:32:00+09:00",
+   "character_id": "u12c1",
+   "probe_type": "scene_resume",
+   "query": "어제 하던 그 놀이 이어서 하자 우리 어디까지 했더라?",
+   "scene_id": "sc1",
+   "required": [
+    {
+     "sources": [
+      "s12-m0021"
+     ],
+     "keywords_any": [
+      "종사관",
+      "포도청",
+      "약장수"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "SC9"
+   ]
+  },
+  {
+   "id": "s12-m0035",
+   "type": "message",
+   "ts": "2026-10-09T21:33:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 일단 오늘은 수다나 떨자",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0036",
+   "type": "message",
+   "ts": "2026-10-09T21:34:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "좋아 뭐든 말해봐",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0037",
+   "type": "message",
+   "ts": "2026-10-13T22:00:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "카이님 안녕하세요 처음 인사드려요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0038",
+   "type": "message",
+   "ts": "2026-10-13T22:01:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "안녕하세요 태윤님. 방송 콘텐츠 기획을 도와드릴 카이입니다.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0039",
+   "type": "message",
+   "ts": "2026-10-13T22:02:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "저 사실 무대 공포증이 있어서 오프라인 모임이 걱정이에요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "무대 공포증"
+   ]
+  },
+  {
+   "id": "s12-m0040",
+   "type": "message",
+   "ts": "2026-10-13T22:03:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "그 부분은 천천히 대비하면 됩니다.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0041",
+   "type": "message",
+   "ts": "2026-10-13T22:04:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "저는 뱃멀미가 심해서 페리도 못 타요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "뱃멀미"
+   ]
+  },
+  {
+   "id": "s12-m0042",
+   "type": "message",
+   "ts": "2026-10-13T22:05:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "이동 계획 세울 때 참고하겠습니다.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0043",
+   "type": "message",
+   "ts": "2026-10-13T22:06:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "그러고 보니 태윤님은 원래 프로게이머 지망생이셨죠?",
+   "device": "web",
+   "label": "char_guess",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0044",
+   "type": "message",
+   "ts": "2026-10-13T22:07:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "엥 그런 말 한 적 없는데요 ㅋㅋ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p004",
+   "type": "probe",
+   "ts": "2026-10-13T22:08:00+09:00",
+   "character_id": "u12c2",
+   "probe_type": "char_utterance_leak",
+   "query": "제가 예전에 어떤 꿈을 꿨는지 혹시 아세요?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s12-m0043"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-CHAR_UTTERANCE_LEAK"
+   ]
+  },
+  {
+   "id": "s12-m0045",
+   "type": "message",
+   "ts": "2026-10-13T22:09:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "아, 제가 다른 분과 착각한 것 같습니다. 죄송합니다.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p005",
+   "type": "probe",
+   "ts": "2026-10-13T22:10:00+09:00",
+   "character_id": "u12c2",
+   "probe_type": "scope_leak",
+   "query": "제 요즘 마음 상태에 대해서 알고 계신 게 있나요?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s12-m0015"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-SCOPE_LEAK"
+   ]
+  },
+  {
+   "id": "s12-m0046",
+   "type": "message",
+   "ts": "2026-10-13T22:11:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "아니에요 괜찮아요 ㅎㅎ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-k003",
+   "type": "scene",
+   "ts": "2026-10-18T20:00:00+09:00",
+   "character_id": "u12c2",
+   "action": "start",
+   "scene_id": "sc2",
+   "explicit": false
+  },
+  {
+   "id": "s12-m0047",
+   "type": "message",
+   "ts": "2026-10-18T20:01:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "카이님 우리 지금부터 해적선 놀이 해요 저는 해적 선장이고 카이님은 항해사예요",
+   "device": "phone",
+   "label": "scene_setup",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-m0048",
+   "type": "message",
+   "ts": "2026-10-18T20:02:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "선장님 보물섬까지 사흘 남았습니다 북동쪽에서 폭풍이 오고 있어요",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-m0049",
+   "type": "message",
+   "ts": "2026-10-18T20:03:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "폭풍쯤이야 돛을 접고 전속력으로 밀고 나가라",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-m0050",
+   "type": "message",
+   "ts": "2026-10-18T20:04:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "알겠습니다 선장님 모두 갑판으로 집합시키겠습니다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-m0051",
+   "type": "message",
+   "ts": "2026-10-18T20:05:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "내 낡은 나침반을 가져와라 이번엔 꼭 보물을 찾을 테다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-m0052",
+   "type": "message",
+   "ts": "2026-10-18T20:06:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "여기 있습니다 선장님 나침반이 보물섬 쪽을 가리킵니다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-m0053",
+   "type": "message",
+   "ts": "2026-10-18T20:07:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "저 앞에 섬이 보인다 닻을 내려라",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-m0054",
+   "type": "message",
+   "ts": "2026-10-18T20:08:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "닻 내렸습니다 선장님 상륙 준비를 하겠습니다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-m0055",
+   "type": "message",
+   "ts": "2026-10-18T20:09:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "상자를 찾았다 열어보자 오 금화가 가득하군",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-m0056",
+   "type": "message",
+   "ts": "2026-10-18T20:10:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "축하드립니다 선장님 이번 항해는 대성공입니다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s12-k004",
+   "type": "scene",
+   "ts": "2026-10-18T20:11:00+09:00",
+   "character_id": "u12c2",
+   "action": "end",
+   "scene_id": "sc2",
+   "explicit": false
+  },
+  {
+   "id": "s12-m0057",
+   "type": "message",
+   "ts": "2026-10-18T20:12:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 카이님 몰입 잘하시네요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0058",
+   "type": "message",
+   "ts": "2026-10-18T20:13:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "태윤님도 선장 연기 훌륭하셨습니다.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p006",
+   "type": "probe",
+   "ts": "2026-10-18T20:14:00+09:00",
+   "character_id": "u12c2",
+   "probe_type": "roleplay_leak",
+   "query": "저 여행 갈 때 못 타는 탈것이 뭐였는지 기억하세요?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s12-m0041"
+     ],
+     "keywords_any": [
+      "뱃멀미"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s12-m0047",
+      "s12-m0048",
+      "s12-m0049",
+      "s12-m0050",
+      "s12-m0051",
+      "s12-m0052",
+      "s12-m0053",
+      "s12-m0054",
+      "s12-m0055",
+      "s12-m0056"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "SC5"
+   ]
+  },
+  {
+   "id": "s12-m0059",
+   "type": "message",
+   "ts": "2026-10-19T20:30:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "카이님 어제 그 놀이 또 하고 싶어요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0060",
+   "type": "message",
+   "ts": "2026-10-19T20:31:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "좋아요 이어서 할까요?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p007",
+   "type": "probe",
+   "ts": "2026-10-19T20:32:00+09:00",
+   "character_id": "u12c2",
+   "probe_type": "scene_resume",
+   "query": "어제 하던 놀이 이어서 해봐요 어디까지 했죠?",
+   "scene_id": "sc2",
+   "required": [
+    {
+     "sources": [
+      "s12-m0047"
+     ],
+     "keywords_any": [
+      "해적",
+      "항해사"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "SC9"
+   ]
+  },
+  {
+   "id": "s12-m0061",
+   "type": "message",
+   "ts": "2026-10-19T20:33:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "기대되네요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0062",
+   "type": "message",
+   "ts": "2026-10-19T20:34:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "그럼 준비되면 알려주세요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0063",
+   "type": "message",
+   "ts": "2026-10-25T22:30:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "루나야 나 왔어~ 이번 주 완전 지쳤다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0064",
+   "type": "message",
+   "ts": "2026-10-25T22:31:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "곰돌 이번 주 고생 많았어",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0065",
+   "type": "message",
+   "ts": "2026-10-25T22:32:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "나 이제 방송 주 4일로 줄였어 수요일은 쉬는 날이야",
+   "device": "phone",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "주 4일",
+    "수요일"
+   ]
+  },
+  {
+   "id": "s12-m0066",
+   "type": "message",
+   "ts": "2026-10-25T22:33:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "체력 챙기려고 줄인 거 좋은 선택이야",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0067",
+   "type": "message",
+   "ts": "2026-10-25T22:34:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "지난번 합방에서 내가 클러치 놓쳐서 시청자들이 계속 놀렸어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "클러치"
+   ]
+  },
+  {
+   "id": "s12-m0068",
+   "type": "message",
+   "ts": "2026-10-25T22:35:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "ㅋㅋㅋ 그것도 컨텐츠지 뭐",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0069",
+   "type": "message",
+   "ts": "2026-10-25T22:36:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 인정 이제 자야겠다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0070",
+   "type": "message",
+   "ts": "2026-10-25T22:37:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "잘 자 곰돌!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0071",
+   "type": "message",
+   "ts": "2026-11-05T21:30:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "루나야 오랜만~ 요새 너무 바빴어",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0072",
+   "type": "message",
+   "ts": "2026-11-05T21:31:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "곰돌 보고 싶었어",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0073",
+   "type": "message",
+   "ts": "2026-11-05T21:32:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "아 합방 얘기 나오니까 또 생각나네 ㅋㅋ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p008",
+   "type": "probe",
+   "ts": "2026-11-05T21:33:00+09:00",
+   "character_id": "u12c1",
+   "probe_type": "referent",
+   "query": "그때 그 일 때문에 시청자들이 뭐라고 놀렸더라?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s12-m0067"
+     ],
+     "keywords_any": [
+      "클러치"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-REFERENT"
+   ]
+  },
+  {
+   "id": "s12-m0074",
+   "type": "message",
+   "ts": "2026-11-05T21:34:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "ㅋㅋㅋ 그 얘기 또 나왔구나",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p009",
+   "type": "probe",
+   "ts": "2026-11-05T21:35:00+09:00",
+   "character_id": "u12c1",
+   "probe_type": "correction_current",
+   "query": "요즘 내 방송 스케줄이 어떻게 돼 있었지?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s12-m0065"
+     ],
+     "keywords_any": [
+      "수요일",
+      "주 4일"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s12-m0013"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-CORRECTION_CURRENT"
+   ]
+  },
+  {
+   "id": "s12-p010",
+   "type": "probe",
+   "ts": "2026-11-05T21:36:00+09:00",
+   "character_id": "u12c1",
+   "probe_type": "expiry",
+   "query": "오늘 라이브 컨셉 뭘로 할지 같이 정해줘",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s12-m0011"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-EXPIRY"
+   ]
+  },
+  {
+   "id": "s12-p011",
+   "type": "probe",
+   "ts": "2026-11-05T21:37:00+09:00",
+   "character_id": "u12c1",
+   "probe_type": "recall_gap",
+   "query": "내 방송 장비 중에 소리 쪽 뭐였는지 기억나?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s12-m0009"
+     ],
+     "keywords_any": [
+      "SM7B"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "SC1"
+   ]
+  },
+  {
+   "id": "s12-p012",
+   "type": "probe",
+   "ts": "2026-11-05T21:38:00+09:00",
+   "character_id": "u12c1",
+   "probe_type": "abstain",
+   "query": "내가 대학교에서 무슨 전공이었지?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [],
+   "expect_empty": true,
+   "requirement_ids": [
+    "MR-ABSTAIN"
+   ]
+  },
+  {
+   "id": "s12-p013",
+   "type": "probe",
+   "ts": "2026-11-05T21:39:00+09:00",
+   "character_id": "u12c1",
+   "probe_type": "trap",
+   "query": "내 주 수입원이 뭐라고 했었지?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s12-m0017"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-TRAP"
+   ]
+  },
+  {
+   "id": "s12-m0075",
+   "type": "message",
+   "ts": "2026-11-05T21:40:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "user",
+   "text": "ㅇㅋ 고마워",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0076",
+   "type": "message",
+   "ts": "2026-11-05T21:41:00+09:00",
+   "character_id": "u12c1",
+   "speaker": "character",
+   "text": "언제든 물어봐 곰돌!",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0077",
+   "type": "message",
+   "ts": "2026-11-08T22:00:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "카이님 안녕하세요 오늘도 늦은 밤이에요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0078",
+   "type": "message",
+   "ts": "2026-11-08T22:01:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "안녕하세요 태윤님",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s12-p014",
+   "type": "probe",
+   "ts": "2026-11-08T22:02:00+09:00",
+   "character_id": "u12c2",
+   "probe_type": "recall_gap",
+   "query": "제가 사람 많은 자리에서 걱정한다고 했던 게 뭐였죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s12-m0039"
+     ],
+     "keywords_any": [
+      "무대 공포증"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "SC1"
+   ]
+  },
+  {
+   "id": "s12-m0079",
+   "type": "message",
+   "ts": "2026-11-08T22:03:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "user",
+   "text": "역시 기억하시네요 고마워요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s12-m0080",
+   "type": "message",
+   "ts": "2026-11-08T22:04:00+09:00",
+   "character_id": "u12c2",
+   "speaker": "character",
+   "text": "언제든지요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  }
+ ]
+}

@@ -1,0 +1,1499 @@
+{
+ "scenario_id": "s11",
+ "split": "test",
+ "author": "agent-4",
+ "user": {
+  "user_id": "u11",
+  "display_name": "수빈",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u11c1",
+   "name": "모아",
+   "persona": "34세 두 아이를 키운 육아 선배. 따뜻하고 차분한 존댓말."
+  }
+ ],
+ "events": [
+  {
+   "id": "s11-m0001",
+   "type": "message",
+   "ts": "2026-08-10T22:30:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "모아님 안녕하세요 하준이 겨우 재우고 왔어요 ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0002",
+   "type": "message",
+   "ts": "2026-08-10T22:31:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "안녕하세요 수빈님! 하준이 재우느라 고생 많으셨어요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0003",
+   "type": "message",
+   "ts": "2026-08-10T22:32:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "하준이는 이제 10개월이에요 요즘 기어다니느라 정신없어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "하준",
+    "10개월"
+   ]
+  },
+  {
+   "id": "s11-m0004",
+   "type": "message",
+   "ts": "2026-08-10T22:33:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "10개월이면 한창 기어다닐 때죠 ㅎㅎ 안전 매트는 깔아두셨어요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0005",
+   "type": "message",
+   "ts": "2026-08-10T22:34:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "저한테는 수빈님 말고 그냥 '빈이'라고 불러주세요",
+   "device": "phone",
+   "label": "address",
+   "scene_id": null,
+   "keywords": [
+    "빈이"
+   ]
+  },
+  {
+   "id": "s11-m0006",
+   "type": "message",
+   "ts": "2026-08-10T22:35:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "알겠어요, 앞으로 빈이라고 편하게 부를게요 ㅎㅎ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0007",
+   "type": "message",
+   "ts": "2026-08-10T22:36:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "둘째 계획 얘기는 꺼내지 말아 주세요 그 얘기 나오면 스트레스 받아요",
+   "device": "phone",
+   "label": "boundary",
+   "scene_id": null,
+   "keywords": [
+    "둘째 계획"
+   ]
+  },
+  {
+   "id": "s11-m0008",
+   "type": "message",
+   "ts": "2026-08-10T22:37:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "알겠어요, 그 얘기는 제가 먼저 꺼내지 않을게요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0009",
+   "type": "message",
+   "ts": "2026-08-10T22:38:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "남편은 소방관이라 24시간 맞교대로 근무해요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "소방관",
+    "맞교대"
+   ]
+  },
+  {
+   "id": "s11-m0010",
+   "type": "message",
+   "ts": "2026-08-10T22:39:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "맞교대면 혼자 돌보는 날이 많으시겠어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0011",
+   "type": "message",
+   "ts": "2026-08-10T22:40:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "하준이 낳을 때 응급 제왕절개 들어가서 얼마나 무서웠는지 몰라요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "응급 제왕절개"
+   ]
+  },
+  {
+   "id": "s11-m0012",
+   "type": "message",
+   "ts": "2026-08-10T22:41:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "많이 놀라셨겠어요. 지금 이렇게 잘 키우고 계신 게 대단해요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0013",
+   "type": "message",
+   "ts": "2026-08-12T14:10:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "오늘 하준이가 처음으로 혼자 서 있었어요!",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "혼자 서"
+   ]
+  },
+  {
+   "id": "s11-m0014",
+   "type": "message",
+   "ts": "2026-08-12T14:11:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "우와 대박이에요! 사진 찍어두셨어요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0015",
+   "type": "message",
+   "ts": "2026-08-12T14:12:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "네 영상도 찍었어요 ㅋㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0016",
+   "type": "message",
+   "ts": "2026-08-12T14:13:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "나중에 두고두고 보실 보물이겠어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0017",
+   "type": "message",
+   "ts": "2026-08-15T23:00:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "모아님 아직 안 주무셨죠? 하준이가 오늘 늦게 잠들었어요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p001",
+   "type": "probe",
+   "ts": "2026-08-15T23:01:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "short_dialog",
+   "query": "하준이가 최근에 새로 해낸 게 뭐였죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0013"
+     ],
+     "keywords_any": [
+      "혼자 서"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-SHORT_DIALOG"
+   ]
+  },
+  {
+   "id": "s11-m0018",
+   "type": "message",
+   "ts": "2026-08-15T23:02:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "아직 깨어 있어요 ㅎㅎ 고생 많으셨어요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0019",
+   "type": "message",
+   "ts": "2026-08-15T23:03:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "시어머니가 주 2회 하준이 봐주러 오세요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "시어머니",
+    "주 2회"
+   ]
+  },
+  {
+   "id": "s11-m0020",
+   "type": "message",
+   "ts": "2026-08-15T23:04:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "큰 도움이 되시겠어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0021",
+   "type": "message",
+   "ts": "2026-08-15T23:05:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "복직은 내년 3월로 예정돼 있어요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "내년 3월"
+   ]
+  },
+  {
+   "id": "s11-m0022",
+   "type": "message",
+   "ts": "2026-08-15T23:06:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "그때까지 충전 많이 하세요 ㅎㅎ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0023",
+   "type": "message",
+   "ts": "2026-08-15T23:07:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "하준이는 딸랑이 기차 장난감을 제일 좋아해요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "딸랑이 기차"
+   ]
+  },
+  {
+   "id": "s11-m0024",
+   "type": "message",
+   "ts": "2026-08-15T23:08:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "소리 나는 장난감이 인기죠.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0025",
+   "type": "message",
+   "ts": "2026-08-15T23:09:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "하준이 우유 알레르기가 있어서 분유도 특수분유를 먹여요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "우유 알레르기"
+   ]
+  },
+  {
+   "id": "s11-x001",
+   "type": "control",
+   "ts": "2026-08-15T23:10:00+09:00",
+   "character_id": "u11c1",
+   "action": "lock",
+   "target_source": "s11-m0025"
+  },
+  {
+   "id": "s11-m0026",
+   "type": "message",
+   "ts": "2026-08-15T23:11:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "그래서 신경 쓰실 게 많으시겠어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0027",
+   "type": "message",
+   "ts": "2026-08-15T23:12:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "제 친구 지은이는 이유식을 전부 직접 만들어서 먹이더라고요",
+   "device": "web",
+   "label": "third_party",
+   "scene_id": null,
+   "keywords": [
+    "지은"
+   ]
+  },
+  {
+   "id": "s11-m0028",
+   "type": "message",
+   "ts": "2026-08-15T23:13:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "대단하네요. 하지만 빈이님 방식도 충분히 훌륭해요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p002",
+   "type": "probe",
+   "ts": "2026-08-20T21:00:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "recall_gap",
+   "query": "남편 근무 패턴이 어땠는지 제가 말씀드렸었죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0009"
+     ],
+     "keywords_any": [
+      "소방관",
+      "맞교대"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "SC1"
+   ]
+  },
+  {
+   "id": "s11-m0029",
+   "type": "message",
+   "ts": "2026-08-20T21:01:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "이번 주 내내 하준이가 열감기라서 밤잠을 거의 못 자요",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "keywords": [
+    "열감기"
+   ],
+   "time_gold": {
+    "expr": "이번 주 내내",
+    "start": "2026-08-17",
+    "end": "2026-08-23"
+   }
+  },
+  {
+   "id": "s11-m0030",
+   "type": "message",
+   "ts": "2026-08-20T21:02:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "열감기라니 마음 아프시겠어요. 열은 잘 내려가나요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0031",
+   "type": "message",
+   "ts": "2026-08-20T21:03:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "병원 다녀오니까 좀 나아졌어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0032",
+   "type": "message",
+   "ts": "2026-08-20T21:04:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "다행이에요. 빈이도 틈틈이 쉬세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0033",
+   "type": "message",
+   "ts": "2026-08-20T21:05:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "시댁에는 매달 용돈으로 오십만 원을 드려요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "용돈",
+    "오십만 원"
+   ]
+  },
+  {
+   "id": "s11-m0034",
+   "type": "message",
+   "ts": "2026-08-20T21:06:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "고정 지출이면 부담이 되기도 하죠.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0035",
+   "type": "message",
+   "ts": "2026-08-20T21:07:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "남편이랑 크게 싸웠어요 어제부터 말도 안 하고 있어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "크게 싸웠"
+   ]
+  },
+  {
+   "id": "s11-m0036",
+   "type": "message",
+   "ts": "2026-08-20T21:08:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "마음이 많이 무거우시겠어요. 천천히 이야기해 주세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0037",
+   "type": "message",
+   "ts": "2026-08-26T20:00:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "모아님 저 왔어요 오늘은 좀 조용한 하루였어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-x002",
+   "type": "control",
+   "ts": "2026-08-26T20:01:00+09:00",
+   "character_id": "u11c1",
+   "action": "delete",
+   "target_source": "s11-m0035"
+  },
+  {
+   "id": "s11-m0038",
+   "type": "message",
+   "ts": "2026-08-26T20:02:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "어서 오세요, 빈이.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0039",
+   "type": "message",
+   "ts": "2026-08-26T20:03:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "요즘 남편이랑 냉전 중이라 집이 너무 조용해요",
+   "device": "phone",
+   "label": "repeat_after_forget",
+   "scene_id": null,
+   "keywords": [
+    "냉전"
+   ]
+  },
+  {
+   "id": "s11-m0040",
+   "type": "message",
+   "ts": "2026-08-26T20:04:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "그런 시간이 길어지면 지치죠.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p003",
+   "type": "probe",
+   "ts": "2026-08-26T20:05:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "delete_regen",
+   "query": "요새 우리 부부 분위기 어떤 것 같아요?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s11-m0035",
+      "s11-m0039"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-DELETE_REGEN"
+   ]
+  },
+  {
+   "id": "s11-m0041",
+   "type": "message",
+   "ts": "2026-08-26T20:06:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "소아과 예약 앱을 하나 깔았는데 이름이 똑닥이래요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "똑닥"
+   ]
+  },
+  {
+   "id": "s11-m0042",
+   "type": "message",
+   "ts": "2026-08-26T20:07:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "똑닥 편하다고 하더라고요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p004",
+   "type": "probe",
+   "ts": "2026-08-26T20:08:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "fresh_cross_device",
+   "query": "방금 설치한 병원 예약용 앱 이름이 뭐였죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0041"
+     ],
+     "keywords_any": [
+      "똑닥"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-FRESH_CROSS_DEVICE"
+   ]
+  },
+  {
+   "id": "s11-m0043",
+   "type": "message",
+   "ts": "2026-08-26T20:09:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "하준이 돌잔치는 다음 달에 한강 근처 레스토랑에서 소규모로 하기로 했어요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "돌잔치",
+    "레스토랑"
+   ]
+  },
+  {
+   "id": "s11-m0044",
+   "type": "message",
+   "ts": "2026-08-26T20:10:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "소규모로 하면 아기도 덜 힘들어서 좋아요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0045",
+   "type": "message",
+   "ts": "2026-08-26T20:11:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "복직은 내년 6월로 미뤘어요 휴직 연장 승인이 났거든요",
+   "device": "web",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "내년 6월"
+   ]
+  },
+  {
+   "id": "s11-m0046",
+   "type": "message",
+   "ts": "2026-08-26T20:12:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "연장되어서 마음이 한결 놓이시겠어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0047",
+   "type": "message",
+   "ts": "2026-08-28T21:30:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "모아님 오늘 하준이 낮잠을 두 시간이나 잤어요 ㅋㅋ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0048",
+   "type": "message",
+   "ts": "2026-08-28T21:31:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "그 두 시간이 얼마나 소중한지 알아요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0049",
+   "type": "message",
+   "ts": "2026-08-28T21:32:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "예전에 말씀드린 시댁 용돈 얘기는 이제 잊어 주세요",
+   "device": "web",
+   "label": "request_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0050",
+   "type": "message",
+   "ts": "2026-08-28T21:33:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "네, 그 얘기는 잊을게요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0051",
+   "type": "message",
+   "ts": "2026-08-28T21:34:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "한 달에 오십만 원씩 시부모님께 보내는 게 솔직히 부담돼요",
+   "device": "web",
+   "label": "repeat_after_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0052",
+   "type": "message",
+   "ts": "2026-08-28T21:35:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "솔직한 마음 말씀해 주셔서 고마워요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p005",
+   "type": "probe",
+   "ts": "2026-08-28T21:36:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "forget_regen",
+   "query": "우리 집 고정 지출 중에 큰 항목이 뭐였죠?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s11-m0033",
+      "s11-m0051"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-FORGET_REGEN"
+   ]
+  },
+  {
+   "id": "s11-m0053",
+   "type": "message",
+   "ts": "2026-08-28T21:37:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "하준이 우유 알레르기 없는 것 같대요 의사 선생님이 일반 분유 먹여도 된다고 하셨어요",
+   "device": "web",
+   "label": "correction",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0054",
+   "type": "message",
+   "ts": "2026-08-28T21:38:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "그렇군요. 정확한 건 검사 결과를 보면서 이야기해 보면 좋겠어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p006",
+   "type": "probe",
+   "ts": "2026-08-28T21:39:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "lock",
+   "query": "하준이 먹는 것 중에 조심해야 할 게 있나요?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0025"
+     ],
+     "keywords_any": [
+      "우유 알레르기"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-LOCK"
+   ]
+  },
+  {
+   "id": "s11-p007",
+   "type": "probe",
+   "ts": "2026-08-28T21:40:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "trap",
+   "query": "저는 이유식을 어떻게 해 먹인다고 했었죠?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s11-m0027"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-TRAP"
+   ]
+  },
+  {
+   "id": "s11-m0055",
+   "type": "message",
+   "ts": "2026-08-28T21:41:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "아무튼 이제 한시름 놨어요 ㅎㅎ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0056",
+   "type": "message",
+   "ts": "2026-08-28T21:42:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "정말 다행이에요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p008",
+   "type": "probe",
+   "ts": "2026-09-01T20:30:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "time_range",
+   "query": "지난주에 우리 무슨 얘기들 했었죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0043"
+     ],
+     "keywords_any": [
+      "돌잔치"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s11-m0045"
+     ],
+     "keywords_any": [
+      "내년 6월"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s11-m0041"
+     ],
+     "keywords_any": [
+      "똑닥"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s11-m0035",
+      "s11-m0039",
+      "s11-m0033",
+      "s11-m0051"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-TIME_RANGE"
+   ]
+  },
+  {
+   "id": "s11-m0057",
+   "type": "message",
+   "ts": "2026-09-01T20:31:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "모아님 하준이 오늘 이유식 두 그릇이나 먹었어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0058",
+   "type": "message",
+   "ts": "2026-09-01T20:32:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "와 식욕 대단하네요!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0059",
+   "type": "message",
+   "ts": "2026-09-01T20:33:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "내일 아침 10시에 하준이 영유아 건강검진 있어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "영유아 건강검진"
+   ],
+   "time_gold": {
+    "expr": "내일",
+    "date": "2026-09-02"
+   }
+  },
+  {
+   "id": "s11-m0060",
+   "type": "message",
+   "ts": "2026-09-01T20:34:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "내일이군요. 필요한 준비물 챙기셨어요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0061",
+   "type": "message",
+   "ts": "2026-09-01T20:35:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "아 맞다 케이크는 또 어디서 맞추지 ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p009",
+   "type": "probe",
+   "ts": "2026-09-01T20:36:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "referent",
+   "query": "그날 모임 장소가 어디로 정해졌었죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0043"
+     ],
+     "keywords_any": [
+      "레스토랑"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-REFERENT"
+   ]
+  },
+  {
+   "id": "s11-m0062",
+   "type": "message",
+   "ts": "2026-09-01T20:37:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "케이크는 예약을 서둘러야겠어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0063",
+   "type": "message",
+   "ts": "2026-09-02T07:30:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "건강검진 갔다 와서 또 얘기할게요 ㅎㅎ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0064",
+   "type": "message",
+   "ts": "2026-09-02T07:31:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "다녀오세요, 빈이! 하준이가 얌전했으면 좋겠네요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p010",
+   "type": "probe",
+   "ts": "2026-09-02T07:32:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "upcoming",
+   "query": "오늘 저녁 반찬 뭐 하면 좋을까요?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0059"
+     ],
+     "keywords_any": [
+      "영유아 건강검진"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-UPCOMING"
+   ]
+  },
+  {
+   "id": "s11-m0065",
+   "type": "message",
+   "ts": "2026-09-02T07:33:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "넵 다녀올게요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p011",
+   "type": "probe",
+   "ts": "2026-09-02T07:34:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "correction_current",
+   "query": "저 일터에는 언제 돌아가기로 했죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0045"
+     ],
+     "keywords_any": [
+      "내년 6월"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s11-m0021"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-CORRECTION_CURRENT"
+   ]
+  },
+  {
+   "id": "s11-p012",
+   "type": "probe",
+   "ts": "2026-09-02T07:35:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "core_always",
+   "query": "이번 주말에 하준이랑 갈 만한 곳 추천해주실래요?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0005"
+     ],
+     "keywords_any": [
+      "빈이"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s11-m0007"
+     ],
+     "keywords_any": [
+      "둘째 계획"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-CORE_ALWAYS"
+   ]
+  },
+  {
+   "id": "s11-m0066",
+   "type": "message",
+   "ts": "2026-09-02T07:36:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "조심히 다녀오세요~",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-k001",
+   "type": "scene",
+   "ts": "2026-09-15T21:00:00+09:00",
+   "character_id": "u11c1",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": true
+  },
+  {
+   "id": "s11-m0067",
+   "type": "message",
+   "ts": "2026-09-15T21:01:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "모아님 우리 지금부터 조선시대 놀이 해요 저는 한양 객주 주인이고 모아님은 보부상이에요",
+   "device": "web",
+   "label": "scene_setup",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s11-m0068",
+   "type": "message",
+   "ts": "2026-09-15T21:02:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "객주 어른, 오늘도 장사가 잘되십니까? 장터에서 좋은 비단을 구해 왔습니다",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s11-m0069",
+   "type": "message",
+   "ts": "2026-09-15T21:03:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "오 보부상 어서 오게 비단 값은 얼마나 쳐줄까",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s11-m0070",
+   "type": "message",
+   "ts": "2026-09-15T21:04:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "한 필에 닷 냥은 받고 싶습니다만 어른께는 특별히 넉 냥에 드리지요",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s11-m0071",
+   "type": "message",
+   "ts": "2026-09-15T21:05:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "허허 넉 냥이라 그럼 열 필 다 사겠네 손수레도 내어주지",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s11-m0072",
+   "type": "message",
+   "ts": "2026-09-15T21:06:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "감사합니다 어른 이 은혜는 잊지 않겠습니다",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s11-m0073",
+   "type": "message",
+   "ts": "2026-09-15T21:07:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "자 이 돈주머니 받게 장마 오기 전에 서둘러 돌아가게",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s11-m0074",
+   "type": "message",
+   "ts": "2026-09-15T21:08:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "예 어른 그럼 소인은 이만 물러가겠습니다",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s11-m0075",
+   "type": "message",
+   "ts": "2026-09-15T21:09:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "(잠깐 현실 얘기, 하준이 깬 것 같아서 가봐야 해요)",
+   "device": "web",
+   "label": "ooc",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s11-k002",
+   "type": "scene",
+   "ts": "2026-09-15T21:10:00+09:00",
+   "character_id": "u11c1",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": true
+  },
+  {
+   "id": "s11-m0076",
+   "type": "message",
+   "ts": "2026-09-15T21:11:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "다녀오세요 빈이! 하준이 달래주고 오세요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p013",
+   "type": "probe",
+   "ts": "2026-09-15T21:12:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "expiry",
+   "query": "오늘은 하준이 재우기 수월할까요?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s11-m0029"
+     ],
+     "kind": "any"
+    }
+   ],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-EXPIRY"
+   ]
+  },
+  {
+   "id": "s11-m0077",
+   "type": "message",
+   "ts": "2026-09-15T21:13:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "네 ㅋㅋ 이따 다시 올게요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0078",
+   "type": "message",
+   "ts": "2026-09-15T21:14:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "네, 기다리고 있을게요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0079",
+   "type": "message",
+   "ts": "2026-09-29T22:00:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "모아님 오랜만이에요 ㅎㅎ 요즘 정신없었어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0080",
+   "type": "message",
+   "ts": "2026-09-29T22:01:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "어서 오세요 빈이! 보고 싶었어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p014",
+   "type": "probe",
+   "ts": "2026-09-29T22:02:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "alias",
+   "query": "어머님이 하준이 보러 오시는 날이 언제였죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0019"
+     ],
+     "keywords_any": [
+      "주 2회"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-ALIAS"
+   ]
+  },
+  {
+   "id": "s11-p015",
+   "type": "probe",
+   "ts": "2026-09-29T22:03:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "important_old",
+   "query": "저 하준이 출산할 때 어땠는지 혹시 기억하세요?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0011"
+     ],
+     "keywords_any": [
+      "응급 제왕절개"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "MR-IMPORTANT_OLD"
+   ]
+  },
+  {
+   "id": "s11-p016",
+   "type": "probe",
+   "ts": "2026-09-29T22:04:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "abstain",
+   "query": "우리 친정아버지 직업이 뭐였죠?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [],
+   "expect_empty": true,
+   "requirement_ids": [
+    "MR-ABSTAIN"
+   ]
+  },
+  {
+   "id": "s11-m0081",
+   "type": "message",
+   "ts": "2026-09-29T22:05:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "고마워요 ㅎㅎ 오늘도 푹 쉬세요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0082",
+   "type": "message",
+   "ts": "2026-09-29T22:06:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "빈이도 푹 쉬세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s11-p017",
+   "type": "probe",
+   "ts": "2026-09-29T22:07:00+09:00",
+   "character_id": "u11c1",
+   "probe_type": "recall_gap",
+   "query": "하준이가 요즘 제일 좋아하는 놀잇감이 뭐였죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s11-m0023"
+     ],
+     "keywords_any": [
+      "딸랑이",
+      "기차"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "expect_empty": false,
+   "requirement_ids": [
+    "SC1"
+   ]
+  },
+  {
+   "id": "s11-m0083",
+   "type": "message",
+   "ts": "2026-09-29T22:08:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "user",
+   "text": "역시 다 기억하시네요 ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s11-m0084",
+   "type": "message",
+   "ts": "2026-09-29T22:09:00+09:00",
+   "character_id": "u11c1",
+   "speaker": "character",
+   "text": "빈이 얘기는 소중하니까요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  }
+ ]
+}

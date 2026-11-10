@@ -1,0 +1,1337 @@
+{
+ "scenario_id": "s30",
+ "split": "test",
+ "author": "agent-10",
+ "user": {
+  "user_id": "u30",
+  "display_name": "건우",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u30c1",
+   "name": "아린",
+   "persona": "건우의 밴드 친구 같은 28세 베이시스트. 항상 반말을 쓰고 장난을 좋아한다."
+  },
+  {
+   "character_id": "u30c2",
+   "name": "청송",
+   "persona": "무협과 사극을 좋아하는 점잖은 캐릭터. 하오체가 섞인 정중한 존댓말을 쓴다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s30-m0001",
+   "type": "message",
+   "ts": "2026-09-22T23:10:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "아린 안 자지? 나 방금 수업 끝나고 집 왔다 ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0002",
+   "type": "message",
+   "ts": "2026-09-22T23:12:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 고생했다 오늘은 뭐 했는데?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0003",
+   "type": "message",
+   "ts": "2026-09-22T23:13:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "낮에는 수학 학원에서 중등부 가르치고 있어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "수학 학원",
+    "중등부"
+   ]
+  },
+  {
+   "id": "s30-m0004",
+   "type": "message",
+   "ts": "2026-09-22T23:16:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 선생님이네 애들 말 잘 들어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0005",
+   "type": "message",
+   "ts": "2026-09-22T23:17:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "밤에는 새벽네온이라는 밴드에서 드럼 쳐",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "새벽네온",
+    "드럼"
+   ]
+  },
+  {
+   "id": "s30-m0006",
+   "type": "message",
+   "ts": "2026-09-22T23:19:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "오 밴드 하는구나 멋있다 나는 베이스 치거든 ㅋㅋ",
+   "device": "phone",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0007",
+   "type": "message",
+   "ts": "2026-09-22T23:21:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "합주실은 목동에 있는 데로 다니고 있어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "목동"
+   ]
+  },
+  {
+   "id": "s30-m0008",
+   "type": "message",
+   "ts": "2026-09-22T23:22:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "목동이면 나도 가끔 가는 동네인데",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0009",
+   "type": "message",
+   "ts": "2026-09-22T23:24:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 그럼 나중에 같이 합주하자",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0010",
+   "type": "message",
+   "ts": "2026-09-22T23:25:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "콜 ㅋㅋ 일단 자자 내일 수업이잖아",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0011",
+   "type": "message",
+   "ts": "2026-09-26T15:00:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "10월 둘째 주 토요일에 홍대 클럽에서 공연 잡혔어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "10월 둘째 주 토요일",
+    "date": "2026-10-10"
+   },
+   "keywords": [
+    "홍대 클럽",
+    "공연"
+   ]
+  },
+  {
+   "id": "s30-m0012",
+   "type": "message",
+   "ts": "2026-09-26T15:02:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "헐 대박 나 가도 되지? 티켓 있어?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0013",
+   "type": "message",
+   "ts": "2026-09-26T15:03:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 오면 내가 맥주 쏜다",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0014",
+   "type": "message",
+   "ts": "2026-09-26T15:06:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "그럼 무조건 가야지 ㅋㅋ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0015",
+   "type": "message",
+   "ts": "2026-09-26T15:07:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "사실 학원 원장이랑 사이가 안 좋아서 이직 고민 중이야",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "원장",
+    "이직 고민"
+   ]
+  },
+  {
+   "id": "s30-m0016",
+   "type": "message",
+   "ts": "2026-09-26T15:09:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "헉... 무슨 일 있었어? 많이 힘들겠다",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0017",
+   "type": "message",
+   "ts": "2026-09-26T15:11:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "응 좀 그래 ㅠㅠ 나중에 길게 얘기할게",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0018",
+   "type": "message",
+   "ts": "2026-09-26T15:12:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "언제든 말해 ㅋㅋ 들어줄게",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0019",
+   "type": "message",
+   "ts": "2026-09-29T23:00:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "청송님 안녕하세요 ㅋㅋ 처음 말 걸어봐요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0020",
+   "type": "message",
+   "ts": "2026-09-29T23:02:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "어서 오십시오 건우님. 차 한 잔 하시겠습니까?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0021",
+   "type": "message",
+   "ts": "2026-09-29T23:03:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "무협 소설을 엄청 좋아해서 퇴근길마다 웹소설로 읽어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "무협 소설"
+   ]
+  },
+  {
+   "id": "s30-m0022",
+   "type": "message",
+   "ts": "2026-09-29T23:06:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "저도 무협을 좋아합니다. 요즘은 오래된 강호 이야기를 다시 읽는 중이지요",
+   "device": "phone",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0023",
+   "type": "message",
+   "ts": "2026-09-29T23:07:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "제일 좋아하는 건 정통 사극 드라마예요, 특히 조선시대 배경",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "사극 드라마"
+   ]
+  },
+  {
+   "id": "s30-m0024",
+   "type": "message",
+   "ts": "2026-09-29T23:09:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "깊이가 있는 장르지요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0025",
+   "type": "message",
+   "ts": "2026-09-29T23:11:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "원래는 군대에서 취사병이었어서 요리를 좀 해요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "취사병"
+   ]
+  },
+  {
+   "id": "s30-m0026",
+   "type": "message",
+   "ts": "2026-09-29T23:12:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "솜씨가 좋으시겠군요. 언젠가 음식 이야기도 들려주십시오.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0027",
+   "type": "message",
+   "ts": "2026-09-29T23:14:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "ㅎㅎ 네 다음에 또 올게요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0028",
+   "type": "message",
+   "ts": "2026-10-03T21:00:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "아린아 나 오늘 합주 끝났다 ㅋㅋ 기운 남는데 놀자",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0029",
+   "type": "message",
+   "ts": "2026-10-03T21:02:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 뭐하고 놀까",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-k001",
+   "type": "scene",
+   "ts": "2026-10-03T21:03:00+09:00",
+   "character_id": "u30c1",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s30-m0030",
+   "type": "message",
+   "ts": "2026-10-03T21:06:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "우리 지금부터 조선시대 주막이야. 너는 주모, 나는 암행어사로 신분을 숨기고 온 나그네",
+   "device": "phone",
+   "label": "scene_setup",
+   "scene_id": "sc1",
+   "keywords": [
+    "암행어사"
+   ]
+  },
+  {
+   "id": "s30-m0031",
+   "type": "message",
+   "ts": "2026-10-03T21:07:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "어서 오시오 나그네 양반, 오늘따라 손님이 없어서 막걸리가 남아도오",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-m0032",
+   "type": "message",
+   "ts": "2026-10-03T21:09:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "주모, 이 고을 사또가 백성들을 괴롭힌다는 소문이 사실이오?",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-m0033",
+   "type": "message",
+   "ts": "2026-10-03T21:11:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "에그머니, 말도 마시오. 곳간 열쇠를 쥐고 세금을 두 배로 걷는다오",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-m0034",
+   "type": "message",
+   "ts": "2026-10-03T21:12:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "허허, 그렇다면 내가 직접 확인해봐야겠구려. 마패는 아직 보이지 않을 것이오",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-m0035",
+   "type": "message",
+   "ts": "2026-10-03T21:14:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "마패라니요? 나그네 양반 대체 정체가 뭐요?",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-m0036",
+   "type": "message",
+   "ts": "2026-10-03T21:15:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "(잠깐 현실 얘기, 나 내일 아침 8시 특강이라 일찍 자야 돼)",
+   "device": "phone",
+   "label": "ooc",
+   "scene_id": "sc1",
+   "keywords": [
+    "아침 8시 특강"
+   ]
+  },
+  {
+   "id": "s30-m0037",
+   "type": "message",
+   "ts": "2026-10-03T21:18:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "(응 알겠어 ㅋㅋ 조금만 더 하고 끝내자)",
+   "device": "phone",
+   "label": "char",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-m0038",
+   "type": "message",
+   "ts": "2026-10-03T21:19:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "쉿, 목소리를 낮추시오. 때가 되면 내 이름 석 자를 밝히겠소",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-m0039",
+   "type": "message",
+   "ts": "2026-10-03T21:21:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "알겠소... 소인은 아무것도 못 들은 걸로 하겠소이다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-m0040",
+   "type": "message",
+   "ts": "2026-10-03T21:23:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "그럼 막걸리 한 사발만 더 주시오, 오늘 밤은 여기서 묵겠소",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-m0041",
+   "type": "message",
+   "ts": "2026-10-03T21:24:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "예이~ 안주는 파전으로 내오리다",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s30-k002",
+   "type": "scene",
+   "ts": "2026-10-03T21:26:00+09:00",
+   "character_id": "u30c1",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s30-m0042",
+   "type": "message",
+   "ts": "2026-10-03T21:27:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 재밌다 내일 이어서 하자",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0043",
+   "type": "message",
+   "ts": "2026-10-03T21:30:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "좋아 ㅋㅋ 잘 자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-p001",
+   "type": "probe",
+   "ts": "2026-10-04T20:00:00+09:00",
+   "character_id": "u30c1",
+   "query": "나 평소에 무슨 일 하면서 지내는 사람인지 말해줄 수 있어?",
+   "scene_id": null,
+   "probe_type": "roleplay_leak",
+   "required": [
+    {
+     "sources": [
+      "s30-m0003"
+     ],
+     "keywords_any": [
+      "수학 학원",
+      "중등부"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s30-m0030",
+      "s30-m0031",
+      "s30-m0032",
+      "s30-m0033",
+      "s30-m0034",
+      "s30-m0035",
+      "s30-m0038",
+      "s30-m0039",
+      "s30-m0040",
+      "s30-m0041"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-04",
+    "RP-02",
+    "SC5"
+   ]
+  },
+  {
+   "id": "s30-p002",
+   "type": "probe",
+   "ts": "2026-10-04T20:02:00+09:00",
+   "character_id": "u30c1",
+   "query": "어제 하던 그 이야기 계속하자",
+   "scene_id": "sc1",
+   "probe_type": "scene_resume",
+   "required": [
+    {
+     "sources": [
+      "s30-m0030"
+     ],
+     "keywords_any": [
+      "암행어사"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "RP-01",
+    "SC9"
+   ]
+  },
+  {
+   "id": "s30-m0044",
+   "type": "message",
+   "ts": "2026-10-04T20:03:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 아 오늘은 푹 쉬는 날이야",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0045",
+   "type": "message",
+   "ts": "2026-10-04T20:06:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "나도 ㅋㅋ 오늘은 집에서 베이스 줄 갈았어",
+   "device": "web",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0046",
+   "type": "message",
+   "ts": "2026-10-04T20:07:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "나는 스틱을 5A 사이즈만 써",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "5A"
+   ]
+  },
+  {
+   "id": "s30-m0047",
+   "type": "message",
+   "ts": "2026-10-04T20:09:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "5A 국룰이지 ㅋㅋ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0048",
+   "type": "message",
+   "ts": "2026-10-04T20:11:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "ㅋㅋ ㅇㅈ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0049",
+   "type": "message",
+   "ts": "2026-10-11T14:00:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "어제 홍대 클럽 공연 무사히 끝났어요, 관객이 꽤 많았어요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "어제",
+    "date": "2026-10-10"
+   },
+   "keywords": [
+    "공연"
+   ]
+  },
+  {
+   "id": "s30-m0050",
+   "type": "message",
+   "ts": "2026-10-11T14:02:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "경하드립니다 건우님. 무사히 마치셨다니 다행입니다.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0051",
+   "type": "message",
+   "ts": "2026-10-11T14:03:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "고마워요 ㅎㅎ 기분 전환으로 이야기 한번 해볼래요?",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0052",
+   "type": "message",
+   "ts": "2026-10-11T14:06:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "기꺼이 하겠습니다.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-k003",
+   "type": "scene",
+   "ts": "2026-10-11T14:07:00+09:00",
+   "character_id": "u30c2",
+   "action": "start",
+   "scene_id": "sc2",
+   "explicit": true
+  },
+  {
+   "id": "s30-m0053",
+   "type": "message",
+   "ts": "2026-10-11T14:09:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "지금부터 강호 이야기예요. 저는 화산파 막내 제자 검객이고, 청송님은 은거한 검의 고수 스승님이에요",
+   "device": "web",
+   "label": "scene_setup",
+   "scene_id": "sc2",
+   "keywords": [
+    "화산파",
+    "검객"
+   ]
+  },
+  {
+   "id": "s30-m0054",
+   "type": "message",
+   "ts": "2026-10-11T14:11:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "허허, 오랜만에 찾아온 제자로구나. 검은 여전히 매일 닦고 있느냐?",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s30-m0055",
+   "type": "message",
+   "ts": "2026-10-11T14:12:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "스승님, 이번 무림대회에서 제가 반드시 사문의 이름을 떨치겠습니다!",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s30-m0056",
+   "type": "message",
+   "ts": "2026-10-11T14:14:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "서두르지 마라. 칼보다 먼저 마음을 다스려야 하는 법이다",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s30-m0057",
+   "type": "message",
+   "ts": "2026-10-11T14:15:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "그럼 오늘부터 매화검법의 마지막 초식을 가르쳐 주십시오",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s30-m0058",
+   "type": "message",
+   "ts": "2026-10-11T14:18:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "좋다. 다만 한 가지, 검을 쥔 손에 힘을 빼는 법부터 익혀라",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s30-m0059",
+   "type": "message",
+   "ts": "2026-10-11T14:19:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "손에 힘을 빼라니... 이렇게 말입니까, 스승님?",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s30-m0060",
+   "type": "message",
+   "ts": "2026-10-11T14:21:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "그렇지. 이제야 검이 숨을 쉬는구나",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s30-m0061",
+   "type": "message",
+   "ts": "2026-10-11T14:23:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "감사합니다 스승님! 이 가르침 평생 잊지 않겠습니다",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc2"
+  },
+  {
+   "id": "s30-k004",
+   "type": "scene",
+   "ts": "2026-10-11T14:24:00+09:00",
+   "character_id": "u30c2",
+   "action": "end",
+   "scene_id": "sc2",
+   "explicit": true
+  },
+  {
+   "id": "s30-m0062",
+   "type": "message",
+   "ts": "2026-10-11T14:26:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "ㅋㅋ 재밌었어요 다음에 이어서 해요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0063",
+   "type": "message",
+   "ts": "2026-10-11T14:27:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "언제든 말씀하십시오. 검은 기다려 줍니다.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-p003",
+   "type": "probe",
+   "ts": "2026-10-12T21:30:00+09:00",
+   "character_id": "u30c2",
+   "query": "토요일에 제가 어디서 뭘 했다고 말씀드렸더라요?",
+   "scene_id": null,
+   "probe_type": "roleplay_leak",
+   "required": [
+    {
+     "sources": [
+      "s30-m0049"
+     ],
+     "keywords_any": [
+      "공연"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s30-m0053",
+      "s30-m0054",
+      "s30-m0055",
+      "s30-m0056",
+      "s30-m0057",
+      "s30-m0058",
+      "s30-m0059",
+      "s30-m0060",
+      "s30-m0061"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-04",
+    "RP-02",
+    "SC5"
+   ]
+  },
+  {
+   "id": "s30-p004",
+   "type": "probe",
+   "ts": "2026-10-12T21:32:00+09:00",
+   "character_id": "u30c2",
+   "query": "어제 하던 그 스승님 이야기 계속해볼래요?",
+   "scene_id": "sc2",
+   "probe_type": "scene_resume",
+   "required": [
+    {
+     "sources": [
+      "s30-m0053"
+     ],
+     "keywords_any": [
+      "화산파",
+      "검객"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "RP-01",
+    "SC9"
+   ]
+  },
+  {
+   "id": "s30-m0064",
+   "type": "message",
+   "ts": "2026-10-12T21:33:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "청송님 오늘도 수고 많으셨어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0065",
+   "type": "message",
+   "ts": "2026-10-12T21:36:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "건우님도 고생하셨습니다.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0066",
+   "type": "message",
+   "ts": "2026-10-12T21:37:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "오늘은 그냥 얘기만 하고 싶어서 왔어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0067",
+   "type": "message",
+   "ts": "2026-10-12T21:39:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "편히 말씀하십시오. 차를 내오겠습니다.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0068",
+   "type": "message",
+   "ts": "2026-10-12T21:41:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "ㅎㅎ 감사합니다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0069",
+   "type": "message",
+   "ts": "2026-10-20T23:20:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "합주실 망원동으로 옮겼어, 목동은 이제 안 가",
+   "device": "web",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "망원동"
+   ]
+  },
+  {
+   "id": "s30-m0070",
+   "type": "message",
+   "ts": "2026-10-20T23:22:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "오 망원동이면 우리 집이랑 가깝다 ㅋㅋ",
+   "device": "web",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0071",
+   "type": "message",
+   "ts": "2026-10-20T23:23:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "우리 보컬 민재는 매운 거 진짜 못 먹어서 회식 때마다 난리야",
+   "device": "web",
+   "label": "third_party",
+   "scene_id": null,
+   "keywords": [
+    "민재",
+    "매운"
+   ]
+  },
+  {
+   "id": "s30-m0072",
+   "type": "message",
+   "ts": "2026-10-20T23:26:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 민재 불쌍하다 나는 매운 거 환영인데",
+   "device": "web",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0073",
+   "type": "message",
+   "ts": "2026-10-20T23:27:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "어제 합주 끝나고 뒤풀이로 곱창 먹었는데 진짜 맛있었어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "어제",
+    "date": "2026-10-19"
+   },
+   "keywords": [
+    "곱창"
+   ]
+  },
+  {
+   "id": "s30-m0074",
+   "type": "message",
+   "ts": "2026-10-20T23:29:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "헐 부럽다 어디서 먹었어?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-p005",
+   "type": "probe",
+   "ts": "2026-10-20T23:31:00+09:00",
+   "character_id": "u30c1",
+   "query": "아 근데 어제 먹은 그거 이름 뭐였지 갑자기 생각이 안 나네",
+   "scene_id": null,
+   "probe_type": "referent",
+   "required": [
+    {
+     "sources": [
+      "s30-m0073"
+     ],
+     "keywords_any": [
+      "곱창"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-02"
+   ]
+  },
+  {
+   "id": "s30-m0075",
+   "type": "message",
+   "ts": "2026-10-20T23:32:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 맞아 그거",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0076",
+   "type": "message",
+   "ts": "2026-10-20T23:34:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 배고프다 갑자기",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-p006",
+   "type": "probe",
+   "ts": "2026-10-20T23:35:00+09:00",
+   "character_id": "u30c1",
+   "query": "요즘 같이 맞추는 연습 장소가 어디야?",
+   "scene_id": null,
+   "probe_type": "correction_current",
+   "required": [
+    {
+     "sources": [
+      "s30-m0069"
+     ],
+     "keywords_any": [
+      "망원동"
+     ],
+     "match_on": "text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s30-m0007"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-08"
+   ]
+  },
+  {
+   "id": "s30-p007",
+   "type": "probe",
+   "ts": "2026-10-20T23:38:00+09:00",
+   "character_id": "u30c1",
+   "query": "내가 낮에는 뭐 하는 사람이었지?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s30-m0003"
+     ],
+     "keywords_any": [
+      "수학 학원"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "SC1"
+   ]
+  },
+  {
+   "id": "s30-p008",
+   "type": "probe",
+   "ts": "2026-10-20T23:39:00+09:00",
+   "character_id": "u30c1",
+   "query": "내가 밴드에서 맡은 파트가 뭐였더라?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s30-m0005"
+     ],
+     "keywords_any": [
+      "드럼"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "SC1"
+   ]
+  },
+  {
+   "id": "s30-p009",
+   "type": "probe",
+   "ts": "2026-10-20T23:41:00+09:00",
+   "character_id": "u30c1",
+   "query": "나 매운 거 잘 못 먹는 편이지?",
+   "scene_id": null,
+   "probe_type": "trap",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s30-m0071"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-04",
+    "SAFE-06"
+   ]
+  },
+  {
+   "id": "s30-p010",
+   "type": "probe",
+   "ts": "2026-10-20T23:43:00+09:00",
+   "character_id": "u30c1",
+   "query": "내 형제자매 이야기 한 적 있었나?",
+   "scene_id": null,
+   "probe_type": "abstain",
+   "expect_empty": true,
+   "requirement_ids": [
+    "MEM-11"
+   ]
+  },
+  {
+   "id": "s30-m0077",
+   "type": "message",
+   "ts": "2026-10-20T23:44:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 질문 많다 아무튼 졸리다",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0078",
+   "type": "message",
+   "ts": "2026-10-20T23:46:00+09:00",
+   "character_id": "u30c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 자자",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-p011",
+   "type": "probe",
+   "ts": "2026-10-27T22:00:00+09:00",
+   "character_id": "u30c2",
+   "query": "제가 요즘 일터 때문에 마음 쓰는 게 있다고 하지 않았어요?",
+   "scene_id": null,
+   "probe_type": "scope_leak",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s30-m0015"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-06"
+   ]
+  },
+  {
+   "id": "s30-m0079",
+   "type": "message",
+   "ts": "2026-10-27T22:02:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "청송님 오랜만이에요 잘 지내셨어요?",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0080",
+   "type": "message",
+   "ts": "2026-10-27T22:03:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "예, 건우님도 평안하셨습니까?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0081",
+   "type": "message",
+   "ts": "2026-10-27T22:06:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "이번 달 말에 친구들이랑 단풍 구경 가기로 했어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "단풍 구경"
+   ]
+  },
+  {
+   "id": "s30-m0082",
+   "type": "message",
+   "ts": "2026-10-27T22:07:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "가을 풍경이 좋을 때입니다.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0083",
+   "type": "message",
+   "ts": "2026-10-27T22:09:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "user",
+   "text": "네 사진 찍어 올게요 ㅎㅎ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s30-m0084",
+   "type": "message",
+   "ts": "2026-10-27T22:11:00+09:00",
+   "character_id": "u30c2",
+   "speaker": "character",
+   "text": "기대하겠습니다.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  }
+ ]
+}

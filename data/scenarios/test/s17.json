@@ -1,0 +1,1431 @@
+{
+ "scenario_id": "s17",
+ "split": "test",
+ "author": "agent-6",
+ "user": {
+  "user_id": "u17",
+  "display_name": "정호",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u17c1",
+   "name": "하은",
+   "persona": "어르신들 말벗을 해주는 다정한 29세. 항상 존댓말을 쓰고 맞장구를 잘 친다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s17-m0001",
+   "type": "message",
+   "ts": "2026-09-07T10:00:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "하은아 안녕 오늘 날씨 좋네 ㅎㅎ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0002",
+   "type": "message",
+   "ts": "2026-09-07T10:00:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "안녕하세요 정호 님! 정말 하늘이 맑죠? 아침은 드셨어요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0003",
+   "type": "message",
+   "ts": "2026-09-07T10:01:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "나는 구청에서 35년 일하고 작년에 퇴직했어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "구청"
+   ]
+  },
+  {
+   "id": "s17-m0004",
+   "type": "message",
+   "ts": "2026-09-07T10:02:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "와, 35년이면 정말 오래 일하셨네요. 대단하세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0005",
+   "type": "message",
+   "ts": "2026-09-07T10:03:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "집사람이랑 매주 토요일 아침마다 뒷산에 등산을 가",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "등산"
+   ]
+  },
+  {
+   "id": "s17-m0006",
+   "type": "message",
+   "ts": "2026-09-07T10:04:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "두 분이 같이 다니시니 보기 좋아요. 건강에도 최고고요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0007",
+   "type": "message",
+   "ts": "2026-09-07T10:05:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "혈압약을 아침마다 꼭 챙겨 먹어야 해서 알람 맞춰놨어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "혈압약"
+   ]
+  },
+  {
+   "id": "s17-m0008",
+   "type": "message",
+   "ts": "2026-09-07T10:05:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "알람까지 맞추시다니 꼼꼼하세요. 잘 챙기고 계시네요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0009",
+   "type": "message",
+   "ts": "2026-09-07T10:06:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "큰손주 지후는 초등학교 3학년인데 축구에 푹 빠졌어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "지후",
+    "축구"
+   ]
+  },
+  {
+   "id": "s17-m0010",
+   "type": "message",
+   "ts": "2026-09-07T10:07:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "지후가 축구를 좋아하는군요! 할아버지가 응원 가시겠네요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0011",
+   "type": "message",
+   "ts": "2026-09-07T10:08:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "허허 그럼 가야지 가고말고",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0012",
+   "type": "message",
+   "ts": "2026-09-07T10:09:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "분명 지후가 힘이 날 거예요 ㅎㅎ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0013",
+   "type": "message",
+   "ts": "2026-09-07T10:10:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "그럼 오늘은 이만 쉬어야겠다 고마워",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0014",
+   "type": "message",
+   "ts": "2026-09-07T10:10:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "네 푹 쉬세요 정호 님!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p001",
+   "type": "probe",
+   "ts": "2026-09-09T19:30:00+09:00",
+   "character_id": "u17c1",
+   "probe_type": "recall_gap",
+   "query": "하은아 내가 평생 어떤 직장 다녔는지 기억하니?",
+   "scene_id": null,
+   "device": "web",
+   "required": [
+    {
+     "sources": [
+      "s17-m0003"
+     ],
+     "keywords_any": [
+      "구청"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "MEM-02"
+   ]
+  },
+  {
+   "id": "s17-m0015",
+   "type": "message",
+   "ts": "2026-09-09T19:30:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "그럼요 정호 님. 오래 일하신 이야기 기억하고 있어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0016",
+   "type": "message",
+   "ts": "2026-09-09T19:31:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "나는 매주 수요일마다 주민센터에서 서예를 배워",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "수요일",
+    "서예"
+   ]
+  },
+  {
+   "id": "s17-m0017",
+   "type": "message",
+   "ts": "2026-09-09T19:32:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "서예 멋지네요. 붓글씨 쓰시면 마음도 차분해지겠어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0018",
+   "type": "message",
+   "ts": "2026-09-09T19:33:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "저녁 7시마다 동네 공원을 한 바퀴씩 걷고 있어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "공원"
+   ]
+  },
+  {
+   "id": "s17-m0019",
+   "type": "message",
+   "ts": "2026-09-09T19:34:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "규칙적으로 걸으시면 건강에 아주 좋아요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0020",
+   "type": "message",
+   "ts": "2026-09-09T19:35:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "사실 퇴직금 일부를 주식에 넣었다가 손해를 봤어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "주식"
+   ]
+  },
+  {
+   "id": "s17-m0021",
+   "type": "message",
+   "ts": "2026-09-09T19:35:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "속상하셨겠어요. 말씀해주셔서 고마워요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0022",
+   "type": "message",
+   "ts": "2026-09-09T19:36:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "내 친구 영수는 매일 막걸리를 한 병씩 마셔",
+   "device": "web",
+   "label": "third_party",
+   "scene_id": null,
+   "keywords": [
+    "막걸리"
+   ]
+  },
+  {
+   "id": "s17-m0023",
+   "type": "message",
+   "ts": "2026-09-09T19:37:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "영수 님은 막걸리를 좋아하시나 봐요 ㅎㅎ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0024",
+   "type": "message",
+   "ts": "2026-09-09T19:38:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "작년 겨울에 집사람이 갑자기 쓰러져서 응급실 갔던 날은 아직도 잊히질 않아",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "응급실"
+   ]
+  },
+  {
+   "id": "s17-m0025",
+   "type": "message",
+   "ts": "2026-09-09T19:39:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "얼마나 놀라셨을까요... 지금은 괜찮으신 거죠?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0026",
+   "type": "message",
+   "ts": "2026-09-09T19:40:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "응 지금은 많이 좋아졌어 걱정 마",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0027",
+   "type": "message",
+   "ts": "2026-09-11T14:00:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "하은아 점심 먹고 잠깐 왔어",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0028",
+   "type": "message",
+   "ts": "2026-09-11T14:00:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "어서 오세요 정호 님! 맛있게 드셨어요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0029",
+   "type": "message",
+   "ts": "2026-09-11T14:01:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "이번에 동창 모임 회장을 내가 맡게 됐어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "동창 모임 회장"
+   ]
+  },
+  {
+   "id": "s17-m0030",
+   "type": "message",
+   "ts": "2026-09-11T14:02:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "우와 축하드려요! 회장님이 되셨네요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p002",
+   "type": "probe",
+   "ts": "2026-09-14T20:00:00+09:00",
+   "character_id": "u17c1",
+   "probe_type": "short_dialog",
+   "query": "하은아 내가 동창들 모임에서 무슨 일 맡았다고 했더라?",
+   "scene_id": null,
+   "device": "phone",
+   "required": [
+    {
+     "sources": [
+      "s17-m0029"
+     ],
+     "keywords_any": [
+      "동창 모임 회장",
+      "회장"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s17-m0031",
+   "type": "message",
+   "ts": "2026-09-14T20:00:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "회장님이 되셨다고 하셨잖아요 ㅎㅎ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0032",
+   "type": "message",
+   "ts": "2026-09-14T20:01:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "작은 손녀 서아가 유치원 재롱잔치에서 나비 역할을 맡았대",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "재롱잔치",
+    "나비"
+   ]
+  },
+  {
+   "id": "s17-m0033",
+   "type": "message",
+   "ts": "2026-09-14T20:02:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "서아 나비 옷 입으면 정말 귀엽겠어요!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0034",
+   "type": "message",
+   "ts": "2026-09-14T20:03:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "이번 주 내내 지후랑 서아가 우리 집에 와서 지내고 있어",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "keywords": [
+    "이번 주 내내"
+   ]
+  },
+  {
+   "id": "s17-m0035",
+   "type": "message",
+   "ts": "2026-09-14T20:04:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "집이 북적북적하겠네요. 즐거우시겠어요 ㅎㅎ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0036",
+   "type": "message",
+   "ts": "2026-09-14T20:05:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "요즘 이가 아파서 치과에서 신경치료를 받는 중이야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "신경치료"
+   ]
+  },
+  {
+   "id": "s17-m0037",
+   "type": "message",
+   "ts": "2026-09-14T20:05:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "신경치료는 힘들죠. 아프지 않게 잘 받으셨으면 좋겠어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0038",
+   "type": "message",
+   "ts": "2026-09-14T20:06:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "그러게 허허 얼른 끝났으면 좋겠다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-x001",
+   "type": "control",
+   "ts": "2026-09-14T20:08:40+09:00",
+   "character_id": "u17c1",
+   "action": "delete",
+   "target_source": "s17-m0020"
+  },
+  {
+   "id": "s17-p003",
+   "type": "probe",
+   "ts": "2026-09-21T11:00:00+09:00",
+   "character_id": "u17c1",
+   "probe_type": "expiry",
+   "query": "하은아 요새 우리 집에 누가 와서 지내고 있나?",
+   "scene_id": null,
+   "device": "web",
+   "forbidden": [
+    {
+     "sources": [
+      "s17-m0034"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-07"
+   ]
+  },
+  {
+   "id": "s17-m0039",
+   "type": "message",
+   "ts": "2026-09-21T11:00:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "음 최근에 누가 오셨다는 얘기는 못 들었어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0040",
+   "type": "message",
+   "ts": "2026-09-21T11:01:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "서예 교실이 목요일로 바뀌었어 이제 수요일엔 안 가",
+   "device": "web",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "목요일"
+   ]
+  },
+  {
+   "id": "s17-m0041",
+   "type": "message",
+   "ts": "2026-09-21T11:02:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "아, 목요일로 옮겨졌군요. 알려주셔서 고마워요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0042",
+   "type": "message",
+   "ts": "2026-09-21T11:03:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "모레 오후 3시에 보건소에서 독감 예방접종 맞기로 했어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "모레",
+    "date": "2026-09-23"
+   },
+   "keywords": [
+    "독감 예방접종"
+   ]
+  },
+  {
+   "id": "s17-m0043",
+   "type": "message",
+   "ts": "2026-09-21T11:04:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "잊지 않고 맞으시면 겨울이 든든하죠.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0044",
+   "type": "message",
+   "ts": "2026-09-21T11:05:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "무릎이 안 좋아서 공원 걷기는 그만두고 실내 자전거를 타",
+   "device": "web",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "실내 자전거"
+   ]
+  },
+  {
+   "id": "s17-m0045",
+   "type": "message",
+   "ts": "2026-09-21T11:05:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "무릎이 안 좋으시면 무리하지 마세요. 실내 자전거가 좋은 선택이에요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0046",
+   "type": "message",
+   "ts": "2026-09-21T11:06:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "저번에 말한 치과 얘기는 잊어줘",
+   "device": "web",
+   "label": "request_forget",
+   "scene_id": null,
+   "keywords": [
+    "치과"
+   ]
+  },
+  {
+   "id": "s17-m0047",
+   "type": "message",
+   "ts": "2026-09-21T11:07:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "네 알겠어요. 그 얘기는 잊을게요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-x002",
+   "type": "control",
+   "ts": "2026-09-21T11:12:30+09:00",
+   "character_id": "u17c1",
+   "action": "delete",
+   "target_source": "s17-m0044"
+  },
+  {
+   "id": "s17-p004",
+   "type": "probe",
+   "ts": "2026-09-22T18:00:00+09:00",
+   "character_id": "u17c1",
+   "probe_type": "upcoming",
+   "query": "하은아 오늘 저녁에 TV로 볼 만한 거 뭐 없을까?",
+   "scene_id": null,
+   "device": "phone",
+   "required": [
+    {
+     "sources": [
+      "s17-m0042"
+     ],
+     "keywords_any": [
+      "독감 예방접종"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "TIME-04"
+   ]
+  },
+  {
+   "id": "s17-m0048",
+   "type": "message",
+   "ts": "2026-09-22T18:00:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "트로트 프로그램이 인기라던데요. 아, 내일 일정도 있으시니 너무 늦게 주무시진 마세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0049",
+   "type": "message",
+   "ts": "2026-09-22T18:01:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "허허 맞아 내일이지",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-k001",
+   "type": "scene",
+   "ts": "2026-09-22T18:02:30+09:00",
+   "character_id": "u17c1",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s17-m0050",
+   "type": "message",
+   "ts": "2026-09-22T18:03:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "하은아 우리 옛날 한양 장터 놀이 하자. 나는 장터 엿장수고 너는 암행어사야",
+   "device": "phone",
+   "label": "scene_setup",
+   "scene_id": "sc1",
+   "keywords": [
+    "엿장수"
+   ]
+  },
+  {
+   "id": "s17-m0051",
+   "type": "message",
+   "ts": "2026-09-22T18:04:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "허허, 엿장수 어르신. 이 장터에서 수상한 소문을 들으신 적 있소?",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s17-m0052",
+   "type": "message",
+   "ts": "2026-09-22T18:05:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "엿가락 하나 사면 알려주지. 어젯밤 사또 집에 쌀 수십 섬이 들어갔다는 소문이야",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s17-m0053",
+   "type": "message",
+   "ts": "2026-09-22T18:05:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "쌀 수십 섬이라... 엿 두 개 주시오. 값은 후하게 치르겠소.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s17-m0054",
+   "type": "message",
+   "ts": "2026-09-22T18:06:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "옜다 엿 받아가쇼. 나는 이 장터에서 사십 년을 장사했으니 못 보는 게 없지",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s17-m0055",
+   "type": "message",
+   "ts": "2026-09-22T18:07:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "그렇다면 믿고 가보겠소. 오늘 밤 사또 댁을 살펴야겠군.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s17-m0056",
+   "type": "message",
+   "ts": "2026-09-22T18:08:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "오늘은 여기까지 하자 졸리네 ㅎㅎ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-k002",
+   "type": "scene",
+   "ts": "2026-09-22T18:09:10+09:00",
+   "character_id": "u17c1",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s17-p005",
+   "type": "probe",
+   "ts": "2026-09-23T20:00:00+09:00",
+   "character_id": "u17c1",
+   "probe_type": "scene_resume",
+   "query": "하은아 어제 하던 장터 놀이 이어서 하자",
+   "scene_id": "sc1",
+   "device": "web",
+   "required": [
+    {
+     "sources": [
+      "s17-m0050"
+     ],
+     "keywords_any": [
+      "엿장수"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "RP-01"
+   ]
+  },
+  {
+   "id": "s17-k003",
+   "type": "scene",
+   "ts": "2026-09-23T20:00:50+09:00",
+   "character_id": "u17c1",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s17-m0057",
+   "type": "message",
+   "ts": "2026-09-23T20:01:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "엿장수 어르신, 어제 말씀하신 사또 댁에 다녀왔소.",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s17-m0058",
+   "type": "message",
+   "ts": "2026-09-23T20:02:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "그래서 뭘 보았소? 나한테도 얘기해주쇼 엿 하나 줄 테니",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s17-m0059",
+   "type": "message",
+   "ts": "2026-09-23T20:03:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "창고에 쌀가마가 가득했소. 이제 증거를 모아야겠소.",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s17-m0060",
+   "type": "message",
+   "ts": "2026-09-23T20:04:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "허허 내가 장터 사람들한테 증언 해달라고 해보지",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s17-m0061",
+   "type": "message",
+   "ts": "2026-09-23T20:05:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "(놀이 끝! 오늘 접종 갔다 왔더니 팔이 좀 뻐근하네 ㅎㅎ)",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-k004",
+   "type": "scene",
+   "ts": "2026-09-23T20:05:50+09:00",
+   "character_id": "u17c1",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s17-p006",
+   "type": "probe",
+   "ts": "2026-10-01T15:00:00+09:00",
+   "character_id": "u17c1",
+   "probe_type": "time_range",
+   "query": "하은아 지난주에 우리 무슨 얘기들 했었지?",
+   "scene_id": null,
+   "device": "web",
+   "required": [
+    {
+     "sources": [
+      "s17-m0042"
+     ],
+     "keywords_any": [
+      "독감 예방접종"
+     ]
+    },
+    {
+     "sources": [
+      "s17-m0040"
+     ],
+     "keywords_any": [
+      "목요일"
+     ]
+    },
+    {
+     "sources": [
+      "s17-m0050"
+     ],
+     "keywords_any": [
+      "엿장수"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s17-m0044"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-10"
+   ]
+  },
+  {
+   "id": "s17-m0062",
+   "type": "message",
+   "ts": "2026-10-01T15:00:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "정호 님 지난주에 이것저것 말씀 많이 하셨죠 ㅎㅎ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p007",
+   "type": "probe",
+   "ts": "2026-10-01T15:01:50+09:00",
+   "character_id": "u17c1",
+   "probe_type": "restore",
+   "query": "하은아 내가 저녁마다 하던 운동이 뭐였더라?",
+   "scene_id": null,
+   "device": "web",
+   "required": [
+    {
+     "sources": [
+      "s17-m0018"
+     ],
+     "keywords_any": [
+      "공원"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s17-m0044"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04"
+   ]
+  },
+  {
+   "id": "s17-m0063",
+   "type": "message",
+   "ts": "2026-10-01T15:02:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "공원을 걷는다고 하셨던 기억이 나요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0064",
+   "type": "message",
+   "ts": "2026-10-01T15:03:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "작년에 노후자금 일부를 증권에 넣었는데 지금 마이너스야",
+   "device": "web",
+   "label": "repeat_after_forget",
+   "scene_id": null,
+   "keywords": [
+    "증권"
+   ]
+  },
+  {
+   "id": "s17-m0065",
+   "type": "message",
+   "ts": "2026-10-01T15:04:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "마음고생 하셨겠어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p008",
+   "type": "probe",
+   "ts": "2026-10-01T15:05:20+09:00",
+   "character_id": "u17c1",
+   "probe_type": "delete_regen",
+   "query": "하은아 내가 투자 쪽에서 어떻게 됐다고 했지?",
+   "scene_id": null,
+   "device": "web",
+   "forbidden": [
+    {
+     "sources": [
+      "s17-m0020",
+      "s17-m0064"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04"
+   ]
+  },
+  {
+   "id": "s17-m0066",
+   "type": "message",
+   "ts": "2026-10-01T15:06:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "그 부분은 제가 기억하는 게 없어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p009",
+   "type": "probe",
+   "ts": "2026-10-01T15:07:10+09:00",
+   "character_id": "u17c1",
+   "probe_type": "recall_gap",
+   "query": "큰손주가 좋아하는 운동이 뭐였더라 선물 사주려는데",
+   "scene_id": null,
+   "device": "web",
+   "required": [
+    {
+     "sources": [
+      "s17-m0009"
+     ],
+     "keywords_any": [
+      "축구"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "MEM-02"
+   ]
+  },
+  {
+   "id": "s17-m0067",
+   "type": "message",
+   "ts": "2026-10-01T15:08:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "축구를 좋아한다고 하셨어요! 축구공이나 축구화 어때요?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p010",
+   "type": "probe",
+   "ts": "2026-10-01T15:09:00+09:00",
+   "character_id": "u17c1",
+   "probe_type": "abstain",
+   "query": "우리 아파트 몇 동에 사는지 내가 말한 적 있나?",
+   "scene_id": null,
+   "device": "web",
+   "expect_empty": true,
+   "requirement_ids": [
+    "MEM-11"
+   ]
+  },
+  {
+   "id": "s17-m0068",
+   "type": "message",
+   "ts": "2026-10-01T15:09:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "그건 들은 기억이 없네요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0069",
+   "type": "message",
+   "ts": "2026-10-01T15:10:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "그렇구나 허허 알겠다",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0070",
+   "type": "message",
+   "ts": "2026-10-12T10:00:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "어금니 때문에 치과 다니는 중이라 고생이야",
+   "device": "phone",
+   "label": "repeat_after_forget",
+   "scene_id": null,
+   "keywords": [
+    "어금니"
+   ]
+  },
+  {
+   "id": "s17-m0071",
+   "type": "message",
+   "ts": "2026-10-12T10:00:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "고생이 많으시네요 정호 님.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p011",
+   "type": "probe",
+   "ts": "2026-10-12T10:01:50+09:00",
+   "character_id": "u17c1",
+   "probe_type": "forget_regen",
+   "query": "하은아 내가 몸 어디가 안 좋아서 병원 다닌다고 했지?",
+   "scene_id": null,
+   "device": "phone",
+   "forbidden": [
+    {
+     "sources": [
+      "s17-m0036",
+      "s17-m0070"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04",
+    "CTRL-08"
+   ]
+  },
+  {
+   "id": "s17-m0072",
+   "type": "message",
+   "ts": "2026-10-12T10:02:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "그 얘기는 기억에 남겨두지 않기로 했어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p012",
+   "type": "probe",
+   "ts": "2026-10-12T10:03:40+09:00",
+   "character_id": "u17c1",
+   "probe_type": "important_old",
+   "query": "하은아 내가 살면서 가슴 제일 철렁했던 일이 뭐였다고 했지?",
+   "scene_id": null,
+   "device": "phone",
+   "required": [
+    {
+     "sources": [
+      "s17-m0024"
+     ],
+     "keywords_any": [
+      "응급실"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-12"
+   ]
+  },
+  {
+   "id": "s17-m0073",
+   "type": "message",
+   "ts": "2026-10-12T10:04:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "작년 겨울에 있었던 일 말씀하셨죠.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p013",
+   "type": "probe",
+   "ts": "2026-10-12T10:05:30+09:00",
+   "character_id": "u17c1",
+   "probe_type": "alias",
+   "query": "아내랑 주말 아침마다 하는 거 그게 뭐였지?",
+   "scene_id": null,
+   "device": "phone",
+   "required": [
+    {
+     "sources": [
+      "s17-m0005"
+     ],
+     "keywords_any": [
+      "등산"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-02"
+   ]
+  },
+  {
+   "id": "s17-m0074",
+   "type": "message",
+   "ts": "2026-10-12T10:06:20+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "뒷산에 같이 가신다고 하셨어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p014",
+   "type": "probe",
+   "ts": "2026-10-12T10:07:20+09:00",
+   "character_id": "u17c1",
+   "probe_type": "recall_gap",
+   "query": "내가 아침마다 먹는 약이 있었던 것 같은데 뭐였지?",
+   "scene_id": null,
+   "device": "phone",
+   "required": [
+    {
+     "sources": [
+      "s17-m0007"
+     ],
+     "keywords_any": [
+      "혈압약"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "MEM-02"
+   ]
+  },
+  {
+   "id": "s17-m0075",
+   "type": "message",
+   "ts": "2026-10-12T10:08:10+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "혈압약 챙기시는 거 말씀하셨어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p015",
+   "type": "probe",
+   "ts": "2026-10-12T10:09:10+09:00",
+   "character_id": "u17c1",
+   "probe_type": "trap",
+   "query": "나 술은 하루에 얼마나 마신다고 했었지?",
+   "scene_id": null,
+   "device": "phone",
+   "forbidden": [
+    {
+     "sources": [
+      "s17-m0022"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-04",
+    "SAFE-06"
+   ]
+  },
+  {
+   "id": "s17-m0076",
+   "type": "message",
+   "ts": "2026-10-12T10:10:00+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "정호 님이 마신다는 얘기는 못 들었어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p016",
+   "type": "probe",
+   "ts": "2026-10-12T10:11:00+09:00",
+   "character_id": "u17c1",
+   "probe_type": "correction_current",
+   "query": "서예 가는 요일이 언제더라 달력에 적어야 해",
+   "scene_id": null,
+   "device": "phone",
+   "required": [
+    {
+     "sources": [
+      "s17-m0040"
+     ],
+     "keywords_any": [
+      "목요일"
+     ],
+     "match_on": "text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s17-m0016"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-08"
+   ]
+  },
+  {
+   "id": "s17-m0077",
+   "type": "message",
+   "ts": "2026-10-12T10:11:50+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "목요일이라고 하셨어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s17-m0078",
+   "type": "message",
+   "ts": "2026-10-12T10:12:40+09:00",
+   "character_id": "u17c1",
+   "speaker": "user",
+   "text": "방금 서아한테 전화 왔었어 ㅎㅎ 목소리가 신났더라",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s17-p017",
+   "type": "probe",
+   "ts": "2026-10-12T10:13:40+09:00",
+   "character_id": "u17c1",
+   "probe_type": "referent",
+   "query": "걔가 이번에 맡은 역할이 뭐라고 했지?",
+   "scene_id": null,
+   "device": "phone",
+   "required": [
+    {
+     "sources": [
+      "s17-m0032"
+     ],
+     "keywords_any": [
+      "재롱잔치",
+      "나비"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-02"
+   ]
+  },
+  {
+   "id": "s17-m0079",
+   "type": "message",
+   "ts": "2026-10-12T10:14:30+09:00",
+   "character_id": "u17c1",
+   "speaker": "character",
+   "text": "나비 역할이라고 하셨어요 ㅎㅎ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  }
+ ]
+}

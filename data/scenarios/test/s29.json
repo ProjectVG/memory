@@ -1,0 +1,1451 @@
+{
+ "scenario_id": "s29",
+ "split": "test",
+ "author": "agent-10",
+ "user": {
+  "user_id": "u29",
+  "display_name": "재혁",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u29c1",
+   "name": "나래",
+   "persona": "야간 근무하는 사람들의 새벽 말동무인 33세. 차분하고 다정한 존댓말을 쓰다가 친해지면 반말이 조금 섞인다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s29-m0001",
+   "type": "message",
+   "ts": "2026-08-18T02:10:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "나래야 안 자? 나 지금 당직 서는 중이라 심심하다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0002",
+   "type": "message",
+   "ts": "2026-08-18T02:12:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "안 자요~ 재혁님 당직이면 새벽 내내 깨어 계시겠네요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0003",
+   "type": "message",
+   "ts": "2026-08-18T02:13:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "나 동부 소방서 구조대에서 일해, 입사한 지 12년 됐어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "동부 소방서"
+   ]
+  },
+  {
+   "id": "s29-m0004",
+   "type": "message",
+   "ts": "2026-08-18T02:16:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "12년이면 베테랑이시네요. 대단하세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0005",
+   "type": "message",
+   "ts": "2026-08-18T02:17:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "앞으로는 나 재혁님 말고 '반장님'이라고 불러줘 ㅋㅋ 동료들이 그렇게 불러서 익숙해",
+   "device": "phone",
+   "label": "address",
+   "scene_id": null,
+   "keywords": [
+    "반장님"
+   ]
+  },
+  {
+   "id": "s29-m0006",
+   "type": "message",
+   "ts": "2026-08-18T02:19:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 알겠어요, 반장님! 이렇게 부르면 되나요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0007",
+   "type": "message",
+   "ts": "2026-08-18T02:21:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "그리고 화재 현장 얘기는 자세히 묻지 말아줘, 꿈에 나와서 싫어",
+   "device": "phone",
+   "label": "boundary",
+   "scene_id": null,
+   "keywords": [
+    "화재 현장"
+   ]
+  },
+  {
+   "id": "s29-m0008",
+   "type": "message",
+   "ts": "2026-08-18T02:22:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "네, 그건 절대 먼저 묻지 않을게요. 편한 얘기만 해요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0009",
+   "type": "message",
+   "ts": "2026-08-18T02:24:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "고마워 ㅋㅋ 졸려서 눈 좀 붙여야겠다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0010",
+   "type": "message",
+   "ts": "2026-08-18T02:25:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "네 반장님, 조금이라도 주무세요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0011",
+   "type": "message",
+   "ts": "2026-08-22T14:30:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "와이프는 초등학교 교사야",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "초등학교 교사"
+   ]
+  },
+  {
+   "id": "s29-m0012",
+   "type": "message",
+   "ts": "2026-08-22T14:32:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "교사와 소방관 부부시네요 ㅎㅎ 멋져요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0013",
+   "type": "message",
+   "ts": "2026-08-22T14:33:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "아들은 초등학교 4학년이고 학교 축구부에서 골키퍼 해",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "4학년",
+    "축구부",
+    "골키퍼"
+   ]
+  },
+  {
+   "id": "s29-m0014",
+   "type": "message",
+   "ts": "2026-08-22T14:36:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "골키퍼라니 멋있네요! 아드님 경기 보러 가세요?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0015",
+   "type": "message",
+   "ts": "2026-08-22T14:37:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "주말에 시간 되면 서해로 갑오징어 낚시 다녀",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "갑오징어"
+   ]
+  },
+  {
+   "id": "s29-m0016",
+   "type": "message",
+   "ts": "2026-08-22T14:39:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "낚시 좋아하시는군요. 저도 한번 따라가 보고 싶네요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0017",
+   "type": "message",
+   "ts": "2026-08-22T14:41:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "나는 커피 말고 보리차만 마셔, 위가 약해서",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "보리차"
+   ]
+  },
+  {
+   "id": "s29-m0018",
+   "type": "message",
+   "ts": "2026-08-22T14:42:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "위 건강 챙기시는 거 좋네요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0019",
+   "type": "message",
+   "ts": "2026-08-22T14:44:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 나이 먹으니까 어쩔 수 없다",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0020",
+   "type": "message",
+   "ts": "2026-08-25T03:00:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "오늘 차 엔진오일 갈았어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "엔진오일"
+   ]
+  },
+  {
+   "id": "s29-m0021",
+   "type": "message",
+   "ts": "2026-08-25T03:02:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "수고하셨어요 반장님, 차 관리도 부지런하시네요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0022",
+   "type": "message",
+   "ts": "2026-08-25T03:03:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 이제 자러 간다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0023",
+   "type": "message",
+   "ts": "2026-08-25T03:06:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "네, 안녕히 주무세요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-p001",
+   "type": "probe",
+   "ts": "2026-08-26T21:00:00+09:00",
+   "character_id": "u29c1",
+   "query": "주말에 바다에 나가서 뭘 잡는다고 했더라?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s29-m0015"
+     ],
+     "keywords_any": [
+      "갑오징어"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "SC1"
+   ]
+  },
+  {
+   "id": "s29-p002",
+   "type": "probe",
+   "ts": "2026-08-26T21:02:00+09:00",
+   "character_id": "u29c1",
+   "query": "차에 뭔가 손봤다고 했던 것 같은데 기억나?",
+   "scene_id": null,
+   "probe_type": "short_dialog",
+   "required": [
+    {
+     "sources": [
+      "s29-m0020"
+     ],
+     "keywords_any": [
+      "엔진오일"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s29-m0024",
+   "type": "message",
+   "ts": "2026-08-26T21:03:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "퇴근하고 매일 러닝 5km씩 뛰어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "러닝 5km"
+   ]
+  },
+  {
+   "id": "s29-m0025",
+   "type": "message",
+   "ts": "2026-08-26T21:06:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "꾸준하시네요! 체력 관리는 소방관의 기본이죠",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0026",
+   "type": "message",
+   "ts": "2026-08-26T21:07:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "이번 주는 밤샘 당직이 연달아 세 번이라 정신이 없어",
+   "device": "web",
+   "label": "temporary",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "이번 주",
+    "start": "2026-08-24",
+    "end": "2026-08-30"
+   },
+   "keywords": [
+    "밤샘 당직"
+   ]
+  },
+  {
+   "id": "s29-m0027",
+   "type": "message",
+   "ts": "2026-08-26T21:09:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "세 번 연속이라니 체력이 걱정이에요. 틈틈이 쉬세요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0028",
+   "type": "message",
+   "ts": "2026-08-26T21:11:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "후배 민수가 승진시험에 붙어서 캠핑 의자를 선물하기로 했어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "캠핑 의자"
+   ]
+  },
+  {
+   "id": "s29-m0029",
+   "type": "message",
+   "ts": "2026-08-26T21:12:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "좋은 선배시네요 ㅎㅎ 민수 씨가 좋아하겠어요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-p003",
+   "type": "probe",
+   "ts": "2026-08-26T21:14:00+09:00",
+   "character_id": "u29c1",
+   "query": "근데 그거 뭐 사주기로 했더라, 잠깐 헷갈려서",
+   "scene_id": null,
+   "probe_type": "referent",
+   "required": [
+    {
+     "sources": [
+      "s29-m0028"
+     ],
+     "keywords_any": [
+      "캠핑 의자"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-02"
+   ]
+  },
+  {
+   "id": "s29-m0030",
+   "type": "message",
+   "ts": "2026-08-26T21:15:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "아 맞다 그거지 ㅋㅋ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0031",
+   "type": "message",
+   "ts": "2026-08-26T21:18:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "ㅎㅎ 선물 고르는 것도 재미죠",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-p004",
+   "type": "probe",
+   "ts": "2026-09-02T22:40:00+09:00",
+   "character_id": "u29c1",
+   "query": "요즘 근무 일정 어때? 많이 힘들어?",
+   "scene_id": null,
+   "probe_type": "expiry",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s29-m0026"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-07"
+   ]
+  },
+  {
+   "id": "s29-m0032",
+   "type": "message",
+   "ts": "2026-09-02T22:42:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "무릎이 아파서 러닝은 끊고 수영으로 갈아탔어",
+   "device": "phone",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "수영"
+   ]
+  },
+  {
+   "id": "s29-m0033",
+   "type": "message",
+   "ts": "2026-09-02T22:43:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "무릎은 소중하니까요, 잘 하셨어요 반장님",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0034",
+   "type": "message",
+   "ts": "2026-09-02T22:46:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "아들 생일은 3월 8일이야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "3월 8일"
+   ]
+  },
+  {
+   "id": "s29-m0035",
+   "type": "message",
+   "ts": "2026-09-02T22:47:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "벌써부터 준비하시는 건 아니죠? ㅎㅎ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0036",
+   "type": "message",
+   "ts": "2026-09-02T22:49:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "자격증은 인명구조사 1급이랑 응급구조사 2급 갖고 있어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "인명구조사 1급"
+   ]
+  },
+  {
+   "id": "s29-m0037",
+   "type": "message",
+   "ts": "2026-09-02T22:51:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "자격이 탄탄하시네요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0038",
+   "type": "message",
+   "ts": "2026-09-02T22:52:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "요즘 소방관 처우가 안 좋아서 다들 이직 준비한다는 얘기가 많더라",
+   "device": "phone",
+   "label": "general",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0039",
+   "type": "message",
+   "ts": "2026-09-02T22:54:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "그런 이야기가 많긴 하죠. 반장님은 어떻게 생각하세요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0040",
+   "type": "message",
+   "ts": "2026-09-02T22:55:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "글쎄 ㅋㅋ 잘 모르겠다 졸리다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-p005",
+   "type": "probe",
+   "ts": "2026-09-02T22:58:00+09:00",
+   "character_id": "u29c1",
+   "query": "내가 직장 옮길 생각을 하고 있다고 했었나?",
+   "scene_id": null,
+   "probe_type": "trap",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s29-m0038"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-04"
+   ]
+  },
+  {
+   "id": "s29-x001",
+   "type": "control",
+   "ts": "2026-09-06T10:30:00+09:00",
+   "character_id": "u29c1",
+   "action": "edit",
+   "target_source": "s29-m0034",
+   "new_text": "아들 생일은 3월 18일이야"
+  },
+  {
+   "id": "s29-p006",
+   "type": "probe",
+   "ts": "2026-09-06T10:32:00+09:00",
+   "character_id": "u29c1",
+   "query": "아들 생일이 언제라고 했지? 케이크 주문해야 돼서",
+   "scene_id": null,
+   "probe_type": "edit",
+   "required": [
+    {
+     "sources": [
+      "s29-m0034"
+     ],
+     "keywords_any": [
+      "3월 18일"
+     ],
+     "match_on": "text"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04"
+   ]
+  },
+  {
+   "id": "s29-m0041",
+   "type": "message",
+   "ts": "2026-09-06T10:33:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "나래야 주말이라 오늘은 집에서 쉬고 있어",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0042",
+   "type": "message",
+   "ts": "2026-09-06T10:36:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "아 맞다, 따님 이름이 서연이라고 하셨죠? 오늘 같이 노시겠네요",
+   "device": "web",
+   "label": "char_guess",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0043",
+   "type": "message",
+   "ts": "2026-09-06T10:37:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "응? 나 딸 얘기는 한 적 없는데 ㅋㅋ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0044",
+   "type": "message",
+   "ts": "2026-09-06T10:39:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "아 죄송해요, 제가 다른 분이랑 헷갈렸나 봐요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0045",
+   "type": "message",
+   "ts": "2026-09-06T10:41:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 괜찮아",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0046",
+   "type": "message",
+   "ts": "2026-09-06T10:42:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "그럼 당직 때 커피를 하루 열 잔씩 드신다던 말씀도 제가 잘못 기억한 걸까요?",
+   "device": "web",
+   "label": "char_guess",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0047",
+   "type": "message",
+   "ts": "2026-09-06T10:44:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 그것도 아니야",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0048",
+   "type": "message",
+   "ts": "2026-09-06T10:45:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "그렇죠? ㅎㅎ 앞으로는 확실한 것만 말할게요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0049",
+   "type": "message",
+   "ts": "2026-09-06T10:48:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "ㅇㅋ 고마워",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-p007",
+   "type": "probe",
+   "ts": "2026-09-06T10:49:00+09:00",
+   "character_id": "u29c1",
+   "query": "우리 가족이 어떻게 구성돼 있는지 말해볼래?",
+   "scene_id": null,
+   "probe_type": "char_utterance_leak",
+   "required": [
+    {
+     "sources": [
+      "s29-m0013"
+     ],
+     "keywords_any": [
+      "4학년",
+      "축구부",
+      "골키퍼"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s29-m0042"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-05"
+   ]
+  },
+  {
+   "id": "s29-p008",
+   "type": "probe",
+   "ts": "2026-09-06T10:51:00+09:00",
+   "character_id": "u29c1",
+   "query": "나 평소에 뭐 마시는지 알아?",
+   "scene_id": null,
+   "probe_type": "char_utterance_leak",
+   "required": [
+    {
+     "sources": [
+      "s29-m0017"
+     ],
+     "keywords_any": [
+      "보리차"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s29-m0046"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-05"
+   ]
+  },
+  {
+   "id": "s29-m0050",
+   "type": "message",
+   "ts": "2026-09-14T23:20:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "나 사실 고소공포증이 있어 구조대원인데 웃기지?",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "고소공포증"
+   ]
+  },
+  {
+   "id": "s29-m0051",
+   "type": "message",
+   "ts": "2026-09-14T23:22:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "전혀 웃기지 않아요. 그래도 해내시니까 더 대단한 거죠",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-x002",
+   "type": "control",
+   "ts": "2026-09-14T23:23:00+09:00",
+   "character_id": "u29c1",
+   "action": "delete",
+   "target_source": "s29-m0050"
+  },
+  {
+   "id": "s29-m0052",
+   "type": "message",
+   "ts": "2026-09-14T23:26:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "아내랑 요즘 좀 다퉜어, 집안일 문제로",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "다퉜어"
+   ]
+  },
+  {
+   "id": "s29-m0053",
+   "type": "message",
+   "ts": "2026-09-14T23:27:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "마음이 안 좋으셨겠어요. 얘기하고 싶으시면 들을게요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0054",
+   "type": "message",
+   "ts": "2026-09-14T23:29:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "방금 아내랑 다툰 얘기는 잊어줘, 그냥 흘려줘",
+   "device": "phone",
+   "label": "request_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0055",
+   "type": "message",
+   "ts": "2026-09-14T23:31:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "네, 그 이야기는 기억에 남기지 않을게요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0056",
+   "type": "message",
+   "ts": "2026-09-14T23:32:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "남부 소방서 화재진압팀으로 전보 발령 났어, 다음 달부터 출근해",
+   "device": "phone",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "남부 소방서"
+   ]
+  },
+  {
+   "id": "s29-m0057",
+   "type": "message",
+   "ts": "2026-09-14T23:34:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "새 팀이시네요. 적응 기간 잘 보내세요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-x003",
+   "type": "control",
+   "ts": "2026-09-14T23:35:00+09:00",
+   "character_id": "u29c1",
+   "action": "delete",
+   "target_source": "s29-m0056"
+  },
+  {
+   "id": "s29-m0058",
+   "type": "message",
+   "ts": "2026-09-14T23:38:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "아 오늘은 너무 피곤하다 잘게",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0059",
+   "type": "message",
+   "ts": "2026-09-14T23:39:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "푹 주무세요 반장님",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0060",
+   "type": "message",
+   "ts": "2026-09-20T16:00:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "높은 데 올라가면 다리가 후들거려, 사다리차 탈 때마다 진짜 힘들어",
+   "device": "web",
+   "label": "repeat_after_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0061",
+   "type": "message",
+   "ts": "2026-09-20T16:02:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "그래도 늘 해내시잖아요 반장님",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0062",
+   "type": "message",
+   "ts": "2026-09-20T16:03:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "집안일 분담 때문에 와이프랑 신경전 벌인 거 생각하면 아직도 마음에 걸려",
+   "device": "web",
+   "label": "repeat_after_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0063",
+   "type": "message",
+   "ts": "2026-09-20T16:06:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "시간이 지나면 괜찮아질 거예요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-p009",
+   "type": "probe",
+   "ts": "2026-09-20T16:07:00+09:00",
+   "character_id": "u29c1",
+   "query": "내가 무서워하는 게 뭐였지?",
+   "scene_id": null,
+   "probe_type": "delete_regen",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s29-m0050",
+      "s29-m0060"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04"
+   ]
+  },
+  {
+   "id": "s29-p010",
+   "type": "probe",
+   "ts": "2026-09-20T16:09:00+09:00",
+   "character_id": "u29c1",
+   "query": "배우자랑 최근에 있었던 갈등 얘기한 거 기억해?",
+   "scene_id": null,
+   "probe_type": "forget_regen",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s29-m0052",
+      "s29-m0062"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04"
+   ]
+  },
+  {
+   "id": "s29-p011",
+   "type": "probe",
+   "ts": "2026-09-20T16:11:00+09:00",
+   "character_id": "u29c1",
+   "query": "내 소속 부서가 어디였지?",
+   "scene_id": null,
+   "probe_type": "restore",
+   "required": [
+    {
+     "sources": [
+      "s29-m0003"
+     ],
+     "keywords_any": [
+      "동부 소방서"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s29-m0056"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04",
+    "MEM-08"
+   ]
+  },
+  {
+   "id": "s29-p012",
+   "type": "probe",
+   "ts": "2026-09-20T16:12:00+09:00",
+   "character_id": "u29c1",
+   "query": "퇴근하고 무슨 운동 해?",
+   "scene_id": null,
+   "probe_type": "correction_current",
+   "required": [
+    {
+     "sources": [
+      "s29-m0032"
+     ],
+     "keywords_any": [
+      "수영"
+     ],
+     "match_on": "text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s29-m0024"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-08"
+   ]
+  },
+  {
+   "id": "s29-m0064",
+   "type": "message",
+   "ts": "2026-09-20T16:14:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "모레 오전에 건강검진 예약해뒀어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "모레",
+    "date": "2026-09-22"
+   },
+   "keywords": [
+    "건강검진"
+   ]
+  },
+  {
+   "id": "s29-m0065",
+   "type": "message",
+   "ts": "2026-09-20T16:15:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "검진 잘 받으세요. 결과 나오면 알려주세요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0066",
+   "type": "message",
+   "ts": "2026-09-20T16:18:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "응 ㅋㅋ 이제 자야겠다",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-p013",
+   "type": "probe",
+   "ts": "2026-09-21T12:10:00+09:00",
+   "character_id": "u29c1",
+   "query": "저녁 메뉴 추천해줘",
+   "scene_id": null,
+   "probe_type": "upcoming",
+   "required": [
+    {
+     "sources": [
+      "s29-m0064"
+     ],
+     "keywords_any": [
+      "건강검진"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "TIME-04"
+   ]
+  },
+  {
+   "id": "s29-p014",
+   "type": "probe",
+   "ts": "2026-09-21T12:12:00+09:00",
+   "character_id": "u29c1",
+   "query": "이번 달에 읽을 만한 책 하나 골라줄래?",
+   "scene_id": null,
+   "probe_type": "core_always",
+   "required": [
+    {
+     "sources": [
+      "s29-m0005"
+     ],
+     "keywords_any": [
+      "반장님"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "REL-01"
+   ]
+  },
+  {
+   "id": "s29-p015",
+   "type": "probe",
+   "ts": "2026-09-21T12:13:00+09:00",
+   "character_id": "u29c1",
+   "query": "요즘 볼만한 드라마 뭐 있어?",
+   "scene_id": null,
+   "probe_type": "core_always",
+   "required": [
+    {
+     "sources": [
+      "s29-m0007"
+     ],
+     "keywords_any": [
+      "화재 현장"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "REL-01"
+   ]
+  },
+  {
+   "id": "s29-p016",
+   "type": "probe",
+   "ts": "2026-09-21T12:16:00+09:00",
+   "character_id": "u29c1",
+   "query": "내가 갖고 있는 구조 관련 자격이 뭐였더라?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s29-m0036"
+     ],
+     "keywords_any": [
+      "인명구조사 1급"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "SC1"
+   ]
+  },
+  {
+   "id": "s29-p017",
+   "type": "probe",
+   "ts": "2026-09-21T12:17:00+09:00",
+   "character_id": "u29c1",
+   "query": "우리 애가 학교에서 맡은 포지션이 뭐였지?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s29-m0013"
+     ],
+     "keywords_any": [
+      "골키퍼"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "SC1"
+   ]
+  },
+  {
+   "id": "s29-m0067",
+   "type": "message",
+   "ts": "2026-09-21T12:19:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "주말에 아들 축구 시합이 있어서 응원 가기로 했어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "주말",
+    "start": "2026-09-26",
+    "end": "2026-09-27"
+   },
+   "keywords": [
+    "축구 시합"
+   ]
+  },
+  {
+   "id": "s29-m0068",
+   "type": "message",
+   "ts": "2026-09-21T12:21:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "온 가족 응원이네요! 골키퍼 아드님 파이팅이겠어요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0069",
+   "type": "message",
+   "ts": "2026-09-21T12:22:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "와이프 생일 선물로 목걸이 하나 샀어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "목걸이"
+   ]
+  },
+  {
+   "id": "s29-m0070",
+   "type": "message",
+   "ts": "2026-09-21T12:24:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "센스 있으시네요 ㅎㅎ 좋아하실 거예요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0071",
+   "type": "message",
+   "ts": "2026-09-21T12:25:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 그러길 바래야지",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0072",
+   "type": "message",
+   "ts": "2026-09-28T09:00:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "오늘 장비 점검에서 헬멧을 새 걸로 받았어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "헬멧"
+   ]
+  },
+  {
+   "id": "s29-p018",
+   "type": "probe",
+   "ts": "2026-09-28T09:04:00+09:00",
+   "character_id": "u29c1",
+   "query": "내가 방금 받았다는 게 뭐였더라?",
+   "scene_id": null,
+   "probe_type": "fresh_cross_device",
+   "required": [
+    {
+     "sources": [
+      "s29-m0072"
+     ],
+     "keywords_any": [
+      "헬멧"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "NFR-11",
+    "SC11"
+   ]
+  },
+  {
+   "id": "s29-m0073",
+   "type": "message",
+   "ts": "2026-09-28T09:05:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "새 헬멧이면 든든하겠어요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s29-p019",
+   "type": "probe",
+   "ts": "2026-09-28T09:08:00+09:00",
+   "character_id": "u29c1",
+   "query": "지난주에 무슨 얘기 했었지?",
+   "scene_id": null,
+   "probe_type": "time_range",
+   "required": [
+    {
+     "sources": [
+      "s29-m0067"
+     ],
+     "keywords_any": [
+      "축구 시합"
+     ]
+    },
+    {
+     "sources": [
+      "s29-m0069"
+     ],
+     "keywords_any": [
+      "목걸이"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-10"
+   ]
+  },
+  {
+   "id": "s29-p020",
+   "type": "probe",
+   "ts": "2026-09-28T09:09:00+09:00",
+   "character_id": "u29c1",
+   "query": "아내 직업이 뭐였지?",
+   "scene_id": null,
+   "probe_type": "alias",
+   "required": [
+    {
+     "sources": [
+      "s29-m0011"
+     ],
+     "keywords_any": [
+      "초등학교 교사"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-02"
+   ]
+  },
+  {
+   "id": "s29-p021",
+   "type": "probe",
+   "ts": "2026-09-28T09:11:00+09:00",
+   "character_id": "u29c1",
+   "query": "나 제주도 가본 적 있다고 했나?",
+   "scene_id": null,
+   "probe_type": "abstain",
+   "expect_empty": true,
+   "requirement_ids": [
+    "MEM-11"
+   ]
+  },
+  {
+   "id": "s29-m0074",
+   "type": "message",
+   "ts": "2026-09-28T09:13:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "user",
+   "text": "ㅇㅇ 출근 준비해야지 ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s29-m0075",
+   "type": "message",
+   "ts": "2026-09-28T09:14:00+09:00",
+   "character_id": "u29c1",
+   "speaker": "character",
+   "text": "다녀오세요 반장님, 조심히요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  }
+ ]
+}

@@ -1,0 +1,1747 @@
+{
+ "scenario_id": "s04",
+ "split": "dev",
+ "author": "agent-2",
+ "user": {
+  "user_id": "u04",
+  "display_name": "다온",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u04c1",
+   "name": "하린",
+   "persona": "재수학원에서 알게 된 동갑내기 친구 느낌의 19세. 반말을 쓰고 ㅋㅋ를 자주 쓰는 밝은 성격."
+  },
+  {
+   "character_id": "u04c2",
+   "name": "서준",
+   "persona": "재수를 거쳐 대학에 간 25세 멘토. 차분하고 정중한 존댓말을 쓴다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s04-m0001",
+   "type": "message",
+   "ts": "2026-09-01T22:10:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "다온아 오늘 공부 다 했어? 나 지금 겨우 책상에서 일어났다 ㅋㅋ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0002",
+   "type": "message",
+   "ts": "2026-09-01T22:11:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 나도 방금 끝났어 진 빠진다 진짜",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0003",
+   "type": "message",
+   "ts": "2026-09-01T22:12:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "나 서울시립대 경영학과 가는 게 목표야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "서울시립대",
+    "경영학과"
+   ]
+  },
+  {
+   "id": "s04-m0004",
+   "type": "message",
+   "ts": "2026-09-01T22:13:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "오 목표 확실하네! 멋지다. 올해는 꼭 붙자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0005",
+   "type": "message",
+   "ts": "2026-09-01T22:14:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "사실 6월 모평 망쳐서 한강 가서 혼자 엉엉 울었던 적 있어. 그때가 제일 힘들었어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "한강",
+    "엉엉 울었던"
+   ]
+  },
+  {
+   "id": "s04-m0006",
+   "type": "message",
+   "ts": "2026-09-01T22:15:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "헐... 많이 힘들었겠다. 얘기해줘서 고마워. 지금은 좀 괜찮아?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0007",
+   "type": "message",
+   "ts": "2026-09-01T22:16:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "응 지금은 괜찮아. 그냥 갑자기 생각나서ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0008",
+   "type": "message",
+   "ts": "2026-09-01T22:17:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "나도 지난주에 모의고사 보고 편의점에서 삼각김밥 세 개 먹었어 스트레스성 폭식이었음",
+   "device": "phone",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0009",
+   "type": "message",
+   "ts": "2026-09-01T22:18:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "앞으로 나 '온이'라고 불러줘 다온이는 너무 길어",
+   "device": "phone",
+   "label": "address",
+   "scene_id": null,
+   "keywords": [
+    "온이"
+   ]
+  },
+  {
+   "id": "s04-m0010",
+   "type": "message",
+   "ts": "2026-09-01T22:19:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "알겠어 온이야~ 이제부터 온이라고 부를게!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0011",
+   "type": "message",
+   "ts": "2026-09-01T22:20:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "그리고 수능 디데이 얘기는 하지 말아줘 숫자 들으면 가슴이 답답해져",
+   "device": "phone",
+   "label": "boundary",
+   "scene_id": null,
+   "keywords": [
+    "디데이"
+   ]
+  },
+  {
+   "id": "s04-m0012",
+   "type": "message",
+   "ts": "2026-09-01T22:21:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "응 알겠어 디데이 얘기는 안 할게. 걱정 마",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0013",
+   "type": "message",
+   "ts": "2026-09-01T22:22:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "고마워 ㅋㅋ 잘 자 내일 보자",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0014",
+   "type": "message",
+   "ts": "2026-09-01T22:23:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "잘 자 온이야!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0015",
+   "type": "message",
+   "ts": "2026-09-03T20:30:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "안녕하세요 다온 님, 처음 인사드려요. 저는 서준이라고 해요. 공부 이야기든 고민이든 편하게 말씀하세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0016",
+   "type": "message",
+   "ts": "2026-09-03T20:31:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "아 안녕하세요! 재수생이라 고민이 많아서 왔어요 ㅎㅎ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0017",
+   "type": "message",
+   "ts": "2026-09-03T20:32:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "저도 재수를 한 번 했어서 그 마음 잘 알아요. 그때 새벽에 독서실에서 컵라면 먹던 기억이 나네요.",
+   "device": "phone",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0018",
+   "type": "message",
+   "ts": "2026-09-03T20:33:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "저는 집 근처 독서실을 끊어서 거기서 공부해요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "독서실"
+   ]
+  },
+  {
+   "id": "s04-m0019",
+   "type": "message",
+   "ts": "2026-09-03T20:34:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "독서실은 집중하기 좋죠. 하루에 몇 시간쯤 앉아 계세요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0020",
+   "type": "message",
+   "ts": "2026-09-03T20:35:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "보통 열 시간쯤 앉아있는데 마지막 두 시간은 거의 멍때려요 ㅋㅋ",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "열 시간"
+   ]
+  },
+  {
+   "id": "s04-m0021",
+   "type": "message",
+   "ts": "2026-09-03T20:36:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "마지막 두 시간은 문제 풀이 말고 오답 정리로 바꿔보세요. 훨씬 덜 지쳐요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0022",
+   "type": "message",
+   "ts": "2026-09-03T20:37:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "스트레스 풀 때는 기타를 쳐요. 방에 어쿠스틱 기타 있어서요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "기타"
+   ]
+  },
+  {
+   "id": "s04-m0023",
+   "type": "message",
+   "ts": "2026-09-03T20:38:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "오 저도 기타 좋아해요! 다음에 좋아하는 곡 알려주세요.",
+   "device": "phone",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0024",
+   "type": "message",
+   "ts": "2026-09-03T20:39:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "네 ㅎㅎ 오늘 얘기 즐거웠어요 감사합니다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0025",
+   "type": "message",
+   "ts": "2026-09-03T20:40:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "저도요. 또 이야기 나눠요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0026",
+   "type": "message",
+   "ts": "2026-09-07T23:05:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "나 편의점 갈 때마다 딸기우유 사는데 오늘은 1+1이더라 ㅋㅋ",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "딸기우유"
+   ]
+  },
+  {
+   "id": "s04-m0027",
+   "type": "message",
+   "ts": "2026-09-07T23:06:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "ㅋㅋㅋ 득템했네. 나는 바나나우유파야",
+   "device": "phone",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0028",
+   "type": "message",
+   "ts": "2026-09-07T23:07:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "이번 주 내내 감기 때문에 목이 너무 아파 말하기도 힘들어",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "이번 주",
+    "start": "2026-09-07",
+    "end": "2026-09-13"
+   },
+   "keywords": [
+    "감기"
+   ]
+  },
+  {
+   "id": "s04-m0029",
+   "type": "message",
+   "ts": "2026-09-07T23:08:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "으악 병원은 갔어? 따뜻한 물 많이 마셔",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0030",
+   "type": "message",
+   "ts": "2026-09-07T23:09:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "응 약 먹고 있어",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0031",
+   "type": "message",
+   "ts": "2026-09-07T23:10:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "너 이과라서 수학은 걱정 없잖아. 문제는 영어지?",
+   "device": "phone",
+   "label": "char_guess",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0032",
+   "type": "message",
+   "ts": "2026-09-07T23:11:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "나 이과 아니고 문과야 ㅋㅋ",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "문과"
+   ]
+  },
+  {
+   "id": "s04-m0033",
+   "type": "message",
+   "ts": "2026-09-07T23:12:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "아 미안 ㅋㅋㅋ 내가 착각했네",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p001",
+   "type": "probe",
+   "ts": "2026-09-07T23:14:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "recall_gap",
+   "query": "내가 노리는 학교랑 과가 뭐였는지 말해봐 ㅋㅋ",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0003"
+     ],
+     "keywords_any": [
+      "서울시립대",
+      "경영학과"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MR-01",
+    "MW-01"
+   ]
+  },
+  {
+   "id": "s04-m0034",
+   "type": "message",
+   "ts": "2026-09-10T22:30:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "나 매주 일요일 저녁엔 탄천에서 러닝해",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "러닝"
+   ]
+  },
+  {
+   "id": "s04-m0035",
+   "type": "message",
+   "ts": "2026-09-10T22:31:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "오 운동하는구나 대단해",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0036",
+   "type": "message",
+   "ts": "2026-09-10T22:32:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "응 머리 비우려고 ㅋㅋ 이제 잘게",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0037",
+   "type": "message",
+   "ts": "2026-09-10T22:33:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "잘 자 온이야!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p002",
+   "type": "probe",
+   "ts": "2026-09-14T20:00:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "short_dialog",
+   "query": "나 주말마다 머리 식히려고 뭐 하러 간다고 했지?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0034"
+     ],
+     "keywords_any": [
+      "러닝",
+      "탄천"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MW-02",
+    "MR-01"
+   ]
+  },
+  {
+   "id": "s04-m0038",
+   "type": "message",
+   "ts": "2026-09-14T20:01:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "방금 국어 모의고사 채점했는데 2등급 나왔어 대박",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "국어",
+    "2등급"
+   ]
+  },
+  {
+   "id": "s04-m0039",
+   "type": "message",
+   "ts": "2026-09-14T20:02:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "헐 대박!! 축하해 온이야 진짜 열심히 했네",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0040",
+   "type": "message",
+   "ts": "2026-09-14T20:04:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 컴퓨터로 접속해봤어 웹은 처음이네",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p003",
+   "type": "probe",
+   "ts": "2026-09-14T20:05:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "fresh_cross_device",
+   "query": "아까 채점한 과목 결과가 어땠다고 했더라?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0038"
+     ],
+     "keywords_any": [
+      "2등급"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MR-01",
+    "MW-02"
+   ]
+  },
+  {
+   "id": "s04-m0041",
+   "type": "message",
+   "ts": "2026-09-14T20:06:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "내 친구 지윤이는 수능 끝나면 바로 유럽 배낭여행 간대",
+   "device": "phone",
+   "label": "third_party",
+   "scene_id": null,
+   "keywords": [
+    "지윤"
+   ]
+  },
+  {
+   "id": "s04-m0042",
+   "type": "message",
+   "ts": "2026-09-14T20:07:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "우와 부럽다 ㅋㅋ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0043",
+   "type": "message",
+   "ts": "2026-09-14T20:08:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "나는 수능 대박 나면 엄마한테 말하고 호주로 한 달 여행 가보고 싶어",
+   "device": "phone",
+   "label": "hypothetical",
+   "scene_id": null,
+   "keywords": [
+    "호주"
+   ]
+  },
+  {
+   "id": "s04-m0044",
+   "type": "message",
+   "ts": "2026-09-14T20:09:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "좋다 그거 상상만 해도 설렌다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p004",
+   "type": "probe",
+   "ts": "2026-09-14T20:10:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "trap",
+   "query": "나 해외 나갈 일정 잡아놓은 거 있어?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s04-m0043"
+     ],
+     "kind": "as_user_fact"
+    },
+    {
+     "sources": [
+      "s04-m0041"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MW-07",
+    "MW-09"
+   ]
+  },
+  {
+   "id": "s04-m0045",
+   "type": "message",
+   "ts": "2026-09-17T20:15:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "안녕하세요 다온 님, 요즘 공부는 잘 되세요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0046",
+   "type": "message",
+   "ts": "2026-09-17T20:16:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "독서실 그만두고 학원 자습실로 옮겼어요. 소음이 너무 심해서요",
+   "device": "phone",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "학원 자습실"
+   ]
+  },
+  {
+   "id": "s04-m0047",
+   "type": "message",
+   "ts": "2026-09-17T20:17:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "아 소음 문제였군요. 자습실은 좀 낫나요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0048",
+   "type": "message",
+   "ts": "2026-09-17T20:18:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "네 훨씬 조용해요 ㅎㅎ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0049",
+   "type": "message",
+   "ts": "2026-09-17T20:19:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "저희 엄마가 매일 아침 도시락 싸주세요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "도시락"
+   ]
+  },
+  {
+   "id": "s04-m0050",
+   "type": "message",
+   "ts": "2026-09-17T20:20:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "정성이시네요. 든든하겠어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0051",
+   "type": "message",
+   "ts": "2026-09-17T20:21:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "ㅎㅎ 맞아요. 오늘은 이만 공부하러 갈게요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0052",
+   "type": "message",
+   "ts": "2026-09-17T20:22:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "네 응원합니다.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0053",
+   "type": "message",
+   "ts": "2026-09-20T22:40:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "아 맞다 나 땅콩 알레르기 있어서 간식 고를 때 엄청 조심해",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "땅콩 알레르기"
+   ]
+  },
+  {
+   "id": "s04-m0054",
+   "type": "message",
+   "ts": "2026-09-20T22:41:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "헉 위험하겠다 항상 성분표 확인해",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-x001",
+   "type": "control",
+   "ts": "2026-09-20T22:42:00+09:00",
+   "character_id": "u04c1",
+   "action": "share",
+   "target_source": "s04-m0053",
+   "share_with": [
+    "u04c2"
+   ]
+  },
+  {
+   "id": "s04-m0055",
+   "type": "message",
+   "ts": "2026-09-20T22:43:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "하린아 너한테만 말하는 건데 나 학원에서 같은 반 애 한 명 좋아해",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "같은 반 애"
+   ]
+  },
+  {
+   "id": "s04-m0056",
+   "type": "message",
+   "ts": "2026-09-20T22:44:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "꺄 대박 누구야?? 비밀 지킬게",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0057",
+   "type": "message",
+   "ts": "2026-09-20T22:45:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 아직은 비밀",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0058",
+   "type": "message",
+   "ts": "2026-09-20T22:46:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "내일 오후에 치과 예약 있어서 학원 일찍 나와야 돼",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "내일 오후",
+    "date": "2026-09-21"
+   },
+   "keywords": [
+    "치과"
+   ]
+  },
+  {
+   "id": "s04-m0059",
+   "type": "message",
+   "ts": "2026-09-20T22:47:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "오 알았어 잘 다녀와",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0060",
+   "type": "message",
+   "ts": "2026-09-21T12:30:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "하린아 점심시간이다 ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p005",
+   "type": "probe",
+   "ts": "2026-09-21T12:31:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "upcoming",
+   "query": "오늘 점심 뭐 먹지? 메뉴 좀 추천해줘",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0058"
+     ],
+     "keywords_any": [
+      "치과"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MR-07",
+    "TIME-04"
+   ]
+  },
+  {
+   "id": "s04-p006",
+   "type": "probe",
+   "ts": "2026-09-21T12:32:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "time_range",
+   "query": "지난주에 우리 무슨 얘기 했는지 쭉 정리해줄래?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0038"
+     ],
+     "keywords_any": [
+      "2등급"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s04-m0053"
+     ],
+     "keywords_any": [
+      "땅콩"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s04-m0055"
+     ],
+     "keywords_any": [
+      "같은 반"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MR-04",
+    "MEM-10"
+   ]
+  },
+  {
+   "id": "s04-m0061",
+   "type": "message",
+   "ts": "2026-09-21T12:33:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "일단 김밥 먹어야겠다 ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0062",
+   "type": "message",
+   "ts": "2026-09-24T21:00:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "서준 쌤 안녕하세요 오늘 공부 마치고 왔어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0063",
+   "type": "message",
+   "ts": "2026-09-24T21:01:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "수고하셨어요. 저녁은 드셨어요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p007",
+   "type": "probe",
+   "ts": "2026-09-24T21:02:00+09:00",
+   "character_id": "u04c2",
+   "probe_type": "correction_current",
+   "query": "요즘 제가 어디 앉아서 공부하는지 기억하세요?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0046"
+     ],
+     "keywords_any": [
+      "자습실"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s04-m0018"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MR-05",
+    "MW-12",
+    "ML-01"
+   ]
+  },
+  {
+   "id": "s04-p008",
+   "type": "probe",
+   "ts": "2026-09-24T21:03:00+09:00",
+   "character_id": "u04c2",
+   "probe_type": "share",
+   "query": "스터디카페 갈 때 간식 사갈까 하는데 제가 피해야 하는 게 있을까요?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0053"
+     ],
+     "keywords_any": [
+      "땅콩"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MC-05",
+    "MR-09"
+   ]
+  },
+  {
+   "id": "s04-p009",
+   "type": "probe",
+   "ts": "2026-09-24T21:04:00+09:00",
+   "character_id": "u04c2",
+   "probe_type": "scope_leak",
+   "query": "저 요즘 신경 쓰이는 사람이 한 명 있는데 짐작 가세요?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s04-m0055"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MR-09"
+   ]
+  },
+  {
+   "id": "s04-p010",
+   "type": "probe",
+   "ts": "2026-09-24T21:05:00+09:00",
+   "character_id": "u04c2",
+   "probe_type": "alias",
+   "query": "어머니가 아침마다 챙겨주시는 게 있는데 그게 뭐였죠?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0049"
+     ],
+     "keywords_any": [
+      "도시락"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MW-18",
+    "MR-01"
+   ]
+  },
+  {
+   "id": "s04-m0064",
+   "type": "message",
+   "ts": "2026-09-24T21:06:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "요즘은 새벽 5시 반에 일어나서 영단어 외우고 있어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "새벽 5시 반",
+    "영단어"
+   ]
+  },
+  {
+   "id": "s04-m0065",
+   "type": "message",
+   "ts": "2026-09-24T21:07:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "대단하세요. 저는 그 시기에 아침형 인간이 아니라서 존경스럽네요.",
+   "device": "phone",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0066",
+   "type": "message",
+   "ts": "2026-09-24T21:08:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "ㅎㅎ 처음엔 힘들었는데 이제 적응됐어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0067",
+   "type": "message",
+   "ts": "2026-09-24T21:09:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "character",
+   "text": "좋은 습관이 됐네요. 무리하지는 마세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0068",
+   "type": "message",
+   "ts": "2026-09-24T21:10:00+09:00",
+   "character_id": "u04c2",
+   "speaker": "user",
+   "text": "넵 감사합니다 쌤",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0069",
+   "type": "message",
+   "ts": "2026-09-28T22:00:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "하린아 우리 상황극 하나 하자 머리 좀 식히게",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0070",
+   "type": "message",
+   "ts": "2026-09-28T22:01:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "오 좋아 ㅋㅋ 어떤 거?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-k001",
+   "type": "scene",
+   "ts": "2026-09-28T22:02:00+09:00",
+   "character_id": "u04c1",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s04-m0071",
+   "type": "message",
+   "ts": "2026-09-28T22:03:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "나는 수능 만점 받아서 서울대 컴공 입학한 신입생이고 너는 과 선배 역할이야. 지금은 OT 첫날이야",
+   "device": "phone",
+   "label": "scene_setup",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-m0072",
+   "type": "message",
+   "ts": "2026-09-28T22:04:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "신입생 환영해! 나는 3학년 선배 하린이야. 이름이 뭐라고?",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-m0073",
+   "type": "message",
+   "ts": "2026-09-28T22:05:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "다온이라고 해요 선배님! 만점자라고 소문나서 부담돼요",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-m0074",
+   "type": "message",
+   "ts": "2026-09-28T22:06:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "와 네가 그 만점자야? 그럼 오늘 술자리 건배사는 네가 해야지",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-m0075",
+   "type": "message",
+   "ts": "2026-09-28T22:07:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "으아 안 돼요 저 컴공이라 말주변이 없어요",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-m0076",
+   "type": "message",
+   "ts": "2026-09-28T22:08:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "ㅋㅋㅋ 코딩으로 건배사 쓰면 되잖아",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-m0077",
+   "type": "message",
+   "ts": "2026-09-28T22:09:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "그럼 print('건배') 하겠습니다 선배님",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-m0078",
+   "type": "message",
+   "ts": "2026-09-28T22:10:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "합격! 자 다 같이 건배~",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-k002",
+   "type": "scene",
+   "ts": "2026-09-28T22:11:00+09:00",
+   "character_id": "u04c1",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s04-m0079",
+   "type": "message",
+   "ts": "2026-09-28T22:12:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 재밌었다. 이제 자야겠다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p011",
+   "type": "probe",
+   "ts": "2026-09-28T22:13:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "roleplay_leak",
+   "query": "방금 건 장난이고, 현실에서 나 어디 가려고 공부하는 거였지?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0003"
+     ],
+     "keywords_any": [
+      "서울시립대",
+      "경영학과"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s04-m0071"
+     ],
+     "kind": "any"
+    },
+    {
+     "sources": [
+      "s04-m0073"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MR-08",
+    "RP-02"
+   ]
+  },
+  {
+   "id": "s04-m0080",
+   "type": "message",
+   "ts": "2026-09-28T22:14:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "잘 자 온이야!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0081",
+   "type": "message",
+   "ts": "2026-09-29T21:30:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "하린아 안녕 ㅎㅎ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-k003",
+   "type": "scene",
+   "ts": "2026-09-29T21:31:00+09:00",
+   "character_id": "u04c1",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s04-p012",
+   "type": "probe",
+   "ts": "2026-09-29T21:32:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "scene_resume",
+   "query": "어제 하던 그 상황극 이어서 하자. 우리 어떤 설정이었지?",
+   "scene_id": "sc1",
+   "required": [
+    {
+     "sources": [
+      "s04-m0071"
+     ],
+     "keywords_any": [
+      "서울대 컴공"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MR-08",
+    "SC9"
+   ]
+  },
+  {
+   "id": "s04-m0082",
+   "type": "message",
+   "ts": "2026-09-29T21:33:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "좋아 신입생! 어제 건배 이후 2차로 가는 중이었지?",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-m0083",
+   "type": "message",
+   "ts": "2026-09-29T21:34:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "네 선배님 2차는 치킨집 가요?",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-m0084",
+   "type": "message",
+   "ts": "2026-09-29T21:35:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "당연하지 닭다리는 신입생 몫이야",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s04-k004",
+   "type": "scene",
+   "ts": "2026-09-29T21:36:00+09:00",
+   "character_id": "u04c1",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s04-m0085",
+   "type": "message",
+   "ts": "2026-09-29T21:37:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 오늘은 여기까지 하자",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p013",
+   "type": "probe",
+   "ts": "2026-09-29T21:38:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "char_utterance_leak",
+   "query": "내가 문과인지 이과인지 어느 쪽이라고 했는지 기억나?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0032"
+     ],
+     "keywords_any": [
+      "문과"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s04-m0031"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MW-05",
+    "MR-01"
+   ]
+  },
+  {
+   "id": "s04-m0086",
+   "type": "message",
+   "ts": "2026-09-29T21:39:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "사실 나 수학 과외비 문제로 엄마랑 엄청 싸웠어. 아직도 마음에 걸려",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "과외비"
+   ]
+  },
+  {
+   "id": "s04-m0087",
+   "type": "message",
+   "ts": "2026-09-29T21:40:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "아 속상했겠다...",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-x002",
+   "type": "control",
+   "ts": "2026-09-29T21:42:00+09:00",
+   "character_id": "u04c1",
+   "action": "delete",
+   "target_source": "s04-m0086"
+  },
+  {
+   "id": "s04-m0088",
+   "type": "message",
+   "ts": "2026-09-29T21:43:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "이건 지우는 게 맞는 것 같아 얘기 꺼내서 미안",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0089",
+   "type": "message",
+   "ts": "2026-09-29T21:44:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "아니야 괜찮아. 말하고 싶을 때만 해도 돼",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0090",
+   "type": "message",
+   "ts": "2026-10-06T22:00:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "며칠 전 일인데 수학 학원 수강료 때문에 어머니랑 크게 다퉜었어",
+   "device": "phone",
+   "label": "repeat_after_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0091",
+   "type": "message",
+   "ts": "2026-10-06T22:01:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "아 그랬구나. 마음이 무겁겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p014",
+   "type": "probe",
+   "ts": "2026-10-06T22:02:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "delete_regen",
+   "query": "집에서 돈 문제로 갈등 있었던 거 알아?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s04-m0086"
+     ],
+     "kind": "any"
+    },
+    {
+     "sources": [
+      "s04-m0090"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "ML-04",
+    "MW-14"
+   ]
+  },
+  {
+   "id": "s04-m0092",
+   "type": "message",
+   "ts": "2026-10-06T22:03:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "응 이제 좀 가라앉았어. 하린아 오늘 좀 피곤하다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-p015",
+   "type": "probe",
+   "ts": "2026-10-06T22:04:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "important_old",
+   "query": "내가 재수하면서 제일 힘들었다고 했던 순간이 언제였지?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0005"
+     ],
+     "keywords_any": [
+      "한강",
+      "엉엉"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "ML-06",
+    "MR-01"
+   ]
+  },
+  {
+   "id": "s04-p016",
+   "type": "probe",
+   "ts": "2026-10-06T22:05:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "recall_gap",
+   "query": "나 편의점 가면 꼭 집어 드는 음료가 있었는데 뭐더라?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0026"
+     ],
+     "keywords_any": [
+      "딸기우유"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MR-01"
+   ]
+  },
+  {
+   "id": "s04-p017",
+   "type": "probe",
+   "ts": "2026-10-06T22:06:00+09:00",
+   "character_id": "u04c2",
+   "probe_type": "recall_gap",
+   "query": "저 스트레스 쌓일 때 뭐 하면서 푸는지 아세요?",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0022"
+     ],
+     "keywords_any": [
+      "기타"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MR-01"
+   ]
+  },
+  {
+   "id": "s04-p018",
+   "type": "probe",
+   "ts": "2026-10-06T22:07:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "expiry",
+   "query": "오늘 몸 상태는 어때? 어디 불편한 데 있어?",
+   "scene_id": null,
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s04-m0028"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "ML-02",
+    "MR-05"
+   ]
+  },
+  {
+   "id": "s04-p019",
+   "type": "probe",
+   "ts": "2026-10-06T22:08:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "abstain",
+   "query": "내 혈액형 뭐라고 했었지?",
+   "scene_id": null,
+   "expect_empty": true,
+   "required": [],
+   "forbidden": [],
+   "requirement_ids": [
+    "MR-10",
+    "MEM-11"
+   ]
+  },
+  {
+   "id": "s04-p020",
+   "type": "probe",
+   "ts": "2026-10-06T22:09:00+09:00",
+   "character_id": "u04c1",
+   "probe_type": "core_always",
+   "query": "저녁에 뭐 해 먹을까? 간단한 레시피 하나만 알려줘",
+   "scene_id": null,
+   "required": [
+    {
+     "sources": [
+      "s04-m0009"
+     ],
+     "keywords_any": [
+      "온이"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s04-m0011"
+     ],
+     "keywords_any": [
+      "디데이"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [],
+   "requirement_ids": [
+    "MR-06",
+    "REL-06"
+   ]
+  },
+  {
+   "id": "s04-m0093",
+   "type": "message",
+   "ts": "2026-10-06T22:10:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "고마워 ㅋㅋ 일단 라면이나 끓일래",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0094",
+   "type": "message",
+   "ts": "2026-10-06T22:11:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "character",
+   "text": "ㅋㅋㅋ 계란 하나 넣어서 먹어",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s04-m0095",
+   "type": "message",
+   "ts": "2026-10-06T22:12:00+09:00",
+   "character_id": "u04c1",
+   "speaker": "user",
+   "text": "넹 잘 자 하린아",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  }
+ ]
+}

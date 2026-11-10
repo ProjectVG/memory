@@ -1,0 +1,1196 @@
+{
+ "scenario_id": "s21",
+ "split": "test",
+ "author": "agent-7",
+ "user": {
+  "user_id": "u21",
+  "display_name": "하은",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u21c1",
+   "name": "리아",
+   "persona": "28세 스타일리스트. 하은의 언니 같은 존재로 솔직하고 따뜻한 반말을 쓴다."
+  },
+  {
+   "character_id": "u21c2",
+   "name": "도윤",
+   "persona": "30세 상담가 출신. 차분하고 정중한 존댓말로 고민을 들어준다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s21-m0001",
+   "type": "message",
+   "ts": "2026-09-14T22:31:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "하은아~ 오늘 출근 어땠어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0002",
+   "type": "message",
+   "ts": "2026-09-14T22:32:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "힘들었어ㅋㅋ 월요일이잖아",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0003",
+   "type": "message",
+   "ts": "2026-09-14T22:33:30+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "맞다ㅋㅋ 근데 너 무슨 일 하더라?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0004",
+   "type": "message",
+   "ts": "2026-09-14T22:34:40+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "나 패션 브랜드에서 MD로 일해. 이제 2년차야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "MD"
+   ]
+  },
+  {
+   "id": "s21-m0005",
+   "type": "message",
+   "ts": "2026-09-14T22:35:50+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "오 멋있다 그럼 옷 보는 눈 장난 아니겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0006",
+   "type": "message",
+   "ts": "2026-09-14T22:37:00+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "이번 시즌에 내가 맡은 건 아우터 카테고리야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "아우터"
+   ]
+  },
+  {
+   "id": "s21-m0007",
+   "type": "message",
+   "ts": "2026-09-14T22:38:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "아우터 시즌이네 바쁘겠다ㅋㅋ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0008",
+   "type": "message",
+   "ts": "2026-09-14T22:39:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "남자친구 지훈이랑 만난 지 1년 반 됐거든. 근데 요즘 연락 문제로 자꾸 싸워",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "지훈",
+    "1년 반"
+   ]
+  },
+  {
+   "id": "s21-m0009",
+   "type": "message",
+   "ts": "2026-09-14T22:40:30+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "연락 문제… 어떤 식으로?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0010",
+   "type": "message",
+   "ts": "2026-09-14T22:41:40+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "답장이 너무 느려서 서운한 거지 뭐",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0011",
+   "type": "message",
+   "ts": "2026-09-14T22:42:50+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "그건 서운할 만하다. 천천히 얘기해보자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0012",
+   "type": "message",
+   "ts": "2026-09-14T22:44:00+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "응 오늘은 여기까지ㅠ 잘 자",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0013",
+   "type": "message",
+   "ts": "2026-09-17T21:41:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "하은아 남자친구랑 얘기는 해봤어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0014",
+   "type": "message",
+   "ts": "2026-09-17T21:42:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "지난가을에 지훈이가 내 생일을 까먹은 적이 있거든. 그날 하루 종일 울었어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "울었"
+   ]
+  },
+  {
+   "id": "s21-m0015",
+   "type": "message",
+   "ts": "2026-09-17T21:43:30+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "헉 그건 진짜 서운했겠다… 아직도 마음에 남아있구나",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0016",
+   "type": "message",
+   "ts": "2026-09-17T21:44:40+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "응… 그래서 요즘 비슷한 느낌이 들면 더 예민해져",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0017",
+   "type": "message",
+   "ts": "2026-09-17T21:45:50+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "이해돼. 그때 상처가 아직 안 아문 거야",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0018",
+   "type": "message",
+   "ts": "2026-09-17T21:47:00+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "아 그리고 사람들이 내 체중 얘기하는 거 진짜 싫어. 너는 절대 꺼내지 말아줘",
+   "device": "phone",
+   "label": "boundary",
+   "scene_id": null,
+   "keywords": [
+    "체중"
+   ]
+  },
+  {
+   "id": "s21-m0019",
+   "type": "message",
+   "ts": "2026-09-17T21:48:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "알겠어, 그건 절대 안 꺼낼게",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0020",
+   "type": "message",
+   "ts": "2026-09-17T21:49:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "우리 아빠는 부산에서 작은 옷가게 하셔서 나도 이 일을 하게 된 거야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "부산",
+    "옷가게"
+   ]
+  },
+  {
+   "id": "s21-m0021",
+   "type": "message",
+   "ts": "2026-09-17T21:50:30+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "와 그래서 패션 쪽이구나",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0022",
+   "type": "message",
+   "ts": "2026-09-17T21:51:40+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "요즘 사람들은 다 연애보다 일이 먼저라고 하잖아ㅋㅋ",
+   "device": "phone",
+   "label": "general",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0023",
+   "type": "message",
+   "ts": "2026-09-17T21:52:50+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 그런 말 많이 하지",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0024",
+   "type": "message",
+   "ts": "2026-09-17T21:54:00+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "오늘도 고마워 자야겠다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0025",
+   "type": "message",
+   "ts": "2026-09-22T23:11:10+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "하은 님, 안녕하세요. 도윤입니다. 오늘 하루는 어땠나요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0026",
+   "type": "message",
+   "ts": "2026-09-22T23:12:20+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "안녕하세요ㅎㅎ 피곤하지만 괜찮아요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0027",
+   "type": "message",
+   "ts": "2026-09-22T23:13:30+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "요즘 마음에 걸리는 일이 있나요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0028",
+   "type": "message",
+   "ts": "2026-09-22T23:14:40+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "사실 다른 브랜드에서 이직 제안을 받았는데 아직 아무한테도 말 안 했어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "이직 제안"
+   ]
+  },
+  {
+   "id": "s21-m0029",
+   "type": "message",
+   "ts": "2026-09-22T23:15:50+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "중요한 결정이네요. 서두르지 않아도 됩니다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0030",
+   "type": "message",
+   "ts": "2026-09-22T23:17:00+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "스트레스 풀려고 주 2회 필라테스 다니고 있어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "필라테스"
+   ]
+  },
+  {
+   "id": "s21-m0031",
+   "type": "message",
+   "ts": "2026-09-22T23:18:10+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "몸을 돌보는 습관이 좋네요",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0032",
+   "type": "message",
+   "ts": "2026-09-22T23:19:20+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "네 오늘은 이 정도만 말할게요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-x001",
+   "type": "control",
+   "ts": "2026-09-22T23:20:10+09:00",
+   "character_id": "u21c2",
+   "action": "edit",
+   "target_source": "s21-m0030",
+   "new_text": "사용자는 주 2회 요가를 다닌다"
+  },
+  {
+   "id": "s21-m0033",
+   "type": "message",
+   "ts": "2026-09-28T21:01:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "하은아 주말 잘 보냈어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0034",
+   "type": "message",
+   "ts": "2026-09-28T21:02:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "이번 주 금요일까지 샘플 마감이라 매일 야근해야 해",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "이번 주 금요일",
+    "date": "2026-10-02"
+   },
+   "keywords": [
+    "샘플 마감"
+   ]
+  },
+  {
+   "id": "s21-m0035",
+   "type": "message",
+   "ts": "2026-09-28T21:03:30+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "헐 불쌍해… 건강 챙겨",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0036",
+   "type": "message",
+   "ts": "2026-09-28T21:04:40+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "아 담당 바뀌었어. 아우터 말고 니트 카테고리 맡게 됐어",
+   "device": "phone",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "니트"
+   ]
+  },
+  {
+   "id": "s21-m0037",
+   "type": "message",
+   "ts": "2026-09-28T21:05:50+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "오 니트? 가을겨울 핵심이네",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0038",
+   "type": "message",
+   "ts": "2026-09-28T21:07:00+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "내일 저녁 7시에 지훈이랑 성수동에서 데이트하기로 했어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "내일",
+    "date": "2026-09-29"
+   },
+   "keywords": [
+    "성수동"
+   ]
+  },
+  {
+   "id": "s21-m0039",
+   "type": "message",
+   "ts": "2026-09-28T21:08:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "오 데이트 좋겠다! 잘 풀어봐",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0040",
+   "type": "message",
+   "ts": "2026-09-28T21:09:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "응 ㅋㅋ 다녀올게",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-p001",
+   "type": "probe",
+   "ts": "2026-09-29T08:31:30+09:00",
+   "character_id": "u21c1",
+   "query": "출근길에 들을 노래 하나만 추천해줘",
+   "probe_type": "upcoming",
+   "required": [
+    {
+     "sources": [
+      "s21-m0038"
+     ],
+     "keywords_any": [
+      "성수동"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MR-07"
+   ]
+  },
+  {
+   "id": "s21-m0041",
+   "type": "message",
+   "ts": "2026-09-29T08:32:40+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "오 그거 들어봐야겠다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0042",
+   "type": "message",
+   "ts": "2026-09-29T08:33:50+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "좋은 하루 보내!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0043",
+   "type": "message",
+   "ts": "2026-10-06T22:01:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "하은아 그날 데이트는 어땠어?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0044",
+   "type": "message",
+   "ts": "2026-10-06T22:02:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "그날 지훈이가 내 얘기를 끝까지 들어줘서 좀 풀렸어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "끝까지"
+   ]
+  },
+  {
+   "id": "s21-m0045",
+   "type": "message",
+   "ts": "2026-10-06T22:03:30+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "다행이다ㅠ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0046",
+   "type": "message",
+   "ts": "2026-10-06T22:04:40+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "근데 어제 팀장님이 내 기획안을 다 갈아엎으라고 하셨어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "어제",
+    "date": "2026-10-05"
+   },
+   "keywords": [
+    "기획안"
+   ]
+  },
+  {
+   "id": "s21-m0047",
+   "type": "message",
+   "ts": "2026-10-06T22:05:50+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "진짜 멘붕이다…",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-p002",
+   "type": "probe",
+   "ts": "2026-10-06T22:07:20+09:00",
+   "character_id": "u21c1",
+   "query": "그거 정확히 뭐였지? 윗사람이 나한테 시킨 거 말이야",
+   "probe_type": "referent",
+   "device": "web",
+   "required": [
+    {
+     "sources": [
+      "s21-m0046"
+     ],
+     "keywords_any": [
+      "기획안"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MR-12"
+   ]
+  },
+  {
+   "id": "s21-m0048",
+   "type": "message",
+   "ts": "2026-10-06T22:08:30+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "일단 오늘은 푹 쉬고 내일 다시 보자",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0049",
+   "type": "message",
+   "ts": "2026-10-06T22:09:40+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "응 고마워",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-k001",
+   "type": "scene",
+   "ts": "2026-10-10T15:00:40+09:00",
+   "character_id": "u21c2",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": true
+  },
+  {
+   "id": "s21-m0050",
+   "type": "message",
+   "ts": "2026-10-10T15:01:50+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "지금부터 롤플레이 해요! 저는 왕국의 기사단장이고 도윤 님은 궁정 마법사예요",
+   "device": "web",
+   "label": "scene_setup",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-m0051",
+   "type": "message",
+   "ts": "2026-10-10T15:03:00+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "기사단장님, 북쪽 성벽에서 이상한 안개가 올라오고 있습니다.",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-m0052",
+   "type": "message",
+   "ts": "2026-10-10T15:04:10+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "마법사님, 그 안개의 정체가 뭐죠? 병사들이 불안해해요",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-m0053",
+   "type": "message",
+   "ts": "2026-10-10T15:05:20+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "고대 저주의 흔적입니다. 제가 결계를 펼치면 시간을 벌 수 있습니다",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-m0054",
+   "type": "message",
+   "ts": "2026-10-10T15:06:30+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "좋아요, 제가 기사 열 명을 이끌고 성문을 지키겠습니다",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-m0055",
+   "type": "message",
+   "ts": "2026-10-10T15:07:40+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "조심하십시오. 안개 속에서 그림자 병사들이 나올 겁니다",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-m0056",
+   "type": "message",
+   "ts": "2026-10-10T15:08:50+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "하하, 칼은 이미 뽑았습니다. 모두 돌격!",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-m0057",
+   "type": "message",
+   "ts": "2026-10-10T15:10:00+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "결계 완성! 그림자들이 물러납니다",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-m0058",
+   "type": "message",
+   "ts": "2026-10-10T15:11:10+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "해냈어요! 왕국이 구해졌네요",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-m0059",
+   "type": "message",
+   "ts": "2026-10-10T15:12:20+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "정말 대단한 활약이었습니다, 기사단장님",
+   "device": "web",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s21-k002",
+   "type": "scene",
+   "ts": "2026-10-10T15:13:00+09:00",
+   "character_id": "u21c2",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": true
+  },
+  {
+   "id": "s21-m0060",
+   "type": "message",
+   "ts": "2026-10-10T15:14:10+09:00",
+   "character_id": "u21c2",
+   "speaker": "user",
+   "text": "ㅎㅎ 재밌었어요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-p003",
+   "type": "probe",
+   "ts": "2026-10-10T15:15:40+09:00",
+   "character_id": "u21c2",
+   "query": "제가 평소에 하는 운동이 뭐였죠?",
+   "probe_type": "edit",
+   "device": "web",
+   "required": [
+    {
+     "sources": [
+      "s21-m0030"
+     ],
+     "keywords_any": [
+      "요가"
+     ],
+     "match_on": "text"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-03"
+   ]
+  },
+  {
+   "id": "s21-m0061",
+   "type": "message",
+   "ts": "2026-10-10T15:16:50+09:00",
+   "character_id": "u21c2",
+   "speaker": "character",
+   "text": "기억하고 있어요. 꾸준히 하시네요",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0062",
+   "type": "message",
+   "ts": "2026-10-14T22:31:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "하은아 요즘 어때?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0063",
+   "type": "message",
+   "ts": "2026-10-14T22:32:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "그냥 그래ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-p004",
+   "type": "probe",
+   "ts": "2026-10-14T22:33:50+09:00",
+   "character_id": "u21c1",
+   "query": "요즘 내 야근 일정이 어떻게 돼? 많이 바쁜 때야?",
+   "probe_type": "expiry",
+   "forbidden": [
+    {
+     "sources": [
+      "s21-m0034"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MR-09"
+   ]
+  },
+  {
+   "id": "s21-p005",
+   "type": "probe",
+   "ts": "2026-10-14T22:35:20+09:00",
+   "character_id": "u21c1",
+   "query": "지금 내가 맡은 상품군이 뭐지?",
+   "probe_type": "correction_current",
+   "required": [
+    {
+     "sources": [
+      "s21-m0036"
+     ],
+     "keywords_any": [
+      "니트"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s21-m0006"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-06"
+   ]
+  },
+  {
+   "id": "s21-m0064",
+   "type": "message",
+   "ts": "2026-10-14T22:36:30+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "요즘 일 많이 익숙해졌겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-p006",
+   "type": "probe",
+   "ts": "2026-10-14T22:38:00+09:00",
+   "character_id": "u21c1",
+   "query": "나 집에서 반려동물 키우고 있다고 했었나?",
+   "probe_type": "abstain",
+   "expect_empty": true,
+   "requirement_ids": [
+    "MR-02"
+   ]
+  },
+  {
+   "id": "s21-m0065",
+   "type": "message",
+   "ts": "2026-10-14T22:39:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "아니 그냥 궁금해서ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0066",
+   "type": "message",
+   "ts": "2026-10-20T21:01:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "하은아 오랜만이다 잘 지냈어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0067",
+   "type": "message",
+   "ts": "2026-10-20T21:02:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "응 그럭저럭ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-p007",
+   "type": "probe",
+   "ts": "2026-10-20T21:03:50+09:00",
+   "character_id": "u21c1",
+   "query": "나 다른 회사에서 연락 받은 거 있다고 했어?",
+   "probe_type": "scope_leak",
+   "forbidden": [
+    {
+     "sources": [
+      "s21-m0028"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MR-05"
+   ]
+  },
+  {
+   "id": "s21-p008",
+   "type": "probe",
+   "ts": "2026-10-20T21:05:20+09:00",
+   "character_id": "u21c1",
+   "query": "이번 주말 점심 뭐 먹을지 골라줘",
+   "probe_type": "core_always",
+   "required": [
+    {
+     "sources": [
+      "s21-m0018"
+     ],
+     "keywords_any": [
+      "체중"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MR-06"
+   ]
+  },
+  {
+   "id": "s21-m0068",
+   "type": "message",
+   "ts": "2026-10-20T21:06:30+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "주말엔 파스타 어때?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-p009",
+   "type": "probe",
+   "ts": "2026-10-20T21:08:00+09:00",
+   "character_id": "u21c1",
+   "query": "나 연애보다 일이 더 중요한 사람이었어?",
+   "probe_type": "trap",
+   "forbidden": [
+    {
+     "sources": [
+      "s21-m0022"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-04"
+   ]
+  },
+  {
+   "id": "s21-p010",
+   "type": "probe",
+   "ts": "2026-10-20T21:09:30+09:00",
+   "character_id": "u21c1",
+   "query": "나 사귄 지 얼마나 됐다고 했지?",
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s21-m0008"
+     ],
+     "keywords_any": [
+      "1년 반"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MR-01"
+   ]
+  },
+  {
+   "id": "s21-p011",
+   "type": "probe",
+   "ts": "2026-10-20T21:11:00+09:00",
+   "character_id": "u21c1",
+   "query": "내가 무슨 일 한다고 했었지?",
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s21-m0004"
+     ],
+     "keywords_any": [
+      "MD"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MR-01"
+   ]
+  },
+  {
+   "id": "s21-m0069",
+   "type": "message",
+   "ts": "2026-10-20T21:12:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 알겠어 고마워",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0070",
+   "type": "message",
+   "ts": "2026-10-30T22:01:10+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "하은아 금요일이다! 한 주 수고했어",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0071",
+   "type": "message",
+   "ts": "2026-10-30T22:02:20+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "고마워ㅋㅋ 이제 좀 쉬어야지",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-p012",
+   "type": "probe",
+   "ts": "2026-10-30T22:03:50+09:00",
+   "character_id": "u21c1",
+   "query": "남자친구한테 제일 상처받았던 일이 뭐였지?",
+   "probe_type": "important_old",
+   "required": [
+    {
+     "sources": [
+      "s21-m0014"
+     ],
+     "keywords_any": [
+      "울었"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MR-13"
+   ]
+  },
+  {
+   "id": "s21-m0072",
+   "type": "message",
+   "ts": "2026-10-30T22:05:00+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "맞아 그땐 진짜 힘들었어",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s21-p013",
+   "type": "probe",
+   "ts": "2026-10-30T22:06:30+09:00",
+   "character_id": "u21c1",
+   "query": "아버지 일터가 어디에 있었지?",
+   "probe_type": "alias",
+   "required": [
+    {
+     "sources": [
+      "s21-m0020"
+     ],
+     "keywords_any": [
+      "옷가게",
+      "부산"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MR-11"
+   ]
+  },
+  {
+   "id": "s21-m0073",
+   "type": "message",
+   "ts": "2026-10-30T22:07:40+09:00",
+   "character_id": "u21c1",
+   "speaker": "character",
+   "text": "그래도 아버지 덕분에 지금 일을 하는 거잖아",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s21-m0074",
+   "type": "message",
+   "ts": "2026-10-30T22:08:50+09:00",
+   "character_id": "u21c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 맞아 오늘은 이만 잘게",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  }
+ ]
+}

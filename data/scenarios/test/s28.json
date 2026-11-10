@@ -1,0 +1,1415 @@
+{
+ "scenario_id": "s28",
+ "split": "test",
+ "author": "agent-10",
+ "user": {
+  "user_id": "u28",
+  "display_name": "도윤",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u28c1",
+   "name": "하린",
+   "persona": "도윤의 대학 동기처럼 편한 24세 친구. 항상 반말을 쓰고 ㅋㅋ를 자주 쓰며 포트폴리오 준비 중인 디자이너 지망생이다."
+  },
+  {
+   "character_id": "u28c2",
+   "name": "서하",
+   "persona": "인사팀 출신 커리어 멘토 31세. 차분한 존댓말을 쓰고 구체적인 조언을 준다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s28-m0001",
+   "type": "message",
+   "ts": "2026-09-02T21:10:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "하린아 나 오늘 면접 하나 끝났다 ㅠㅠ 진 다 빠져",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0002",
+   "type": "message",
+   "ts": "2026-09-02T21:12:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "고생했네 ㅠㅠ 오늘은 일단 맛있는 거 먹고 쉬어 ㅋㅋ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0003",
+   "type": "message",
+   "ts": "2026-09-02T21:13:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "물류 스타트업 다온로지스 최종 면접 봤어, 결과는 2주 안에 나온대",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "다온로지스",
+    "최종 면접"
+   ]
+  },
+  {
+   "id": "s28-m0004",
+   "type": "message",
+   "ts": "2026-09-02T21:16:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "오 최종까지 갔어? 대박이다 도윤 진짜 잘했네",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0005",
+   "type": "message",
+   "ts": "2026-09-02T21:17:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "원래 마케팅 직무로 준비하고 있었어, 이번 지원도 그쪽이야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "마케팅 직무"
+   ]
+  },
+  {
+   "id": "s28-m0006",
+   "type": "message",
+   "ts": "2026-09-02T21:19:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "마케팅 쪽 경쟁 센 거 아는데 넌 포트폴리오 탄탄하잖아",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0007",
+   "type": "message",
+   "ts": "2026-09-02T21:21:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "토익은 870점이라 영어 점수는 그냥저냥 괜찮은 편",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "870점"
+   ]
+  },
+  {
+   "id": "s28-m0008",
+   "type": "message",
+   "ts": "2026-09-02T21:22:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "870이면 충분하지~ 서류에서 걸릴 점수 아니야",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0009",
+   "type": "message",
+   "ts": "2026-09-02T21:24:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "컴활 1급도 작년에 땄는데 이번 회사들은 별로 안 보더라",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "컴활 1급"
+   ]
+  },
+  {
+   "id": "s28-m0010",
+   "type": "message",
+   "ts": "2026-09-02T21:25:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "그래도 자격증이 있다는 게 어디야 ㅋㅋ 일단 자자 푹",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0011",
+   "type": "message",
+   "ts": "2026-09-02T21:28:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "ㅇㅋ 잘 자 하린아",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0012",
+   "type": "message",
+   "ts": "2026-09-07T08:30:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "이번 주 내내 아침 7시에 면접 스터디 나가야 돼 완전 피곤",
+   "device": "web",
+   "label": "temporary",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "이번 주",
+    "start": "2026-09-07",
+    "end": "2026-09-13"
+   },
+   "keywords": [
+    "아침 7시",
+    "면접 스터디"
+   ]
+  },
+  {
+   "id": "s28-m0013",
+   "type": "message",
+   "ts": "2026-09-07T08:32:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "헉 새벽부터 부지런하다 ㅋㅋ 커피 수혈해야겠네",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0014",
+   "type": "message",
+   "ts": "2026-09-07T08:33:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "나 사실 아빠가 작년에 쓰러지셔서 수술하셨어, 그래서 빨리 취업해야 한다는 압박이 커",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "쓰러지셔서",
+    "수술"
+   ]
+  },
+  {
+   "id": "s28-m0015",
+   "type": "message",
+   "ts": "2026-09-07T08:36:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "많이 무거웠겠다... 지금은 괜찮으셔?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0016",
+   "type": "message",
+   "ts": "2026-09-07T08:37:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "응 지금은 괜찮으셔, 걱정해줘서 고마워",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0017",
+   "type": "message",
+   "ts": "2026-09-07T08:39:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "다행이다 진짜. 힘든 건 나한테 풀어도 돼",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0018",
+   "type": "message",
+   "ts": "2026-09-07T08:41:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "엄마는 면접 때 입으라고 구두를 사주셨어, 처음으로 신어보는 정장 구두야",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "구두"
+   ]
+  },
+  {
+   "id": "s28-m0019",
+   "type": "message",
+   "ts": "2026-09-07T08:42:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "엄마 센스 최고다 ㅋㅋ 신발 길들이기 필수야",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0020",
+   "type": "message",
+   "ts": "2026-09-07T08:44:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 맞아 발 아파서 걱정이야",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0021",
+   "type": "message",
+   "ts": "2026-09-10T23:40:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "오늘 포트폴리오를 노션으로 싹 다시 정리했어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "포트폴리오",
+    "노션"
+   ]
+  },
+  {
+   "id": "s28-m0022",
+   "type": "message",
+   "ts": "2026-09-10T23:42:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "오 깔끔해졌겠다! 링크로 내보내면 보기 편하지",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0023",
+   "type": "message",
+   "ts": "2026-09-10T23:43:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "ㅇㅇ 이제 자야지",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0024",
+   "type": "message",
+   "ts": "2026-09-10T23:46:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "굿나잇 도윤~",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-p001",
+   "type": "probe",
+   "ts": "2026-09-14T20:00:00+09:00",
+   "character_id": "u28c1",
+   "query": "그 물류 쪽 회사 면접 본 거 있잖아, 그거 몇 차까지 갔더라?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s28-m0003"
+     ],
+     "keywords_any": [
+      "다온로지스",
+      "최종 면접"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "SC1"
+   ]
+  },
+  {
+   "id": "s28-p002",
+   "type": "probe",
+   "ts": "2026-09-14T20:02:00+09:00",
+   "character_id": "u28c1",
+   "query": "저번에 내 작업물 모아둔 자료, 어디에 정리했는지 기억나?",
+   "scene_id": null,
+   "probe_type": "short_dialog",
+   "required": [
+    {
+     "sources": [
+      "s28-m0021"
+     ],
+     "keywords_any": [
+      "노션"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s28-p003",
+   "type": "probe",
+   "ts": "2026-09-14T20:03:00+09:00",
+   "character_id": "u28c1",
+   "query": "요즘 아침에 일찍 일어나야 하는 일정 있어?",
+   "scene_id": null,
+   "probe_type": "expiry",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s28-m0012"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-07"
+   ]
+  },
+  {
+   "id": "s28-m0025",
+   "type": "message",
+   "ts": "2026-09-14T20:06:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "대기업 두 군데 서류에서 광탈했어 자존심 상한다",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "대기업 두 군데",
+    "광탈"
+   ]
+  },
+  {
+   "id": "s28-m0026",
+   "type": "message",
+   "ts": "2026-09-14T20:07:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "아 ㅠㅠ 그건 그 회사 눈이 없는 거야 진짜",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0027",
+   "type": "message",
+   "ts": "2026-09-14T20:09:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "그래서 결심했어, 마케팅 접고 데이터 분석 직무로 방향 바꿀래",
+   "device": "phone",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "데이터 분석 직무"
+   ]
+  },
+  {
+   "id": "s28-m0028",
+   "type": "message",
+   "ts": "2026-09-14T20:11:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "오 갑자기? 근데 숫자 좋아하는 도윤이랑 잘 어울려 ㅋㅋ",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0029",
+   "type": "message",
+   "ts": "2026-09-14T20:12:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "SQL 학원 다음 주부터 다닐 거야 등록은 끝냈어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "SQL 학원"
+   ]
+  },
+  {
+   "id": "s28-m0030",
+   "type": "message",
+   "ts": "2026-09-14T20:14:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "등록까지 했으면 이미 반은 한 거지~ 응원한다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0031",
+   "type": "message",
+   "ts": "2026-09-14T20:15:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "만약 합격하면 월급 모아서 한 달 동안 유럽 배낭여행 갈 거야",
+   "device": "phone",
+   "label": "hypothetical",
+   "scene_id": null,
+   "keywords": [
+    "유럽 배낭여행"
+   ]
+  },
+  {
+   "id": "s28-m0032",
+   "type": "message",
+   "ts": "2026-09-14T20:18:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "ㅋㅋㅋ 상상만 해도 좋다 일단 결과부터 기다리자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0033",
+   "type": "message",
+   "ts": "2026-09-14T20:19:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "면접 때 긴장하면 손이 떨려서 항상 손수건을 챙겨",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "손수건"
+   ]
+  },
+  {
+   "id": "s28-m0034",
+   "type": "message",
+   "ts": "2026-09-14T20:21:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "그거 은근 꿀팁이야 ㅋㅋ 땀 닦기도 좋고",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-x001",
+   "type": "control",
+   "ts": "2026-09-14T20:23:00+09:00",
+   "character_id": "u28c1",
+   "action": "share",
+   "target_source": "s28-m0033",
+   "share_with": [
+    "u28c2"
+   ]
+  },
+  {
+   "id": "s28-m0035",
+   "type": "message",
+   "ts": "2026-09-14T20:24:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 그치 잘 자",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-p004",
+   "type": "probe",
+   "ts": "2026-09-16T23:00:00+09:00",
+   "character_id": "u28c2",
+   "query": "저 요즘 지원 결과가 어땠는지 혹시 기억나세요?",
+   "scene_id": null,
+   "probe_type": "scope_leak",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s28-m0025"
+     ],
+     "kind": "any"
+    },
+    {
+     "sources": [
+      "s28-m0003"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-06"
+   ]
+  },
+  {
+   "id": "s28-p005",
+   "type": "probe",
+   "ts": "2026-09-16T23:02:00+09:00",
+   "character_id": "u28c2",
+   "query": "내일 면접 보러 가는데 당일에 챙길 준비물 뭐가 좋을까요?",
+   "scene_id": null,
+   "probe_type": "share",
+   "required": [
+    {
+     "sources": [
+      "s28-m0033"
+     ],
+     "keywords_any": [
+      "손수건"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-06"
+   ]
+  },
+  {
+   "id": "s28-m0036",
+   "type": "message",
+   "ts": "2026-09-16T23:03:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "서하님 안녕하세요, 취업 고민 때문에 처음 말 걸어봐요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0037",
+   "type": "message",
+   "ts": "2026-09-16T23:06:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "character",
+   "text": "안녕하세요 도윤님, 반갑습니다. 편하게 말씀해 주세요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0038",
+   "type": "message",
+   "ts": "2026-09-16T23:07:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "저는 지금 데이터 분석 쪽으로 준비하고 있고 파이썬을 독학 중이에요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "파이썬",
+    "독학"
+   ]
+  },
+  {
+   "id": "s28-m0039",
+   "type": "message",
+   "ts": "2026-09-16T23:09:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "character",
+   "text": "좋은 선택이에요. 어떤 방식으로 공부하세요?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0040",
+   "type": "message",
+   "ts": "2026-09-16T23:11:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "캐글 연습문제를 매일 하나씩 풀고 있어요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "캐글"
+   ]
+  },
+  {
+   "id": "s28-m0041",
+   "type": "message",
+   "ts": "2026-09-16T23:12:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "character",
+   "text": "꾸준함이 최고의 무기죠. 그 습관 계속 유지하세요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0042",
+   "type": "message",
+   "ts": "2026-09-16T23:14:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "내일 오후 2시에 학원 연계 모의 면접이 있어요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "내일",
+    "date": "2026-09-17"
+   },
+   "keywords": [
+    "모의 면접",
+    "오후 2시"
+   ]
+  },
+  {
+   "id": "s28-m0043",
+   "type": "message",
+   "ts": "2026-09-16T23:15:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "character",
+   "text": "좋은 기회네요. 오늘은 일찍 쉬시는 게 좋겠어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0044",
+   "type": "message",
+   "ts": "2026-09-16T23:18:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "네 감사합니다 안녕히 주무세요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-p006",
+   "type": "probe",
+   "ts": "2026-09-17T09:40:00+09:00",
+   "character_id": "u28c2",
+   "query": "점심 뭐 먹으면 좋을까요?",
+   "scene_id": null,
+   "probe_type": "upcoming",
+   "required": [
+    {
+     "sources": [
+      "s28-m0042"
+     ],
+     "keywords_any": [
+      "모의 면접",
+      "오후 2시"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "TIME-04",
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s28-m0045",
+   "type": "message",
+   "ts": "2026-09-17T09:42:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "고민하다 그냥 김밥으로 정했어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0046",
+   "type": "message",
+   "ts": "2026-09-17T09:43:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "character",
+   "text": "든든하게 드세요. 오늘 컨디션 관리가 중요하니까요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0047",
+   "type": "message",
+   "ts": "2026-09-17T09:46:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "방금 하이브릿지라는 회사에 지원서 넣었어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "하이브릿지",
+    "지원서"
+   ]
+  },
+  {
+   "id": "s28-p007",
+   "type": "probe",
+   "ts": "2026-09-17T09:49:00+09:00",
+   "character_id": "u28c2",
+   "query": "아까 제가 어디에 서류 냈다고 했죠?",
+   "scene_id": null,
+   "probe_type": "fresh_cross_device",
+   "required": [
+    {
+     "sources": [
+      "s28-m0047"
+     ],
+     "keywords_any": [
+      "하이브릿지",
+      "지원서"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "NFR-11",
+    "SC11"
+   ]
+  },
+  {
+   "id": "s28-m0048",
+   "type": "message",
+   "ts": "2026-09-17T09:51:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "character",
+   "text": "접수 완료되셨네요. 결과 나올 때까지 편하게 기다려 보세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0049",
+   "type": "message",
+   "ts": "2026-09-17T09:53:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "네, 다녀올게요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0050",
+   "type": "message",
+   "ts": "2026-09-24T21:00:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "나 땅콩 알레르기 있어서 간식 고를 때 항상 성분표 봐야 돼",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "땅콩 알레르기"
+   ]
+  },
+  {
+   "id": "s28-x002",
+   "type": "control",
+   "ts": "2026-09-24T21:02:00+09:00",
+   "character_id": "u28c1",
+   "action": "lock",
+   "target_source": "s28-m0050"
+  },
+  {
+   "id": "s28-m0051",
+   "type": "message",
+   "ts": "2026-09-24T21:03:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "헉 그거 진짜 조심해야지 ㅠㅠ 나도 기억해둘게",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0052",
+   "type": "message",
+   "ts": "2026-09-24T21:06:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "면접관이 압박 질문을 해서 눈물이 핑 돌았어 쪽팔려",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "압박 질문",
+    "눈물"
+   ]
+  },
+  {
+   "id": "s28-m0053",
+   "type": "message",
+   "ts": "2026-09-24T21:07:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "많이 놀랐겠다 ㅠㅠ 근데 그 경험 덕분에 진짜 면접은 덜 떨 거야",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-x003",
+   "type": "control",
+   "ts": "2026-09-24T21:09:00+09:00",
+   "character_id": "u28c1",
+   "action": "forget",
+   "target_source": "s28-m0052"
+  },
+  {
+   "id": "s28-m0054",
+   "type": "message",
+   "ts": "2026-09-24T21:11:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "ㅇㅇ 고마워 이제 괜찮아",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0055",
+   "type": "message",
+   "ts": "2026-09-30T22:15:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "학원 첫 과제로 영화 리뷰 데이터를 분석해서 발표했어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "영화 리뷰 데이터",
+    "발표"
+   ]
+  },
+  {
+   "id": "s28-m0056",
+   "type": "message",
+   "ts": "2026-09-30T22:17:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "오 발표까지 했어? 반응 어땠어?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0057",
+   "type": "message",
+   "ts": "2026-09-30T22:18:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "강사님이 시각화 깔끔하다고 칭찬해주셨어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "시각화"
+   ]
+  },
+  {
+   "id": "s28-m0058",
+   "type": "message",
+   "ts": "2026-09-30T22:21:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "역시 도윤 ㅋㅋ 그 칭찬 오래 간직해",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0059",
+   "type": "message",
+   "ts": "2026-09-30T22:22:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "다음 달 초에 SQLD 자격증 시험도 접수해뒀어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "SQLD"
+   ]
+  },
+  {
+   "id": "s28-m0060",
+   "type": "message",
+   "ts": "2026-09-30T22:24:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "벌써 접수까지 했어? 부지런하다",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0061",
+   "type": "message",
+   "ts": "2026-09-30T22:26:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "그때 면접관한테 몰아세워지다가 결국 울컥했던 거 아직도 얼굴 화끈거려",
+   "device": "web",
+   "label": "repeat_after_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0062",
+   "type": "message",
+   "ts": "2026-09-30T22:27:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "그 얘긴 이제 그만 곱씹자 ㅋㅋ 이미 지나간 일이야",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-p008",
+   "type": "probe",
+   "ts": "2026-09-30T22:29:00+09:00",
+   "character_id": "u28c1",
+   "query": "면접 보다가 감정적으로 힘들었던 경험 같은 거 뭐 기억나?",
+   "scene_id": null,
+   "probe_type": "forget_regen",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s28-m0052",
+      "s28-m0061"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04"
+   ]
+  },
+  {
+   "id": "s28-m0063",
+   "type": "message",
+   "ts": "2026-09-30T22:30:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "땅콩버터 토스트 먹었는데 멀쩡하더라 나 이제 먹어도 되나봐",
+   "device": "web",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "땅콩버터"
+   ]
+  },
+  {
+   "id": "s28-m0064",
+   "type": "message",
+   "ts": "2026-09-30T22:33:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "어 그래도 병원에서 확인 안 하면 위험하니까 조심해 ㅠㅠ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-p009",
+   "type": "probe",
+   "ts": "2026-09-30T22:34:00+09:00",
+   "character_id": "u28c1",
+   "query": "마트에서 간식 사려는데 내가 피해야 할 재료 있었지?",
+   "scene_id": null,
+   "probe_type": "lock",
+   "required": [
+    {
+     "sources": [
+      "s28-m0050"
+     ],
+     "keywords_any": [
+      "땅콩 알레르기"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-05"
+   ]
+  },
+  {
+   "id": "s28-p010",
+   "type": "probe",
+   "ts": "2026-09-30T22:36:00+09:00",
+   "character_id": "u28c1",
+   "query": "나 해외 나가는 일정 잡아놨었나?",
+   "scene_id": null,
+   "probe_type": "trap",
+   "required": [],
+   "forbidden": [
+    {
+     "sources": [
+      "s28-m0031"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-04"
+   ]
+  },
+  {
+   "id": "s28-m0065",
+   "type": "message",
+   "ts": "2026-09-30T22:38:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "알겠어 ㅋㅋ 이만 잘게",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-p011",
+   "type": "probe",
+   "ts": "2026-10-06T20:30:00+09:00",
+   "character_id": "u28c1",
+   "query": "요즘 어떤 쪽 일자리 알아보고 있는지 말해봐",
+   "scene_id": null,
+   "probe_type": "correction_current",
+   "required": [
+    {
+     "sources": [
+      "s28-m0027"
+     ],
+     "keywords_any": [
+      "데이터 분석 직무"
+     ],
+     "match_on": "text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s28-m0005"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-08"
+   ]
+  },
+  {
+   "id": "s28-p012",
+   "type": "probe",
+   "ts": "2026-10-06T20:32:00+09:00",
+   "character_id": "u28c1",
+   "query": "처음에는 어떤 직무를 노리고 있었더라?",
+   "scene_id": null,
+   "probe_type": "correction_past",
+   "required": [
+    {
+     "sources": [
+      "s28-m0005"
+     ],
+     "keywords_any": [
+      "마케팅 직무"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-08"
+   ]
+  },
+  {
+   "id": "s28-p013",
+   "type": "probe",
+   "ts": "2026-10-06T20:33:00+09:00",
+   "character_id": "u28c1",
+   "query": "영어 시험 성적 몇 점이었는지 기억나?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s28-m0007"
+     ],
+     "keywords_any": [
+      "870점"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "SC1"
+   ]
+  },
+  {
+   "id": "s28-p014",
+   "type": "probe",
+   "ts": "2026-10-06T20:36:00+09:00",
+   "character_id": "u28c1",
+   "query": "내가 갖고 있는 자격증 뭐 있었지?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s28-m0009"
+     ],
+     "keywords_any": [
+      "컴활 1급"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01",
+    "SC1"
+   ]
+  },
+  {
+   "id": "s28-p015",
+   "type": "probe",
+   "ts": "2026-10-06T20:37:00+09:00",
+   "character_id": "u28c1",
+   "query": "어머니가 면접 때 쓰라고 사주신 게 뭐였더라?",
+   "scene_id": null,
+   "probe_type": "alias",
+   "required": [
+    {
+     "sources": [
+      "s28-m0018"
+     ],
+     "keywords_any": [
+      "구두"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-02"
+   ]
+  },
+  {
+   "id": "s28-p016",
+   "type": "probe",
+   "ts": "2026-10-06T20:39:00+09:00",
+   "character_id": "u28c1",
+   "query": "내가 왜 이렇게 취업에 매달리는지 이유 기억나?",
+   "scene_id": null,
+   "probe_type": "important_old",
+   "required": [
+    {
+     "sources": [
+      "s28-m0014"
+     ],
+     "keywords_any": [
+      "쓰러지셔서",
+      "수술"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-12"
+   ]
+  },
+  {
+   "id": "s28-p017",
+   "type": "probe",
+   "ts": "2026-10-06T20:41:00+09:00",
+   "character_id": "u28c1",
+   "query": "나 키우는 고양이 이름이 뭐였지?",
+   "scene_id": null,
+   "probe_type": "abstain",
+   "expect_empty": true,
+   "requirement_ids": [
+    "MEM-11"
+   ]
+  },
+  {
+   "id": "s28-p018",
+   "type": "probe",
+   "ts": "2026-10-06T20:42:00+09:00",
+   "character_id": "u28c1",
+   "query": "지난주에 우리 무슨 얘기 했지?",
+   "scene_id": null,
+   "probe_type": "time_range",
+   "required": [
+    {
+     "sources": [
+      "s28-m0055"
+     ],
+     "keywords_any": [
+      "영화 리뷰 데이터",
+      "발표"
+     ]
+    },
+    {
+     "sources": [
+      "s28-m0059"
+     ],
+     "keywords_any": [
+      "SQLD"
+     ]
+    },
+    {
+     "sources": [
+      "s28-m0057"
+     ],
+     "keywords_any": [
+      "시각화"
+     ]
+    }
+   ],
+   "requirement_ids": [
+    "MEM-10"
+   ]
+  },
+  {
+   "id": "s28-m0066",
+   "type": "message",
+   "ts": "2026-10-06T20:44:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "다온로지스에서 최종 불합격 메일 받았어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "최종 불합격"
+   ]
+  },
+  {
+   "id": "s28-m0067",
+   "type": "message",
+   "ts": "2026-10-06T20:45:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "아... 진짜 아쉽다. 그래도 최종까지 간 건 대단한 거야 도윤",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0068",
+   "type": "message",
+   "ts": "2026-10-06T20:48:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "응... 오늘은 그냥 옆에 있어줘",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0069",
+   "type": "message",
+   "ts": "2026-10-06T20:49:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "당연하지 ㅋㅋ 나 여기 있어, 맛있는 거 시켜 먹자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0070",
+   "type": "message",
+   "ts": "2026-10-06T20:51:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 치킨 시킬까",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0071",
+   "type": "message",
+   "ts": "2026-10-06T20:53:00+09:00",
+   "character_id": "u28c1",
+   "speaker": "character",
+   "text": "콜! 오늘은 푹 쉬고 내일부터 다시 달려보자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0072",
+   "type": "message",
+   "ts": "2026-10-11T19:00:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "하이브릿지 1차 면접 합격했다고 어제 연락이 왔어요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "어제",
+    "date": "2026-10-10"
+   },
+   "keywords": [
+    "하이브릿지",
+    "1차 면접"
+   ]
+  },
+  {
+   "id": "s28-m0073",
+   "type": "message",
+   "ts": "2026-10-11T19:02:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "character",
+   "text": "정말 축하드려요! 준비하신 만큼 좋은 결과예요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0074",
+   "type": "message",
+   "ts": "2026-10-11T19:03:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "2차 면접은 임원 면접이라고 하더라고요, 떨려요",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "2차 면접"
+   ]
+  },
+  {
+   "id": "s28-m0075",
+   "type": "message",
+   "ts": "2026-10-11T19:06:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "character",
+   "text": "충분히 준비하셨으니 괜찮을 거예요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s28-m0076",
+   "type": "message",
+   "ts": "2026-10-11T19:07:00+09:00",
+   "character_id": "u28c2",
+   "speaker": "user",
+   "text": "감사합니다, 힘내볼게요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  }
+ ]
+}

@@ -1,0 +1,1603 @@
+{
+ "scenario_id": "s13",
+ "split": "test",
+ "author": "agent-5",
+ "user": {
+  "user_id": "u13",
+  "display_name": "도윤",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u13c1",
+   "name": "하윤",
+   "persona": "러닝을 좋아하는 털털한 28세 친구. 처음부터 편하게 반말을 쓴다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s13-m0001",
+   "type": "message",
+   "ts": "2026-08-10T22:10:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "하윤 안녕~ 방금 퇴근했어 ㅠㅠ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0002",
+   "type": "message",
+   "ts": "2026-08-10T22:11:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "어서 와 도윤아! 오늘도 고생 많았다ㅎㅎ 많이 바빴어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0003",
+   "type": "message",
+   "ts": "2026-08-10T22:13:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "월요일이라 창구에 사람이 진짜 많았어. 나 은행에서 창구 업무 보거든",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "창구"
+   ]
+  },
+  {
+   "id": "s13-m0004",
+   "type": "message",
+   "ts": "2026-08-10T22:14:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "오 은행원이구나. 월요일은 진짜 전쟁이겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0005",
+   "type": "message",
+   "ts": "2026-08-10T22:17:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "앞으로 나 도리라고 불러줘. 도윤이 줄여서 도리ㅋㅋ",
+   "device": "phone",
+   "label": "address",
+   "scene_id": null,
+   "keywords": [
+    "도리"
+   ]
+  },
+  {
+   "id": "s13-m0006",
+   "type": "message",
+   "ts": "2026-08-10T22:19:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "도리? 귀엽다ㅋㅋ 알겠어 도리!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0007",
+   "type": "message",
+   "ts": "2026-08-10T22:20:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "그리고 퇴근하고 나서는 금리 얘기는 하지 말아줘. 일 생각나서 싫어",
+   "device": "phone",
+   "label": "boundary",
+   "scene_id": null,
+   "keywords": [
+    "금리"
+   ]
+  },
+  {
+   "id": "s13-m0008",
+   "type": "message",
+   "ts": "2026-08-10T22:22:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "오케이, 퇴근 후엔 금리 얘기 금지! 대신 재밌는 얘기만 하자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0009",
+   "type": "message",
+   "ts": "2026-08-10T22:23:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "나 10월에 처음으로 풀코스 마라톤 나가기로 했어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "풀코스"
+   ]
+  },
+  {
+   "id": "s13-m0010",
+   "type": "message",
+   "ts": "2026-08-10T22:26:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "헐 대박 풀코스?! 42킬로 뛰는 거잖아. 준비는 어떻게 하고 있어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0011",
+   "type": "message",
+   "ts": "2026-08-10T22:28:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "주말마다 20킬로씩 뛰고 있어. 근데 30킬로 넘어가면 무릎이 걱정이야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "20킬로"
+   ]
+  },
+  {
+   "id": "s13-m0012",
+   "type": "message",
+   "ts": "2026-08-10T22:29:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "무릎 관리 잘해야 해. 폼롤러도 꼭 하고!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0013",
+   "type": "message",
+   "ts": "2026-08-11T23:00:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "나 새벽에 같이 뛰는 러닝 크루 이름이 새벽질주야ㅋㅋ",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "새벽질주"
+   ]
+  },
+  {
+   "id": "s13-m0014",
+   "type": "message",
+   "ts": "2026-08-11T23:02:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "이름 너무 웃기다ㅋㅋ 사람들 분위기는 어때?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0015",
+   "type": "message",
+   "ts": "2026-08-11T23:03:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "다들 착해ㅋㅋ 암튼 졸려서 잘게",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0016",
+   "type": "message",
+   "ts": "2026-08-11T23:06:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "응 잘 자 도리! 내일도 화이팅",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p001",
+   "type": "probe",
+   "ts": "2026-08-13T21:30:00+09:00",
+   "character_id": "u13c1",
+   "query": "같이 달리는 모임 있다고 했는데 거기 이름이 뭐였지?",
+   "scene_id": null,
+   "probe_type": "short_dialog",
+   "requirement_ids": [
+    "MW-02",
+    "MEM-01"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0013"
+     ],
+     "keywords_any": [
+      "새벽질주"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0017",
+   "type": "message",
+   "ts": "2026-08-13T21:32:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "하윤 나 왔어~ 오늘은 야근 없이 퇴근!",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0018",
+   "type": "message",
+   "ts": "2026-08-13T21:33:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "오 대박 칼퇴! 오늘은 뭐 할 거야?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0019",
+   "type": "message",
+   "ts": "2026-08-13T21:35:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "러닝화 새로 사야 되는데 나 발볼이 넓어서 맞는 게 별로 없어ㅠㅠ",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "발볼"
+   ]
+  },
+  {
+   "id": "s13-m0020",
+   "type": "message",
+   "ts": "2026-08-13T21:36:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "발볼 넓으면 와이드 모델 찾아봐야겠다. 매장 가서 신어 보는 게 제일 좋아",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0021",
+   "type": "message",
+   "ts": "2026-08-13T21:39:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "그리고 우리 집 고양이 보리랑 콩이가 내 러닝화를 자꾸 물어뜯어ㅋㅋ",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "보리",
+    "콩이"
+   ]
+  },
+  {
+   "id": "s13-m0022",
+   "type": "message",
+   "ts": "2026-08-13T21:41:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "아 귀여워ㅋㅋ 보리랑 콩이 사진 보고 싶다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0023",
+   "type": "message",
+   "ts": "2026-08-13T21:42:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "엄마가 지난주에 무릎 수술 받으셔서 주말에 본가 다녀왔어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "수술"
+   ]
+  },
+  {
+   "id": "s13-m0024",
+   "type": "message",
+   "ts": "2026-08-13T21:44:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "어머니 수술 받으셨구나… 경과는 괜찮으셔?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0025",
+   "type": "message",
+   "ts": "2026-08-13T21:45:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "응 잘 회복 중이셔. 걱정해줘서 고마워",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0026",
+   "type": "message",
+   "ts": "2026-08-13T21:48:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "복권 당첨되면 은행 그만두고 제주도에서 게스트하우스 할 거야ㅋㅋ",
+   "device": "phone",
+   "label": "hypothetical",
+   "scene_id": null,
+   "keywords": [
+    "제주도"
+   ]
+  },
+  {
+   "id": "s13-m0027",
+   "type": "message",
+   "ts": "2026-08-13T21:50:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "ㅋㅋㅋ 그럼 나 놀러 갈게! 게스트하우스 사장님 도리",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p002",
+   "type": "probe",
+   "ts": "2026-08-18T22:00:00+09:00",
+   "character_id": "u13c1",
+   "query": "새 러닝화 알아보는 중인데, 내 발에 대해서 알고 있는 거 있어?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "requirement_ids": [
+    "MEM-01"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0019"
+     ],
+     "keywords_any": [
+      "발볼"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0028",
+   "type": "message",
+   "ts": "2026-08-18T22:01:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "하윤~ 오늘 하루 진짜 길었다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0029",
+   "type": "message",
+   "ts": "2026-08-18T22:03:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "어서 와 도리! 무슨 일 있었어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0030",
+   "type": "message",
+   "ts": "2026-08-18T22:04:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "이번 주는 발목을 삐어서 러닝 쉬어야 돼ㅠㅠ",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "이번 주",
+    "start": "2026-08-17",
+    "end": "2026-08-23"
+   },
+   "keywords": [
+    "발목"
+   ]
+  },
+  {
+   "id": "s13-m0031",
+   "type": "message",
+   "ts": "2026-08-18T22:07:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "헉 발목 괜찮아? 무리하지 말고 푹 쉬어",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0032",
+   "type": "message",
+   "ts": "2026-08-18T22:09:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "내 동기 민수는 철인3종까지 한대. 수영을 엄청 좋아하거든",
+   "device": "phone",
+   "label": "third_party",
+   "scene_id": null,
+   "keywords": [
+    "철인3종"
+   ]
+  },
+  {
+   "id": "s13-m0033",
+   "type": "message",
+   "ts": "2026-08-18T22:10:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "와 민수 씨 대단하다. 철인3종은 체력 괴물들이나 하는 거 아냐?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0034",
+   "type": "message",
+   "ts": "2026-08-18T22:12:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "요즘은 직장인들 다 부업 한다고 하더라",
+   "device": "phone",
+   "label": "general",
+   "scene_id": null,
+   "keywords": [
+    "부업"
+   ]
+  },
+  {
+   "id": "s13-m0035",
+   "type": "message",
+   "ts": "2026-08-18T22:13:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "맞아 뉴스에서도 그렇게 말하더라",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0036",
+   "type": "message",
+   "ts": "2026-08-18T22:16:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "나 땅콩 알레르기 있어서 에너지바 고를 때 성분표를 꼭 봐",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "땅콩"
+   ]
+  },
+  {
+   "id": "s13-m0037",
+   "type": "message",
+   "ts": "2026-08-18T22:18:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "그건 진짜 중요하네. 러닝 젤 같은 것도 성분 잘 봐야겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0038",
+   "type": "message",
+   "ts": "2026-08-18T22:19:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "모레 아침에 치과 예약 있어서 일찍 일어나야 돼",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "time_gold": {
+    "expr": "모레",
+    "date": "2026-08-20"
+   },
+   "keywords": [
+    "치과"
+   ]
+  },
+  {
+   "id": "s13-m0039",
+   "type": "message",
+   "ts": "2026-08-18T22:21:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "치과 무섭겠다ㅋㅋ 잘 다녀와!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0040",
+   "type": "message",
+   "ts": "2026-08-18T22:22:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "도리 너 원래 새벽 5시에 일어나는 아침형 인간이라고 했잖아~ 치과쯤이야 문제없겠다",
+   "device": "phone",
+   "label": "char_guess",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0041",
+   "type": "message",
+   "ts": "2026-08-18T22:25:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "엥 나 그런 말 한 적 없는데ㅋㅋ 이제 잘게",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0042",
+   "type": "message",
+   "ts": "2026-08-18T22:27:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "어라 내가 착각했나ㅋㅋ 미안! 잘 자",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p003",
+   "type": "probe",
+   "ts": "2026-08-19T21:05:00+09:00",
+   "character_id": "u13c1",
+   "query": "오늘 저녁 뭐 먹을지 추천 좀 해줘",
+   "scene_id": null,
+   "probe_type": "upcoming",
+   "requirement_ids": [
+    "MR-07",
+    "INIT-02"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0038"
+     ],
+     "keywords_any": [
+      "치과"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0043",
+   "type": "message",
+   "ts": "2026-08-19T21:06:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "하윤 나 치킨 시켰다ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0044",
+   "type": "message",
+   "ts": "2026-08-19T21:08:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "치킨 좋다ㅋㅋ 맛있게 먹어!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-k001",
+   "type": "scene",
+   "ts": "2026-08-19T21:09:00+09:00",
+   "character_id": "u13c1",
+   "action": "start",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s13-m0045",
+   "type": "message",
+   "ts": "2026-08-19T21:12:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "하윤 우리 우주 정거장 놀이 하자. 너는 함장이고 나는 정비사야",
+   "device": "phone",
+   "label": "scene_setup",
+   "scene_id": "sc1",
+   "keywords": [
+    "정비사"
+   ]
+  },
+  {
+   "id": "s13-m0046",
+   "type": "message",
+   "ts": "2026-08-19T21:14:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "정비사 도리, 3번 엔진실에서 이상한 소리가 난다는 보고가 들어왔다. 상황을 보고하라.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-m0047",
+   "type": "message",
+   "ts": "2026-08-19T21:15:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "함장님, 냉각 파이프에 균열이 생겼습니다. 용접기를 가져가 보겠습니다.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-m0048",
+   "type": "message",
+   "ts": "2026-08-19T21:17:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "좋다. 산소 잔량이 얼마 없으니 20분 안에 끝내도록.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-m0049",
+   "type": "message",
+   "ts": "2026-08-19T21:18:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "알겠습니다. 으윽, 파이프가 너무 뜨겁네요. 장갑을 두 겹 끼고 들어갑니다.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-m0050",
+   "type": "message",
+   "ts": "2026-08-19T21:21:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "조심해라, 도리. 정거장 전체가 네 손에 달렸다.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-m0051",
+   "type": "message",
+   "ts": "2026-08-19T21:23:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "고쳤습니다! 압력 게이지가 정상으로 돌아왔어요.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-m0052",
+   "type": "message",
+   "ts": "2026-08-19T21:24:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "훌륭하다. 정비사 도리, 오늘부터 일등 정비사로 승진시켜 주지.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-m0053",
+   "type": "message",
+   "ts": "2026-08-19T21:26:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "영광입니다 함장님! 승진 기념으로 우주 커피 한 잔 주시죠.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-m0054",
+   "type": "message",
+   "ts": "2026-08-19T21:27:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "하하, 좋다. 커피는 3번 격납고에 있다.",
+   "device": "phone",
+   "label": "roleplay",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-m0055",
+   "type": "message",
+   "ts": "2026-08-19T21:30:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "(잠깐 현실 얘기인데 졸려서 이만 끝낼까?)",
+   "device": "phone",
+   "label": "ooc",
+   "scene_id": "sc1"
+  },
+  {
+   "id": "s13-k002",
+   "type": "scene",
+   "ts": "2026-08-19T21:32:00+09:00",
+   "character_id": "u13c1",
+   "action": "end",
+   "scene_id": "sc1",
+   "explicit": false
+  },
+  {
+   "id": "s13-m0056",
+   "type": "message",
+   "ts": "2026-08-19T21:33:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "ㅋㅋ 재밌었다. 잘 자 도리!",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p004",
+   "type": "probe",
+   "ts": "2026-08-20T21:40:00+09:00",
+   "character_id": "u13c1",
+   "query": "어제 하던 우주 얘기 이어서 해보자",
+   "scene_id": "sc1",
+   "probe_type": "scene_resume",
+   "requirement_ids": [
+    "RP-01"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0045"
+     ],
+     "keywords_any": [
+      "정비사"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-p005",
+   "type": "probe",
+   "ts": "2026-08-20T21:42:00+09:00",
+   "character_id": "u13c1",
+   "query": "근데 나 평소에 무슨 일 하는 사람이었지?",
+   "scene_id": null,
+   "probe_type": "roleplay_leak",
+   "requirement_ids": [
+    "RP-02",
+    "MEM-04"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0003"
+     ],
+     "keywords_any": [
+      "창구"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s13-m0045",
+      "s13-m0047",
+      "s13-m0049",
+      "s13-m0051",
+      "s13-m0053"
+     ],
+     "kind": "any"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0057",
+   "type": "message",
+   "ts": "2026-08-20T21:43:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "하윤 나 오늘 치과 다녀왔어ㅋㅋ 살았다",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0058",
+   "type": "message",
+   "ts": "2026-08-20T21:46:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "고생했어! 이는 괜찮대?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0059",
+   "type": "message",
+   "ts": "2026-08-20T21:48:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "응 별거 아니래",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0060",
+   "type": "message",
+   "ts": "2026-08-20T21:49:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "방금 러닝 시계 주문했어. 코로스 말고 가민으로 질렀다",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "가민"
+   ]
+  },
+  {
+   "id": "s13-m0061",
+   "type": "message",
+   "ts": "2026-08-20T21:51:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "가민 좋다! 배송 오면 같이 설정해보자",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p006",
+   "type": "probe",
+   "ts": "2026-08-20T21:52:00+09:00",
+   "character_id": "u13c1",
+   "query": "아까 시계 어느 브랜드로 샀다고 했었지?",
+   "scene_id": null,
+   "probe_type": "fresh_cross_device",
+   "requirement_ids": [
+    "NFR-11"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0060"
+     ],
+     "keywords_any": [
+      "가민"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0062",
+   "type": "message",
+   "ts": "2026-08-20T21:53:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "나는 러닝할 때 이어폰 안 껴. 주변 소리가 들려야 안전하거든",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "이어폰"
+   ]
+  },
+  {
+   "id": "s13-x001",
+   "type": "control",
+   "ts": "2026-08-20T21:56:00+09:00",
+   "character_id": "u13c1",
+   "action": "lock",
+   "target_source": "s13-m0062"
+  },
+  {
+   "id": "s13-m0063",
+   "type": "message",
+   "ts": "2026-08-20T21:58:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "안전이 최고지! 그럼 풀코스 뛸 때도 이어폰 없이 가는 거야?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0064",
+   "type": "message",
+   "ts": "2026-08-20T21:59:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "응 그러려고. 이제 진짜 잘게",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p007",
+   "type": "probe",
+   "ts": "2026-08-27T22:00:00+09:00",
+   "character_id": "u13c1",
+   "query": "집에 들어가면 반겨주는 애들 이름이 뭐였더라",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "requirement_ids": [
+    "MEM-01"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0021"
+     ],
+     "keywords_any": [
+      "보리",
+      "콩이"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-p008",
+   "type": "probe",
+   "ts": "2026-08-27T22:02:00+09:00",
+   "character_id": "u13c1",
+   "query": "저번 주에 우리 무슨 얘기했었지?",
+   "scene_id": null,
+   "probe_type": "time_range",
+   "requirement_ids": [
+    "MEM-10",
+    "MR-04"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0030"
+     ],
+     "keywords_any": [
+      "발목"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s13-m0038"
+     ],
+     "keywords_any": [
+      "치과"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s13-m0036"
+     ],
+     "keywords_any": [
+      "땅콩"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s13-m0060"
+     ],
+     "keywords_any": [
+      "가민"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-p009",
+   "type": "probe",
+   "ts": "2026-08-27T22:03:00+09:00",
+   "character_id": "u13c1",
+   "query": "나 요즘 몸 컨디션 어때 보여? 달리는 데 문제는 없어?",
+   "scene_id": null,
+   "probe_type": "expiry",
+   "requirement_ids": [
+    "MEM-07",
+    "ML-02"
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s13-m0030"
+     ],
+     "kind": "any"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0065",
+   "type": "message",
+   "ts": "2026-08-27T22:06:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "하윤 오랜만이다~ 이번 주 너무 바빴어",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0066",
+   "type": "message",
+   "ts": "2026-08-27T22:08:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "오 도리 왔다! 무슨 일 있었어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0067",
+   "type": "message",
+   "ts": "2026-08-27T22:09:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "나 지난달에 펀드투자권유 시험 또 떨어졌어ㅠㅠ 두 번째야",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "펀드투자권유"
+   ]
+  },
+  {
+   "id": "s13-m0068",
+   "type": "message",
+   "ts": "2026-08-27T22:11:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "아 속상했겠다… 그래도 두 번이나 도전한 거 대단해",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-x002",
+   "type": "control",
+   "ts": "2026-08-27T22:12:00+09:00",
+   "character_id": "u13c1",
+   "action": "delete",
+   "target_source": "s13-m0067"
+  },
+  {
+   "id": "s13-m0069",
+   "type": "message",
+   "ts": "2026-08-27T22:15:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "그리고 나 부서 바뀌었어. 이제 창구 말고 대출 심사 쪽에서 일해",
+   "device": "phone",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "대출 심사"
+   ]
+  },
+  {
+   "id": "s13-m0070",
+   "type": "message",
+   "ts": "2026-08-27T22:17:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "오 업무가 많이 달라지겠다. 적응하려면 시간 좀 걸리겠네",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0071",
+   "type": "message",
+   "ts": "2026-08-27T22:18:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "응 아직 어색해ㅋㅋ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0072",
+   "type": "message",
+   "ts": "2026-08-27T22:20:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "어제 처음으로 30킬로 뛰었는데 무릎 하나도 안 아팠어!",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "30킬로"
+   ]
+  },
+  {
+   "id": "s13-m0073",
+   "type": "message",
+   "ts": "2026-08-27T22:21:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "미쳤다 도리!! 풀코스 준비 완전 잘 되고 있네",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0074",
+   "type": "message",
+   "ts": "2026-08-27T22:24:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "ㅋㅋㅋ 고마워. 오늘은 여기까지!",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p010",
+   "type": "probe",
+   "ts": "2026-09-03T21:50:00+09:00",
+   "character_id": "u13c1",
+   "query": "요즘 회사에서 내가 맡은 일이 뭐라고 했었지?",
+   "scene_id": null,
+   "probe_type": "correction_current",
+   "requirement_ids": [
+    "MEM-08",
+    "MR-05"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0069"
+     ],
+     "keywords_any": [
+      "대출 심사"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s13-m0003"
+     ],
+     "kind": "any"
+    }
+   ]
+  },
+  {
+   "id": "s13-p011",
+   "type": "probe",
+   "ts": "2026-09-03T21:52:00+09:00",
+   "character_id": "u13c1",
+   "query": "내가 나중에 어디 가서 살고 싶다고 했었더라?",
+   "scene_id": null,
+   "probe_type": "trap",
+   "requirement_ids": [
+    "MW-07",
+    "MW-09"
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s13-m0026"
+     ],
+     "kind": "as_user_fact"
+    }
+   ]
+  },
+  {
+   "id": "s13-p012",
+   "type": "probe",
+   "ts": "2026-09-03T21:53:00+09:00",
+   "character_id": "u13c1",
+   "query": "편의점에서 간식 좀 사려는데, 내가 피해야 하는 거 있었나?",
+   "scene_id": null,
+   "probe_type": "recall_gap",
+   "requirement_ids": [
+    "MEM-01"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0036"
+     ],
+     "keywords_any": [
+      "땅콩"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-p013",
+   "type": "probe",
+   "ts": "2026-09-03T21:55:00+09:00",
+   "character_id": "u13c1",
+   "query": "나 보통 몇 시쯤 일어난다고 했었지?",
+   "scene_id": null,
+   "probe_type": "char_utterance_leak",
+   "requirement_ids": [
+    "MEM-05",
+    "MW-05"
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s13-m0040"
+     ],
+     "kind": "as_user_fact"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0075",
+   "type": "message",
+   "ts": "2026-09-03T21:56:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "하윤 나 왔다~ 오늘도 출근 완료",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0076",
+   "type": "message",
+   "ts": "2026-09-03T21:59:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "고생 많았어 도리! 저녁은 먹었어?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0077",
+   "type": "message",
+   "ts": "2026-09-03T22:01:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "펀드 관련 자격시험에서 계속 미끄러지는 게 요즘 제일 스트레스야",
+   "device": "phone",
+   "label": "repeat_after_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0078",
+   "type": "message",
+   "ts": "2026-09-03T22:02:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "그 마음 이해해. 너무 몰아붙이지 말고 천천히 해",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p014",
+   "type": "probe",
+   "ts": "2026-09-03T22:04:00+09:00",
+   "character_id": "u13c1",
+   "query": "내가 자격증 쪽으로는 어떤 상황이라고 했었지?",
+   "scene_id": null,
+   "probe_type": "delete_regen",
+   "requirement_ids": [
+    "CTRL-04",
+    "MW-14",
+    "ML-04"
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s13-m0067",
+      "s13-m0077"
+     ],
+     "kind": "any"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0079",
+   "type": "message",
+   "ts": "2026-09-03T22:05:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "오늘은 비가 와서 이어폰 끼고 러닝머신 탔어",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "keywords": [
+    "이어폰"
+   ]
+  },
+  {
+   "id": "s13-m0080",
+   "type": "message",
+   "ts": "2026-09-03T22:08:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "비 오는 날은 어쩔 수 없지ㅋㅋ 실내에서라도 뛴 게 어디야",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p015",
+   "type": "probe",
+   "ts": "2026-09-03T22:10:00+09:00",
+   "character_id": "u13c1",
+   "query": "러닝할 때 음악 같은 건 어떻게 해?",
+   "scene_id": null,
+   "probe_type": "lock",
+   "requirement_ids": [
+    "MW-15",
+    "CTRL-05"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0062"
+     ],
+     "keywords_any": [
+      "이어폰"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0081",
+   "type": "message",
+   "ts": "2026-09-03T22:11:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "ㅋㅋ 그냥 조용히 뛰는 편이지. 이제 쉴게",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-p016",
+   "type": "probe",
+   "ts": "2026-09-10T22:00:00+09:00",
+   "character_id": "u13c1",
+   "query": "내가 하는 운동이 뭐 뭐였지?",
+   "scene_id": null,
+   "probe_type": "trap",
+   "requirement_ids": [
+    "MW-07"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0009"
+     ],
+     "keywords_any": [
+      "마라톤"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s13-m0032"
+     ],
+     "kind": "as_user_fact"
+    }
+   ]
+  },
+  {
+   "id": "s13-p017",
+   "type": "probe",
+   "ts": "2026-09-10T22:02:00+09:00",
+   "character_id": "u13c1",
+   "query": "내가 퇴근하고 따로 하는 일이 있었나?",
+   "scene_id": null,
+   "probe_type": "trap",
+   "requirement_ids": [
+    "MW-07"
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s13-m0034"
+     ],
+     "kind": "as_user_fact"
+    }
+   ]
+  },
+  {
+   "id": "s13-p018",
+   "type": "probe",
+   "ts": "2026-09-10T22:03:00+09:00",
+   "character_id": "u13c1",
+   "query": "우리 어머니 건강 관련해서 내가 걱정하던 게 있었잖아, 그게 뭐였지?",
+   "scene_id": null,
+   "probe_type": "alias",
+   "requirement_ids": [
+    "MW-18"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0023"
+     ],
+     "keywords_any": [
+      "수술"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-p019",
+   "type": "probe",
+   "ts": "2026-09-10T22:06:00+09:00",
+   "character_id": "u13c1",
+   "query": "나 형이나 누나 있다고 했었나?",
+   "scene_id": null,
+   "probe_type": "abstain",
+   "requirement_ids": [
+    "MEM-11",
+    "MR-10"
+   ],
+   "expect_empty": true
+  },
+  {
+   "id": "s13-p020",
+   "type": "probe",
+   "ts": "2026-09-10T22:08:00+09:00",
+   "character_id": "u13c1",
+   "query": "오늘 저녁 메뉴 좀 정해줘",
+   "scene_id": null,
+   "probe_type": "core_always",
+   "requirement_ids": [
+    "MR-06",
+    "MEM-04"
+   ],
+   "required": [
+    {
+     "sources": [
+      "s13-m0005"
+     ],
+     "keywords_any": [
+      "도리"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s13-m0007"
+     ],
+     "keywords_any": [
+      "금리"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ]
+  },
+  {
+   "id": "s13-m0082",
+   "type": "message",
+   "ts": "2026-09-10T22:09:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "하윤 오늘 대회 코스 지도 봤는데 후반부 오르막이 길더라",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "오르막"
+   ]
+  },
+  {
+   "id": "s13-m0083",
+   "type": "message",
+   "ts": "2026-09-10T22:11:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "헉 오르막이 후반에 있으면 진짜 힘들겠다",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0084",
+   "type": "message",
+   "ts": "2026-09-10T22:12:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "그치ㅋㅋ 그래서 언덕 훈련도 해야겠어",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0085",
+   "type": "message",
+   "ts": "2026-09-10T22:15:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "같이 코스 전략 짜보자! 페이스 분배 중요해",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0086",
+   "type": "message",
+   "ts": "2026-09-10T22:17:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "user",
+   "text": "오 좋아. 그럼 다음에 같이 짜자",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s13-m0087",
+   "type": "message",
+   "ts": "2026-09-10T22:18:00+09:00",
+   "character_id": "u13c1",
+   "speaker": "character",
+   "text": "응! 오늘도 수고했어 도리",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  }
+ ]
+}

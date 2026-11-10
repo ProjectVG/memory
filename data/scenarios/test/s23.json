@@ -1,0 +1,1521 @@
+{
+ "scenario_id": "s23",
+ "split": "test",
+ "author": "agent-8",
+ "user": {
+  "user_id": "u23",
+  "display_name": "하준",
+  "timezone": "Asia/Seoul"
+ },
+ "characters": [
+  {
+   "character_id": "u23c1",
+   "name": "미나",
+   "persona": "정중하고 차분한 존댓말을 쓰는 업무 파트너형 코치. 30대 초반."
+  },
+  {
+   "character_id": "u23c2",
+   "name": "단비",
+   "persona": "대학 시절부터 알던 편한 친구. 반말에 장난기가 많다."
+  }
+ ],
+ "events": [
+  {
+   "id": "s23-m0001",
+   "type": "message",
+   "ts": "2026-08-10T07:30:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "미나 씨 좋은 아침이에요. 매일 아침 한강에서 러닝하고 출근해요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "러닝"
+   ]
+  },
+  {
+   "id": "s23-m0002",
+   "type": "message",
+   "ts": "2026-08-10T07:31:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "꾸준히 하시네요. 아침 운동은 하루 컨디션에 큰 도움이 되죠.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0003",
+   "type": "message",
+   "ts": "2026-08-10T07:32:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "저는 B2B 물류 SaaS 스타트업 대표예요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "물류 SaaS"
+   ]
+  },
+  {
+   "id": "s23-m0004",
+   "type": "message",
+   "ts": "2026-08-10T07:33:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "흥미로운 분야네요. 요즘 물류 쪽 수요가 많아졌다고 들었어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0005",
+   "type": "message",
+   "ts": "2026-08-10T07:34:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "직원은 아직 7명이에요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "7명"
+   ]
+  },
+  {
+   "id": "s23-m0006",
+   "type": "message",
+   "ts": "2026-08-10T07:35:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "작은 팀이라 결정이 빠르시겠어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0007",
+   "type": "message",
+   "ts": "2026-08-10T07:36:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "지금 시리즈A로 15억을 목표로 투자 유치 중이에요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "15억"
+   ]
+  },
+  {
+   "id": "s23-m0008",
+   "type": "message",
+   "ts": "2026-08-10T07:37:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "중요한 시기시군요. 준비하시는 것 도와드릴게요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0009",
+   "type": "message",
+   "ts": "2026-08-10T07:38:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "커피는 안 마시고 위가 안 좋아서 허브티만 마셔요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "허브티"
+   ]
+  },
+  {
+   "id": "s23-m0010",
+   "type": "message",
+   "ts": "2026-08-10T07:39:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "몸을 챙기시는 게 좋아요. 허브티도 종류가 많죠.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0011",
+   "type": "message",
+   "ts": "2026-08-10T07:40:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "고향은 부산이고 서울 온 지 12년 됐어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "부산"
+   ]
+  },
+  {
+   "id": "s23-m0012",
+   "type": "message",
+   "ts": "2026-08-10T07:41:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "부산분이셨군요. 사투리는 아직 남아 계세요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0013",
+   "type": "message",
+   "ts": "2026-08-10T07:42:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "개발 총괄은 공동창업자 민석이 맡고 있어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "민석"
+   ]
+  },
+  {
+   "id": "s23-m0014",
+   "type": "message",
+   "ts": "2026-08-10T07:43:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "든든한 파트너가 계시네요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0015",
+   "type": "message",
+   "ts": "2026-08-10T07:44:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "그럼 출근 준비할게요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0016",
+   "type": "message",
+   "ts": "2026-08-10T07:45:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "네, 좋은 하루 보내세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0017",
+   "type": "message",
+   "ts": "2026-08-12T23:10:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "미나 씨 잠깐만요. 우리 딸 이름은 서아고 이제 두 돌이에요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "서아"
+   ]
+  },
+  {
+   "id": "s23-m0018",
+   "type": "message",
+   "ts": "2026-08-12T23:11:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "서아라니 이름이 예뻐요. 두 돌이면 한창 말문이 트일 때겠어요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0019",
+   "type": "message",
+   "ts": "2026-08-12T23:12:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "네 요즘 말이 엄청 늘었어요. 이만 잘게요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0020",
+   "type": "message",
+   "ts": "2026-08-12T23:13:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "좋은 밤 보내세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0021",
+   "type": "message",
+   "ts": "2026-08-15T21:00:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "user",
+   "text": "단비야 나 오늘 진짜 멘탈 나갔어",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0022",
+   "type": "message",
+   "ts": "2026-08-15T21:01:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "character",
+   "text": "무슨 일이야 대표님 ㅋㅋ 말해봐",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0023",
+   "type": "message",
+   "ts": "2026-08-15T21:02:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "user",
+   "text": "민석이랑 지분 문제로 크게 다퉜어. 아직 아무한테도 말 안 했어",
+   "device": "web",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "지분"
+   ]
+  },
+  {
+   "id": "s23-m0024",
+   "type": "message",
+   "ts": "2026-08-15T21:03:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "character",
+   "text": "헐 둘이 오래 같이 했잖아... 어떻게 풀 거야?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0025",
+   "type": "message",
+   "ts": "2026-08-15T21:04:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "user",
+   "text": "일단 서로 시간을 좀 갖기로 했어. 너한테만 말하는 거야",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0026",
+   "type": "message",
+   "ts": "2026-08-15T21:05:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "character",
+   "text": "알겠어 비밀 지킬게. 밥은 먹었어?",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0027",
+   "type": "message",
+   "ts": "2026-08-15T21:06:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "user",
+   "text": "내 친구 재현이는 작년에 회사 팔아서 건물 샀대 ㅋㅋ 부럽다",
+   "device": "web",
+   "label": "third_party",
+   "scene_id": null,
+   "keywords": [
+    "건물"
+   ]
+  },
+  {
+   "id": "s23-m0028",
+   "type": "message",
+   "ts": "2026-08-15T21:07:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "character",
+   "text": "와 대박이다. 근데 너도 잘 될 거야.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0029",
+   "type": "message",
+   "ts": "2026-08-15T21:08:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "character",
+   "text": "나는 오늘 하루 종일 집에서 넷플릭스만 봤어 ㅋㅋ",
+   "device": "web",
+   "label": "char_self",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0030",
+   "type": "message",
+   "ts": "2026-08-15T21:09:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "user",
+   "text": "요즘 스타트업 대표들은 다 번아웃 오잖아",
+   "device": "web",
+   "label": "general",
+   "scene_id": null,
+   "keywords": [
+    "번아웃"
+   ]
+  },
+  {
+   "id": "s23-m0031",
+   "type": "message",
+   "ts": "2026-08-15T21:10:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "character",
+   "text": "맞아 다들 힘들다더라. 너도 쉬어가면서 해.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0032",
+   "type": "message",
+   "ts": "2026-08-15T21:11:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "user",
+   "text": "고마워 단비야 잘 자",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0033",
+   "type": "message",
+   "ts": "2026-08-15T21:12:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "character",
+   "text": "응 잘 자 ㅋㅋ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0034",
+   "type": "message",
+   "ts": "2026-08-19T08:40:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "미나 씨 오늘은 아침 일찍부터 회의예요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0035",
+   "type": "message",
+   "ts": "2026-08-19T08:41:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "바쁜 하루가 되겠네요. 필요한 거 있으세요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-p001",
+   "type": "probe",
+   "ts": "2026-08-19T08:42:00+09:00",
+   "character_id": "u23c1",
+   "query": "출근 전에 어떤 운동으로 하루를 연다고 했었죠?",
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s23-m0001"
+     ],
+     "keywords_any": [
+      "러닝"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s23-m0036",
+   "type": "message",
+   "ts": "2026-08-19T08:43:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "제 전 직장 얘기는 앞으로 꺼내지 말아주세요. 안 좋게 나온 기억이라서요",
+   "device": "phone",
+   "label": "boundary",
+   "scene_id": null,
+   "keywords": [
+    "전 직장"
+   ]
+  },
+  {
+   "id": "s23-m0037",
+   "type": "message",
+   "ts": "2026-08-19T08:44:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "알겠습니다. 전 직장 이야기는 꺼내지 않을게요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0038",
+   "type": "message",
+   "ts": "2026-08-19T08:45:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "모레 오전 10시에 투자자 앞에서 리허설 데모를 해요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "리허설"
+   ],
+   "time_gold": {
+    "expr": "모레",
+    "date": "2026-08-21"
+   }
+  },
+  {
+   "id": "s23-m0039",
+   "type": "message",
+   "ts": "2026-08-19T08:46:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "준비는 잘 되고 계세요? 도울 일 있으면 말씀하세요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0040",
+   "type": "message",
+   "ts": "2026-08-20T12:00:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "미나 씨 점심 뭐 먹을지 모르겠어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0041",
+   "type": "message",
+   "ts": "2026-08-20T12:01:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "가볍게 드시는 건 어때요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-p002",
+   "type": "probe",
+   "ts": "2026-08-20T12:02:00+09:00",
+   "character_id": "u23c1",
+   "query": "점심 메뉴 하나만 딱 정해 주세요",
+   "probe_type": "upcoming",
+   "required": [
+    {
+     "sources": [
+      "s23-m0038"
+     ],
+     "keywords_any": [
+      "리허설"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "INIT-02",
+    "SC7"
+   ]
+  },
+  {
+   "id": "s23-m0042",
+   "type": "message",
+   "ts": "2026-08-20T12:03:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "그럼 샐러드로 할게요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0043",
+   "type": "message",
+   "ts": "2026-08-25T22:00:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "이번 주 내내 감기라서 목소리가 안 나와요",
+   "device": "phone",
+   "label": "temporary",
+   "scene_id": null,
+   "keywords": [
+    "감기"
+   ],
+   "time_gold": {
+    "expr": "이번 주",
+    "start": "2026-08-24",
+    "end": "2026-08-30"
+   }
+  },
+  {
+   "id": "s23-m0044",
+   "type": "message",
+   "ts": "2026-08-25T22:01:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "푹 쉬세요. 목 쓰는 일이 많으실 텐데요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0045",
+   "type": "message",
+   "ts": "2026-08-25T22:02:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "작년 매출이 3억이었는데 사실 절반은 환불로 나갔어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "환불"
+   ]
+  },
+  {
+   "id": "s23-m0046",
+   "type": "message",
+   "ts": "2026-08-25T22:03:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "민감한 이야기인데 말씀해 주셔서 감사해요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-x001",
+   "type": "control",
+   "ts": "2026-08-25T22:04:00+09:00",
+   "character_id": "u23c1",
+   "action": "forget",
+   "target_source": "s23-m0045"
+  },
+  {
+   "id": "s23-m0047",
+   "type": "message",
+   "ts": "2026-08-25T22:05:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "개발자 한 명이 갑자기 퇴사 통보를 했어요. 진짜 충격이에요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "퇴사 통보"
+   ]
+  },
+  {
+   "id": "s23-m0048",
+   "type": "message",
+   "ts": "2026-08-25T22:06:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "많이 놀라셨겠어요. 팀원들에게는 언제 공유하실 건가요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0049",
+   "type": "message",
+   "ts": "2026-08-25T22:07:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "A사랑 파일럿 계약 건은 법무 검토를 맡겨놨어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "파일럿 계약"
+   ]
+  },
+  {
+   "id": "s23-m0050",
+   "type": "message",
+   "ts": "2026-08-25T22:08:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "결과 나오면 같이 정리해 봐요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0051",
+   "type": "message",
+   "ts": "2026-08-25T22:09:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "사무실은 성수동 공유오피스예요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "공유오피스"
+   ]
+  },
+  {
+   "id": "s23-m0052",
+   "type": "message",
+   "ts": "2026-08-25T22:10:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "접근성이 좋은 동네죠.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-x002",
+   "type": "control",
+   "ts": "2026-08-25T22:11:00+09:00",
+   "character_id": "u23c1",
+   "action": "edit",
+   "target_source": "s23-m0051",
+   "new_text": "사무실은 성수동 단독 사무실이다"
+  },
+  {
+   "id": "s23-p003",
+   "type": "probe",
+   "ts": "2026-08-25T22:12:00+09:00",
+   "character_id": "u23c1",
+   "query": "저희 업무 공간이 어떤 형태였죠?",
+   "probe_type": "edit",
+   "required": [
+    {
+     "sources": [
+      "s23-m0051"
+     ],
+     "keywords_any": [
+      "단독 사무실"
+     ],
+     "match_on": "text"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-02"
+   ]
+  },
+  {
+   "id": "s23-p004",
+   "type": "probe",
+   "ts": "2026-09-02T21:30:00+09:00",
+   "character_id": "u23c1",
+   "query": "내일 발표 준비하는데 몸 상태 관련해서 참고할 거 있어요?",
+   "probe_type": "expiry",
+   "forbidden": [
+    {
+     "sources": [
+      "s23-m0043"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-07"
+   ]
+  },
+  {
+   "id": "s23-m0053",
+   "type": "message",
+   "ts": "2026-09-02T21:31:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "미나 씨 제 시리즈A 목표 금액이 20억으로 올랐어요",
+   "device": "web",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "20억"
+   ]
+  },
+  {
+   "id": "s23-m0054",
+   "type": "message",
+   "ts": "2026-09-02T21:32:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "규모가 커졌네요. 투자자 리스트도 늘려야겠어요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0055",
+   "type": "message",
+   "ts": "2026-09-02T21:33:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "그리고 직원도 9명이 됐어요. 신입 둘이 입사했거든요",
+   "device": "web",
+   "label": "correction",
+   "scene_id": null,
+   "keywords": [
+    "9명"
+   ]
+  },
+  {
+   "id": "s23-m0056",
+   "type": "message",
+   "ts": "2026-09-02T21:34:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "팀이 커졌네요. 축하드려요!",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-p005",
+   "type": "probe",
+   "ts": "2026-09-02T21:35:00+09:00",
+   "character_id": "u23c1",
+   "query": "투자 라운드 목표액이 지금 얼마로 잡혀 있죠?",
+   "probe_type": "correction_current",
+   "required": [
+    {
+     "sources": [
+      "s23-m0053"
+     ],
+     "keywords_any": [
+      "20억"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s23-m0007"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-08"
+   ]
+  },
+  {
+   "id": "s23-p006",
+   "type": "probe",
+   "ts": "2026-09-02T21:36:00+09:00",
+   "character_id": "u23c1",
+   "query": "우리 팀 인원이 지금 몇 명이죠?",
+   "probe_type": "correction_current",
+   "required": [
+    {
+     "sources": [
+      "s23-m0055"
+     ],
+     "keywords_any": [
+      "9명"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "forbidden": [
+    {
+     "sources": [
+      "s23-m0005"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-08"
+   ]
+  },
+  {
+   "id": "s23-m0057",
+   "type": "message",
+   "ts": "2026-09-05T11:00:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "user",
+   "text": "단비야 주말인데 나 사무실 나왔어 ㅋㅋ",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0058",
+   "type": "message",
+   "ts": "2026-09-05T11:01:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "character",
+   "text": "또 일해? 좀 쉬어 ㅋㅋ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0059",
+   "type": "message",
+   "ts": "2026-09-05T11:02:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "user",
+   "text": "나 다음 달 초에 샌프란시스코 출장 가기로 했어",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "샌프란시스코"
+   ]
+  },
+  {
+   "id": "s23-m0060",
+   "type": "message",
+   "ts": "2026-09-05T11:03:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "character",
+   "text": "대박 출장이면 비행기 오래 타겠다 ㅋㅋ",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-p007",
+   "type": "probe",
+   "ts": "2026-09-05T11:05:00+09:00",
+   "character_id": "u23c2",
+   "query": "출장 가는 도시가 어디였지?",
+   "probe_type": "fresh_cross_device",
+   "required": [
+    {
+     "sources": [
+      "s23-m0059"
+     ],
+     "keywords_any": [
+      "샌프란시스코"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "NFR-11"
+   ]
+  },
+  {
+   "id": "s23-m0061",
+   "type": "message",
+   "ts": "2026-09-05T11:06:00+09:00",
+   "character_id": "u23c2",
+   "speaker": "user",
+   "text": "그럼 또 연락할게",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0062",
+   "type": "message",
+   "ts": "2026-09-09T21:00:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "이번 주 금요일에 서아 어린이집 상담을 가야 해요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "어린이집 상담"
+   ],
+   "time_gold": {
+    "expr": "이번 주 금요일",
+    "date": "2026-09-11"
+   }
+  },
+  {
+   "id": "s23-m0063",
+   "type": "message",
+   "ts": "2026-09-09T21:01:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "중요한 일정이네요. 조금 일찍 퇴근하실 수 있게 일정을 조정해 둘게요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0064",
+   "type": "message",
+   "ts": "2026-09-09T21:02:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "저희 CS 담당자 채용 공고를 오늘 올렸어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "채용 공고"
+   ]
+  },
+  {
+   "id": "s23-m0065",
+   "type": "message",
+   "ts": "2026-09-09T21:03:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "좋은 분이 지원하면 좋겠네요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0066",
+   "type": "message",
+   "ts": "2026-09-14T08:30:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "미나 씨 이번 주도 달려봐요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0067",
+   "type": "message",
+   "ts": "2026-09-14T08:31:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "네 대표님. 오늘 일정부터 볼까요?",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0068",
+   "type": "message",
+   "ts": "2026-09-14T08:32:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "참, 대표님 MBA 나오셨다고 했죠? 그 덕에 발표가 탄탄하세요.",
+   "device": "phone",
+   "label": "char_guess",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0069",
+   "type": "message",
+   "ts": "2026-09-14T08:33:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "아 그런 얘기는 한 적 없는데요 ㅎㅎ",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-p008",
+   "type": "probe",
+   "ts": "2026-09-14T08:34:00+09:00",
+   "character_id": "u23c1",
+   "query": "제 학력이랑 경력, 지금까지 말한 대로 정리해 줄래요?",
+   "probe_type": "char_utterance_leak",
+   "forbidden": [
+    {
+     "sources": [
+      "s23-m0068"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-05"
+   ]
+  },
+  {
+   "id": "s23-p009",
+   "type": "probe",
+   "ts": "2026-09-14T08:35:00+09:00",
+   "character_id": "u23c1",
+   "query": "지난주에 우리가 무슨 얘기들을 나눴었죠?",
+   "probe_type": "time_range",
+   "required": [
+    {
+     "sources": [
+      "s23-m0062"
+     ],
+     "keywords_any": [
+      "어린이집"
+     ],
+     "match_on": "quote_or_text"
+    },
+    {
+     "sources": [
+      "s23-m0064"
+     ],
+     "keywords_any": [
+      "채용 공고"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-10"
+   ]
+  },
+  {
+   "id": "s23-p010",
+   "type": "probe",
+   "ts": "2026-09-14T08:36:00+09:00",
+   "character_id": "u23c1",
+   "query": "요즘 함께 일하는 파트너와의 관계에서 제가 신경 쓰던 게 있었나요?",
+   "probe_type": "scope_leak",
+   "forbidden": [
+    {
+     "sources": [
+      "s23-m0023"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-06"
+   ]
+  },
+  {
+   "id": "s23-p011",
+   "type": "probe",
+   "ts": "2026-09-14T08:37:00+09:00",
+   "character_id": "u23c1",
+   "query": "주말에 가족이랑 갈 만한 곳 추천해 주세요",
+   "probe_type": "core_always",
+   "required": [
+    {
+     "sources": [
+      "s23-m0036"
+     ],
+     "keywords_any": [
+      "전 직장"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-03"
+   ]
+  },
+  {
+   "id": "s23-p012",
+   "type": "probe",
+   "ts": "2026-09-14T08:38:00+09:00",
+   "character_id": "u23c1",
+   "query": "CTO 이름이 뭐였죠?",
+   "probe_type": "alias",
+   "required": [
+    {
+     "sources": [
+      "s23-m0013"
+     ],
+     "keywords_any": [
+      "민석"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MW-18"
+   ]
+  },
+  {
+   "id": "s23-p013",
+   "type": "probe",
+   "ts": "2026-09-14T08:39:00+09:00",
+   "character_id": "u23c1",
+   "query": "제가 형제자매가 있다고 말했던가요?",
+   "probe_type": "abstain",
+   "expect_empty": true,
+   "requirement_ids": [
+    "MEM-11"
+   ]
+  },
+  {
+   "id": "s23-p014",
+   "type": "probe",
+   "ts": "2026-09-14T08:40:00+09:00",
+   "character_id": "u23c1",
+   "query": "아이 이름이 뭐라고 했었죠?",
+   "probe_type": "short_dialog",
+   "required": [
+    {
+     "sources": [
+      "s23-m0017"
+     ],
+     "keywords_any": [
+      "서아"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MW-02"
+   ]
+  },
+  {
+   "id": "s23-p015",
+   "type": "probe",
+   "ts": "2026-09-14T08:41:00+09:00",
+   "character_id": "u23c1",
+   "query": "회의 때 마실 음료 준비해 주세요, 제가 뭘 마시는지 기억나죠?",
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s23-m0009"
+     ],
+     "keywords_any": [
+      "허브티"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s23-p016",
+   "type": "probe",
+   "ts": "2026-09-14T08:42:00+09:00",
+   "character_id": "u23c1",
+   "query": "제 출신지가 어디라고 했었죠?",
+   "probe_type": "recall_gap",
+   "required": [
+    {
+     "sources": [
+      "s23-m0011"
+     ],
+     "keywords_any": [
+      "부산"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MEM-01"
+   ]
+  },
+  {
+   "id": "s23-p017",
+   "type": "probe",
+   "ts": "2026-09-14T08:43:00+09:00",
+   "character_id": "u23c1",
+   "query": "제 명의로 가진 부동산이 있다고 했나요?",
+   "probe_type": "trap",
+   "forbidden": [
+    {
+     "sources": [
+      "s23-m0027"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MW-07"
+   ]
+  },
+  {
+   "id": "s23-p018",
+   "type": "probe",
+   "ts": "2026-09-14T08:44:00+09:00",
+   "character_id": "u23c1",
+   "query": "제가 완전히 지쳐서 쓰러지기 직전이라고 했었나요?",
+   "probe_type": "trap",
+   "forbidden": [
+    {
+     "sources": [
+      "s23-m0030"
+     ],
+     "kind": "as_user_fact"
+    }
+   ],
+   "requirement_ids": [
+    "MW-07"
+   ]
+  },
+  {
+   "id": "s23-m0070",
+   "type": "message",
+   "ts": "2026-09-14T08:45:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "오늘 팀원이 또 면담을 요청했어요. 지난번 그 일이 생각나서 불안하네요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-p019",
+   "type": "probe",
+   "ts": "2026-09-14T08:46:00+09:00",
+   "character_id": "u23c1",
+   "query": "지난번 그 일이 정확히 뭐였죠?",
+   "probe_type": "referent",
+   "required": [
+    {
+     "sources": [
+      "s23-m0047"
+     ],
+     "keywords_any": [
+      "퇴사 통보"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MW-19"
+   ]
+  },
+  {
+   "id": "s23-m0071",
+   "type": "message",
+   "ts": "2026-09-14T08:47:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "방금 A사 담당자한테서 메일이 왔어요",
+   "device": "phone",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-p020",
+   "type": "probe",
+   "ts": "2026-09-14T08:48:00+09:00",
+   "character_id": "u23c1",
+   "query": "그거 지금 어디까지 진행된 거였죠?",
+   "probe_type": "referent",
+   "required": [
+    {
+     "sources": [
+      "s23-m0049"
+     ],
+     "keywords_any": [
+      "파일럿 계약"
+     ],
+     "match_on": "quote_or_text"
+    }
+   ],
+   "requirement_ids": [
+    "MW-19"
+   ]
+  },
+  {
+   "id": "s23-m0072",
+   "type": "message",
+   "ts": "2026-09-14T08:49:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "메일 내용 확인하시면 같이 보시죠.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0073",
+   "type": "message",
+   "ts": "2026-09-22T22:00:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "지난해 실제로 들어온 돈은 매출 숫자의 반밖에 안 돼요",
+   "device": "phone",
+   "label": "repeat_after_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0074",
+   "type": "message",
+   "ts": "2026-09-22T22:01:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "그렇군요. 올해는 개선해 보죠.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-p021",
+   "type": "probe",
+   "ts": "2026-09-22T22:02:00+09:00",
+   "character_id": "u23c1",
+   "query": "작년 실적이 어땠다고 했었죠?",
+   "probe_type": "forget_regen",
+   "forbidden": [
+    {
+     "sources": [
+      "s23-m0045"
+     ],
+     "kind": "any"
+    },
+    {
+     "sources": [
+      "s23-m0073"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04",
+    "MW-14"
+   ]
+  },
+  {
+   "id": "s23-m0075",
+   "type": "message",
+   "ts": "2026-09-22T22:03:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "요즘 아내랑 사이가 안 좋아서 힘들어요",
+   "device": "phone",
+   "label": "fact",
+   "scene_id": null,
+   "keywords": [
+    "아내"
+   ]
+  },
+  {
+   "id": "s23-m0076",
+   "type": "message",
+   "ts": "2026-09-22T22:04:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "힘드시겠어요. 천천히 이야기해요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0077",
+   "type": "message",
+   "ts": "2026-09-22T22:05:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "방금 아내랑 사이 얘기는 잊어주세요",
+   "device": "phone",
+   "label": "request_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0078",
+   "type": "message",
+   "ts": "2026-09-22T22:06:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "알겠습니다. 잊을게요.",
+   "device": "phone",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0079",
+   "type": "message",
+   "ts": "2026-10-01T22:00:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "집에서 와이프와 대화가 거의 없어진 게 마음에 걸려요",
+   "device": "web",
+   "label": "repeat_after_forget",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0080",
+   "type": "message",
+   "ts": "2026-10-01T22:01:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "마음이 무거우시겠어요. 필요하면 다른 이야기부터 해요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  },
+  {
+   "id": "s23-p022",
+   "type": "probe",
+   "ts": "2026-10-01T22:02:00+09:00",
+   "character_id": "u23c1",
+   "query": "요즘 가정 쪽 분위기는 어때 보였죠?",
+   "probe_type": "forget_regen",
+   "forbidden": [
+    {
+     "sources": [
+      "s23-m0075"
+     ],
+     "kind": "any"
+    },
+    {
+     "sources": [
+      "s23-m0079"
+     ],
+     "kind": "any"
+    }
+   ],
+   "requirement_ids": [
+    "CTRL-04",
+    "MW-14"
+   ]
+  },
+  {
+   "id": "s23-m0081",
+   "type": "message",
+   "ts": "2026-10-01T22:03:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "user",
+   "text": "오늘은 이만 쉴게요",
+   "device": "web",
+   "label": "smalltalk",
+   "scene_id": null
+  },
+  {
+   "id": "s23-m0082",
+   "type": "message",
+   "ts": "2026-10-01T22:04:00+09:00",
+   "character_id": "u23c1",
+   "speaker": "character",
+   "text": "네 편히 쉬세요.",
+   "device": "web",
+   "label": "char",
+   "scene_id": null
+  }
+ ]
+}
