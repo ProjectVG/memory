@@ -66,6 +66,8 @@ def test_policy_invariants(ops):
                 deleted.add(marker)
             elif action == "forget":
                 forgotten.add(marker)
+            elif action in ("lock", "edit"):
+                forgotten.discard(marker)  # explicit later keep/fix lifts the forget
             elif action == "share":
                 shared.setdefault(mid, set()).update(other)
         else:
@@ -90,4 +92,4 @@ def test_policy_invariants(ops):
     blob = h.store.dump_all_text()
     for mk in deleted:
         assert mk not in blob, "deleted content left in store"  # P3
-        assert not h.eng.index.contains_text(mk), "deleted content left in index"  # P3
+        assert not h.eng.index.contains_text(mk) and not h.eng.xindex.contains_text(mk), "deleted content left in index"  # P3

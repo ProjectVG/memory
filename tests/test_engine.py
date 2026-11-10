@@ -123,7 +123,7 @@ def test_hard_delete_leaves_no_residue_and_no_regeneration_ML04_MW14_CTRL04(h):
     h.eng.control_by_message("delete", m, ts=h._advance())
     blob = h.store.dump_all_text()
     assert "김민지" not in blob
-    assert not h.eng.index.contains_text("김민지")
+    assert not h.eng.index.contains_text("김민지") and not h.eng.xindex.contains_text("김민지")
     assert h.eng.lookup(m)["redacted"] is True
     again = h.say("첫사랑 이름이 김민지였거든", day=5)
     assert h.eng.metrics["rejected"]["suppressed"] >= 1

@@ -10,11 +10,13 @@ from __future__ import annotations
 import hashlib
 import hmac
 import re
+import threading
 import unicodedata
 from functools import lru_cache
 
 _WS = re.compile(r"\s+")
 _KIWI = None
+_KLOCK = threading.Lock()
 CONTENT_TAGS = {"NNG", "NNP", "NNB", "NR", "NP", "VV", "VA", "XR", "SL", "SN", "SH", "MAG"}
 # Tags kept for fingerprints (exclude very generic ones)
 FP_TAGS = {"NNG", "NNP", "VV", "VA", "XR", "SL", "SN", "SH"}
@@ -72,7 +74,9 @@ def kiwi():
 @lru_cache(maxsize=200_000)
 def _kiwi_tokens(text: str) -> tuple[str, ...]:
     out = []
-    for t in kiwi().tokenize(text):
+    with _KLOCK:
+        toks = kiwi().tokenize(text)
+    for t in toks:
         if t.tag in CONTENT_TAGS:
             form = t.form.lower()
             if t.tag in ("VV", "VA"):
@@ -113,7 +117,9 @@ def fingerprint_tokens(text: str) -> set[str]:
     Bigrams make the fingerprint robust to tokenizer variance ("김민지야" vs "김민지").
     """
     toks = set()
-    for t in kiwi().tokenize(norm(text)):
+    with _KLOCK:
+        analyzed = kiwi().tokenize(norm(text))
+    for t in analyzed:
         if t.tag in FP_TAGS:
             f = t.form.lower()
             if f in STOP_LEMMAS:

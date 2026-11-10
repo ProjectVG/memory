@@ -9,6 +9,7 @@ users (public server) and a store with one user (local server) behave the same (
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sqlite3
@@ -55,7 +56,7 @@ CREATE TABLE IF NOT EXISTS claims (
   quote TEXT NOT NULL,
   source_msg TEXT NOT NULL,
   q_start INTEGER, q_end INTEGER,
-  event_date TEXT, event_end TEXT, valid_until TEXT,
+  event_date TEXT, event_end TEXT, valid_until TEXT, time_expr TEXT, llm_event_date TEXT,
   importance REAL NOT NULL DEFAULT 1,
   emotional INTEGER NOT NULL DEFAULT 0,
   pending_outcome INTEGER NOT NULL DEFAULT 0,
@@ -242,15 +243,26 @@ class Store:
 
     # ---------- claims ----------
     def insert_claim(self, c: dict, sources: list[tuple[str, int | None, int | None]]) -> str:
-        cid = c.get("id") or _uid("mem")
+        # Deterministic id from content: identical inputs give identical ids across runs, so cached
+        # extractor responses (whose inputs list existing memory ids) replay exactly.
+        if c.get("id"):
+            cid = c["id"]
+        else:
+            raw = f"{c['user_id']}|{c['source_msg']}|{c['text']}|{c['created_by']}|{c['created_ts']}"
+            base = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+            cid, k = f"mem_{base}", 1
+            while self.conn.execute("SELECT 1 FROM claims WHERE id=?", (cid,)).fetchone():
+                k += 1
+                cid = f"mem_{base}_{k}"
         with self.tx() as conn:
             conn.execute(
                 "INSERT INTO claims(id,user_id,character_id,scope,scene_id,shared_with,subject,kind,evidence,text,quote,"
-                "source_msg,q_start,q_end,event_date,event_end,valid_until,importance,emotional,pending_outcome,status,locked,"
-                "user_edited,created_ts,created_by,version) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "source_msg,q_start,q_end,event_date,event_end,valid_until,time_expr,llm_event_date,importance,emotional,pending_outcome,"
+                "status,locked,user_edited,created_ts,created_by,version) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (cid, c["user_id"], c["character_id"], c["scope"], c.get("scene_id"), json.dumps(c.get("shared_with", [])),
                  c["subject"], c["kind"], c["evidence"], c["text"], c["quote"], c["source_msg"], c.get("q_start"),
-                 c.get("q_end"), c.get("event_date"), c.get("event_end"), c.get("valid_until"), c.get("importance", 1),
+                 c.get("q_end"), c.get("event_date"), c.get("event_end"), c.get("valid_until"), c.get("time_expr"),
+                 c.get("llm_event_date"), c.get("importance", 1),
                  int(c.get("emotional", 0)), int(c.get("pending_outcome", 0)), c.get("status", "active"),
                  int(c.get("locked", 0)), int(c.get("user_edited", 0)), c["created_ts"], c["created_by"], c.get("version")))
             for (mid, s, e) in sources:

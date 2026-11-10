@@ -100,12 +100,16 @@ PAST_CUE = ("예전에", "전에는", "원래", "옛날에", "처음에", "그 �
 
 
 class MemoryEngine:
-    def __init__(self, store: Store, llm, embedder: Embedder | None, cfg: Config | None = None):
+    def __init__(self, store: Store, llm, embedder: Embedder | None, cfg: Config | None = None,
+                 extract_embedder: Embedder | None = None):
         self.store = store
         self.llm = llm
         self.cfg = cfg or Config()
         self.embedder = embedder
         self.index = SearchIndex(embedder if self.cfg.search_mode != "bm25" else None, self.cfg.tokenizer)
+        # Extractor context index: claims only, fixed tokenizer/embedder, so recall-side settings never change
+        # what the extractor sees (retrieval ablations reuse the same cached LLM outputs).
+        self.xindex = SearchIndex(extract_embedder or embedder, "kiwi")
         self.metrics: dict = {"rejected": Counter(), "accepted": 0, "reinforced": 0, "superseded": 0,
                               "extract_calls": 0, "extract_fail": 0, "extract_seconds": 0.0,
                               "frame_corrections": 0, "requests": Counter()}
@@ -177,12 +181,15 @@ class MemoryEngine:
 
     def _index_claim(self, c: dict) -> None:
         self.index.upsert(c["user_id"], c["id"], c["text"] + " " + c["quote"])
+        self.xindex.upsert(c["user_id"], c["id"], c["text"] + " " + c["quote"])
 
     def rebuild_index(self) -> None:
         """Rebuild derived search data from the store (MQ-05)."""
         users = [r[0] for r in self.store.conn.execute("SELECT DISTINCT user_id FROM messages")]
         for u in list(self.index.users):
             self.index.drop_user(u)
+        for u in list(self.xindex.users):
+            self.xindex.drop_user(u)
         for u in users:
             if self.cfg.evidence_layer:
                 for m in self.store.messages(u):
@@ -223,7 +230,7 @@ class MemoryEngine:
         if not vis:
             return []
         q = " ".join(m["text"] for m in seg if m["speaker"] == "user") or seg[-1]["text"]
-        ranked, _, _ = self.index.search(u, q, set(vis), k=self.cfg.existing_k)
+        ranked, _, _ = self.xindex.search(u, q, set(vis), k=self.cfg.existing_k)
         out = [vis[i] for i, _ in ranked[:self.cfg.existing_k]]
         for cl in vis.values():  # core memories always visible to the extractor (needed for conflicts)
             if cl["kind"] in CORE_KINDS and cl not in out:
@@ -393,6 +400,7 @@ class MemoryEngine:
                "kind": mem["kind"], "evidence": ev, "text": mem["text"][:200], "quote": mem["quote"],
                "source_msg": src["id"], "q_start": span[0] if span else None, "q_end": span[1] if span else None,
                "event_date": ev_date, "event_end": ev_end, "valid_until": valid_until,
+               "time_expr": mem.get("time_expr"), "llm_event_date": mem.get("event_date"),
                "importance": float(mem["importance"]), "emotional": bool(mem["emotional"]),
                "pending_outcome": bool(mem["pending_outcome"]), "status": status, "created_ts": src["ts"],
                "created_by": "extractor", "version": X.PROMPT_VERSION}
@@ -811,6 +819,7 @@ class MemoryEngine:
 
     def _delete_row(self, cl: dict) -> None:
         self.index.remove(cl["user_id"], cl["id"])
+        self.xindex.remove(cl["user_id"], cl["id"])
         if self.embedder is not None:
             self.embedder.forget_text(cl["text"] + " " + cl["quote"])
         self.store.scrub_ops_payload(cl["user_id"], cl["id"])
@@ -874,7 +883,19 @@ class MemoryEngine:
         elif action == "restore":
             for cid in cids:
                 self.restore(cid, ts)
-        elif action == "lock":
+        elif action in ("lock", "edit"):
+            # an explicit later "keep/fix this" from the user lifts an earlier forget of the same content
+            for cid in live:
+                cl = self.store.claim(cid)
+                if cl and cl["status"] == "archived" and cl["archived_reason"] == "forget":
+                    self.restore(cid, ts)
+            mfp = self._fp(u, m["text"])
+            for sp in self.store.suppressions(u):
+                if sp["origin"] == "forget" and (containment(sp["fp"], mfp) >= 0.6 or jaccard(sp["fp"], mfp) >= 0.45):
+                    self.store.deactivate_suppression(sp["id"])
+                    self.store.log_op(u, "user", "unsuppress", sp["id"], action, ts=self._now_ts(ts))
+            self._fp_cache.clear()
+        if action == "lock":
             if not live:
                 live = [self._pin_message(m, ts)]
             for cid in live:
@@ -918,6 +939,7 @@ class MemoryEngine:
         if cache is not None:
             cache.purge_messages({m["id"] for m in msgs})
         self.index.drop_user(user_id)
+        self.xindex.drop_user(user_id)
         self.store.wipe_user(user_id)  # includes the user's HMAC key -> fingerprints become meaningless
 
     def lookup(self, ref_id: str) -> dict:
