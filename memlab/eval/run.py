@@ -62,7 +62,8 @@ def shared(name, factory):
 def make_system(key: str, args, cfg_over: dict):
     cache = ROOT / "cache"
     emb = shared("bge-m3", lambda: LockedEmbedder(make_embedder(args.embedder, cache)))
-    llm = shared("llm", lambda: LLM(model=args.model, cache_dir=cache / "llm", ledger_path=ROOT / "results" / "cost_ledger.jsonl",
+    llm = shared("llm", lambda: LLM(model=args.model, cache_dir=ROOT / args.cache_dir,
+                                     ledger_path=ROOT / "results" / f"cost_ledger{args.ledger_suffix}.jsonl",
                                      offline=args.offline))
     if key == "B0":
         return RecentWindow()
@@ -71,6 +72,7 @@ def make_system(key: str, args, cfg_over: dict):
     if key == "B2":
         return NaiveExtract(llm, emb, lag_s=args.lag)
     over = dict(VARIANTS[key])
+    over.setdefault("purge_llm_cache", False)  # synthetic eval data: keep cached responses so runs replay exactly
     over.update(cfg_over)
     name = over.pop("name", "P-proposed")
     cfg = Config(**over, name=name)
@@ -219,6 +221,8 @@ def main(argv=None):
     ap.add_argument("--offline", action="store_true", help="use cached LLM responses only (no API calls)")
     ap.add_argument("--keep-cards", action="store_true")
     ap.add_argument("--no-rerank", dest="rerank", action="store_false")
+    ap.add_argument("--cache-dir", default="cache/llm", help="separate dirs let parallel processes write safely")
+    ap.add_argument("--ledger-suffix", default="", help="separate ledger file per parallel process")
     ap.add_argument("--cfg", default="", help="JSON overrides for engine Config")
     args = ap.parse_args(argv)
     total = verify()

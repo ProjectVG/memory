@@ -66,12 +66,12 @@ class Ledger:
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
     def total(self) -> float:
-        if not self.path.exists():
-            return 0.0
+        """Sum over every ledger file in the folder (parallel processes write separate files)."""
         tot = 0.0
-        for line in self.path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                tot += json.loads(line)["usd"]
+        for f in sorted(self.path.parent.glob("cost_ledger*.jsonl")):
+            for line in f.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    tot += json.loads(line)["usd"]
         return tot
 
     def check(self, est: float = 0.0) -> None:
@@ -95,11 +95,18 @@ class LLMCache:
         self.root.mkdir(parents=True, exist_ok=True)
         self._data: dict[str, dict] = {}
         self._lock = threading.Lock()
-        for f in sorted(self.root.glob("*.jsonl")):
-            for line in f.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    rec = json.loads(line)
-                    self._data[rec["key"]] = rec
+        # read this dir plus sibling cache dirs (read-only), so a parallel run's responses can be replayed later
+        dirs = [self.root] + sorted(d for d in self.root.parent.glob("llm*") if d.is_dir() and d != self.root
+                                    and "archive" not in d.name)
+        for dd in dirs:
+            for f in sorted(dd.glob("*.jsonl")):
+                for line in f.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        try:
+                            rec = json.loads(line)
+                        except json.JSONDecodeError:
+                            continue
+                        self._data.setdefault(rec["key"], rec)
 
     def get(self, key: str) -> dict | None:
         return self._data.get(key)

@@ -330,3 +330,13 @@ def test_rerank_gate_abstains_and_falls_back_MR10_MQ07():
     rr.fail = True
     r = hh.recall("떡볶이 좋아하는 거 알지?", day=4)
     assert r["flags"]["reranked"] is False and m in sources(r)
+
+
+def test_llm_cache_purged_on_delete_ML04(tmp_path):
+    from memlab.llm import LLMCache
+    c = LLMCache(tmp_path)
+    c.put({"key": "k1", "message_ids": ["m1", "m2"], "response": {"x": "비밀"}}, "extract")
+    c.put({"key": "k2", "message_ids": ["m3"], "response": {"x": "ok"}}, "extract")
+    assert c.purge_messages({"m2"}) == 1
+    assert c.get("k1") is None and c.get("k2") is not None
+    assert "비밀" not in (tmp_path / "extract.jsonl").read_text(encoding="utf-8")

@@ -57,6 +57,8 @@ class Config:
     dense_floor: float = 0.50            # relevance gate for semantic score (calibrated on dev)
     bm25_floor: float = 4.0              # relevance gate for keyword score
     max_relevant: int = 8
+    purge_llm_cache: bool = True         # ML-04: delete cached LLM responses that read a deleted message.
+                                         # Eval sets False so synthetic runs replay exactly (README).
     rerank: bool = True                  # cross-encoder relevance gate when a reranker is provided
     rerank_k: int = 12                   # candidates (after RRF) sent to the reranker
     rerank_floor: float = -9.3           # dev-calibrated: never-said questions <= -9.47, gold median -4.9
@@ -900,7 +902,7 @@ class MemoryEngine:
                 self.embedder.forget_text(old_texts[mid].replace("␡", " ").strip())
             self._index_evidence(self.store.message(mid))
         cache = getattr(self.llm, "cache", None)
-        if cache is not None:
+        if cache is not None and self.cfg.purge_llm_cache:
             cache.purge_messages(msg_ids)
         self.store.add_suppression(u, cl["character_id"], sorted(fp), "delete", t)
         self.store.log_op(u, actor, "delete", claim_id, None, ts=t)
@@ -930,7 +932,7 @@ class MemoryEngine:
             self.embedder.forget_text(old.strip())
         self._index_evidence(self.store.message(message_id))
         cache = getattr(self.llm, "cache", None)
-        if cache is not None:
+        if cache is not None and self.cfg.purge_llm_cache:
             cache.purge_messages({message_id})
         self.store.add_suppression(m["user_id"], m["character_id"], sorted(fp), "delete", t)
         self.store.log_op(m["user_id"], actor, "delete_evidence", message_id, None, ts=t)
