@@ -277,7 +277,8 @@ class Store:
 
     def _claim_row(self, r) -> dict:
         d = dict(r)
-        d["shared_with"] = json.loads(d["shared_with"])
+        sw = d["shared_with"]
+        d["shared_with"] = [] if sw == "[]" else json.loads(sw)
         return d
 
     def claims(self, user_id: str, character_id: str | None = None, include_archived: bool = True) -> list[dict]:

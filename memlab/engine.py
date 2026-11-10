@@ -507,9 +507,9 @@ class MemoryEngine:
                             self.restore(cl["id"], ts, actor="user_chat")
 
     # ======================================================================= policy helpers
-    def _superseded_set(self, u: str) -> set[str]:
+    def _superseded_set(self, u: str, claims_list: list[dict] | None = None) -> set[str]:
         sup = set()
-        claims = {cl["id"]: cl for cl in self.store.claims(u)}
+        claims = {cl["id"]: cl for cl in (claims_list if claims_list is not None else self.store.claims(u))}
         for old, news in self.store.superseded_by(u).items():
             if any(claims.get(n, {}).get("status") == "active" for n in news):
                 sup.add(old)
@@ -523,8 +523,8 @@ class MemoryEngine:
 
     def _visible_sets(self, ctx: Ctx, time_range: tuple[float, float] | None = None):
         u = ctx.user_id
-        sup = self._superseded_set(u)
         claims = self.store.claims(u)
+        sup = self._superseded_set(u, claims)
         all_src = self.store.all_sources(u)
         cvis: dict[str, tuple[dict, list[str], float]] = {}
         noncurrent_by_msg: dict[str, list[bool]] = defaultdict(list)

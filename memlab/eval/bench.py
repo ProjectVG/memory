@@ -62,7 +62,7 @@ def main(argv=None):
         lat, stage = [], {"policy_ms": [], "search_ms": [], "assemble_ms": []}
         for q in queries:
             t = time.perf_counter()
-            r = eng.recall({"user_id": "u", "character_id": "c", "text": q + " 기억나?", "now": now.isoformat()})
+            r = eng.recall({"user_id": "u", "character_id": "c", "text": q + "?", "now": now.isoformat()})
             lat.append((time.perf_counter() - t) * 1000)
             for k in stage:
                 stage[k].append(r["timings"][k])
