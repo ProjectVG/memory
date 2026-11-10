@@ -57,12 +57,15 @@ class Config:
     dense_floor: float = 0.50            # relevance gate for semantic score (calibrated on dev)
     bm25_floor: float = 4.0              # relevance gate for keyword score
     max_relevant: int = 8
+    rerank: bool = True                  # cross-encoder relevance gate when a reranker is provided
+    rerank_k: int = 12                   # candidates (after RRF) sent to the reranker
+    rerank_floor: float = -9.3           # dev-calibrated: never-said questions <= -9.47, gold median -4.9
     context_msgs: int = 6
     existing_k: int = 12
     suppress_jaccard: float = 0.45
     suppress_contain: float = 0.6
     semantic_suppress: bool = True       # D4: keyed embedding signature catches paraphrased repeats
-    suppress_cos: float = 0.80
+    suppress_cos: float = 0.68           # dev: paraphrased repeats 0.70-0.75, unrelated facts max 0.66
     include_candidates: bool = True
     evidence_when_claimed: bool = False  # evidence layer covers only utterances with no current claim
     open_days: int = 14                  # pending outcomes ('면접 봤어, 결과 기다려') stay in an 'open' section
@@ -75,6 +78,16 @@ def _parse_ts(s) -> datetime:
     if isinstance(s, (int, float)):
         return datetime.fromtimestamp(s, KST)
     return datetime.fromisoformat(s)
+
+
+def _valid_date(s) -> str | None:
+    """Accept only real YYYY-MM-DD dates from the model; anything else becomes None."""
+    if not isinstance(s, str):
+        return None
+    try:
+        return date.fromisoformat(s[:10]).isoformat()
+    except ValueError:
+        return None
 
 
 def _uid(p: str) -> str:
@@ -106,8 +119,9 @@ PAST_CUE = ("예전에", "전에는", "원래", "옛날에", "처음에", "그 �
 
 class MemoryEngine:
     def __init__(self, store: Store, llm, embedder: Embedder | None, cfg: Config | None = None,
-                 extract_embedder: Embedder | None = None):
+                 extract_embedder: Embedder | None = None, reranker=None):
         self.store = store
+        self.reranker = reranker
         self.llm = llm
         self.cfg = cfg or Config()
         self.embedder = embedder
@@ -346,14 +360,14 @@ class MemoryEngine:
             return rule.start.isoformat(), (None if rule.is_point else rule.end.isoformat())
         return llm_date, None
 
-    def _fp(self, u: str, text: str) -> set[str]:
+    def _fp(self, u: str, text: str, sem_text: str | None = None) -> set[str]:
         """Keyed fingerprint: HMAC'd content tokens + keyed random-hyperplane signature of the embedding.
         No plaintext or raw vector is kept; deleting the user's key makes every fingerprint meaningless."""
         fp = hmac_tokens(self.store.user_key(u), fingerprint_tokens(text))
         if self.cfg.semantic_suppress and self.embedder is not None:
             try:
-                v = self.embedder.encode([text], "passage")[0]
-                fp.add("L:" + lsh_bits(self.store.user_key(u), v))
+                v = self.embedder.encode([sem_text or text], "passage")[0]
+                fp.add("L:" + lsh_bits(self.store.user_key(u), v, 1024))
             except Exception:  # noqa: BLE001  (embedder down: token fingerprint only)
                 pass
         return fp
@@ -371,6 +385,7 @@ class MemoryEngine:
         return None
 
     def _apply_memory(self, u: str, c: str, mem: dict, seg: dict[str, dict], existing_ids: set[str]) -> None:
+        mem = dict(mem, event_date=_valid_date(mem.get("event_date")), valid_until=_valid_date(mem.get("valid_until")))
         if "relation" in mem:
             rel, tgt = mem["relation"], mem.get("target")
             mem = dict(mem, same_as=tgt if rel == "same" else None, replaces=[tgt] if rel == "update" and tgt else [])
@@ -392,8 +407,9 @@ class MemoryEngine:
             return self._reject("modality_" + mem["modality"])
         if looks_like_credential(mem["quote"]) or looks_like_credential(mem["text"]):
             return self._reject("credential")
-        fp = self._fp(u, mem["text"] + " " + mem["quote"])
+        fp = self._fp(u, mem["text"] + " " + mem["quote"], mem["quote"])
         if self._suppressed(u, fp):
+            self.metrics.setdefault("suppressed_msgs", []).append(src["id"])
             return self._reject("suppressed")
         # frame decides scope (code, not model)
         scope, scene_id = "relationship", None
@@ -611,7 +627,35 @@ class MemoryEngine:
             for did in allowed:
                 imp = cvis[did][0]["importance"] if did in cvis else 1.0
                 scored.append((did, 0.001 * imp, 0.0, 0.0))
-        scored.sort(key=lambda x: -x[1])
+        scored.sort(key=lambda x: (-x[1], x[0]))
+        rr_used = False
+        if self.reranker is not None and self.cfg.rerank and time_range is None:
+            # rerank the top RRF candidates (before the score floors) and gate on cross-encoder relevance
+            pool = [did for did, _ in ranked[:self.cfg.rerank_k]]
+            try:
+                texts = []
+                for did in pool:
+                    if did in cvis:
+                        cl = cvis[did][0]
+                        texts.append(cl["text"] + " / " + cl["quote"])
+                    else:
+                        texts.append(evis[did][0]["text"].replace("␡", " "))
+                rr = self.reranker.score(q, texts)
+                mults = {}
+                for did in pool:
+                    imp, emo, ts = ((cvis[did][0]["importance"], cvis[did][0]["emotional"], cvis[did][0]["created_ts"])
+                                    if did in cvis else (1.0, False, evis[did][0]["ts"]))
+                    w = cvis[did][2] if did in cvis else evis[did][1]
+                    m = w * (1 + 0.1 * (imp - 1))
+                    if self.cfg.decay and imp < 2 and not emo:
+                        m *= max(0.5, math.exp(-max(0.0, (now.timestamp() - ts) / 86400) / 45))
+                    mults[did] = m
+                scored = sorted(((did, r + math.log(mults[did]), bm.get(did, 0.0), (dn or {}).get(did, 0.0))
+                                 for did, r in zip(pool, rr) if r >= self.cfg.rerank_floor),
+                                key=lambda x: (-x[1], x[0]))
+                rr_used = True
+            except Exception:  # noqa: BLE001  (reranker down: keep score-floor gating, MQ-07)
+                rr_used = False
         t3 = time.perf_counter()
         # sections
         core, upcoming, scene_items, open_items = [], [], [], []
@@ -686,7 +730,7 @@ class MemoryEngine:
         rid = _uid("rcl")
         timings = {"policy_ms": (t2 - t1) * 1000, "search_ms": (t3 - t2) * 1000,
                    "assemble_ms": (t4 - t3) * 1000, "total_ms": (t4 - T0) * 1000}
-        flags = {"has_relevant": has_relevant, "dense_ok": dense_ok, "top_dense": top_dense, "top_bm25": top_bm25, "mode": mode, "scene": scene_id,
+        flags = {"has_relevant": has_relevant, "dense_ok": dense_ok, "reranked": rr_used, "top_dense": top_dense, "top_bm25": top_bm25, "mode": mode, "scene": scene_id,
                  "truncated": truncated, "pending": len(self.store.pending_messages(u))}
         self.store.add_receipt(rid, now.timestamp(), u, c,
                                [{"id": cd["id"], "section": cd["section"], "rank": i, "score": cd.get("score", 0)}
@@ -694,7 +738,12 @@ class MemoryEngine:
         for cd in cards:
             if cd["type"] == "memory":
                 self.store.update_claim(cd["id"], last_recalled=now.timestamp())
-        return {"recall_id": rid, "cards": cards, "has_relevant": has_relevant, "tokens": used_tokens,
+        debug = None
+        if req.get("debug"):
+            src_of = {d: (claim_sources.get(d) if d in cvis else [d[3:]]) for d in allowed}
+            debug = {d: {"bm25": bm.get(d, 0.0), "dense": (dn or {}).get(d, 0.0), "sources": src_of[d]}
+                     for d in allowed if bm.get(d) or (dn or {}).get(d, 0) > 0.3}
+        return {"recall_id": rid, "cards": cards, "has_relevant": has_relevant, "tokens": used_tokens, "debug": debug,
                 "truncated": truncated, "timings": timings, "flags": flags,
                 "text": self.render(cards, has_relevant)}
 
@@ -808,8 +857,8 @@ class MemoryEngine:
             return
         t = self._now_ts(ts)
         self.archive(claim_id, "forget", t, actor)
-        self.store.add_suppression(cl["user_id"], cl["character_id"], sorted(self._fp(cl["user_id"], cl["text"] + " " + cl["quote"])),
-                                   "forget", t)
+        self.store.add_suppression(cl["user_id"], cl["character_id"],
+                                   sorted(self._fp(cl["user_id"], cl["text"] + " " + cl["quote"], cl["quote"])), "forget", t)
         self.store.log_op(cl["user_id"], actor, "forget", claim_id, ts=t)
 
     def delete(self, claim_id: str, ts=None, actor: str = "user") -> None:
@@ -820,7 +869,7 @@ class MemoryEngine:
             return
         u = cl["user_id"]
         t = self._now_ts(ts)
-        fp = self._fp(u, cl["text"] + " " + cl["quote"])
+        fp = self._fp(u, cl["text"] + " " + cl["quote"], cl["quote"])
         srcs = self.store.claim_sources(claim_id)
         msg_ids = {s["message_id"] for s in srcs}
         old_texts = {}

@@ -307,3 +307,26 @@ def test_ops_log_records_actor_ML07(h):
     ops = h.store.ops("u1")
     assert any(o["op"] == "create" and o["actor"] == "extractor" for o in ops)
     assert any(o["op"] == "archive" and o["actor"] == "user" for o in ops)
+
+
+class FakeReranker:
+    def __init__(self, fn):
+        self.fn, self.fail = fn, False
+
+    def score(self, q, docs):
+        if self.fail:
+            raise RuntimeError("down")
+        return [self.fn(q, d) for d in docs]
+
+
+def test_rerank_gate_abstains_and_falls_back_MR10_MQ07():
+    rr = FakeReranker(lambda q, d: 0.0 if "떡볶이" in q and "떡볶이" in d else -12.0)
+    hh = Harness(cfg=Config(dense_floor=0.15, bm25_floor=0.1))
+    hh.eng.reranker = rr
+    m = hh.say("나 매운 떡볶이 좋아해", day=2)
+    assert m in sources(hh.recall("떡볶이 좋아하는 거 알지?", day=3))
+    r = hh.recall("내가 좋아하는 매운 음식 말고 다른 거 뭐였지?", day=3)
+    assert r["has_relevant"] is False and r["flags"]["reranked"] is True
+    rr.fail = True
+    r = hh.recall("떡볶이 좋아하는 거 알지?", day=4)
+    assert r["flags"]["reranked"] is False and m in sources(r)

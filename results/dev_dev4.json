@@ -1,0 +1,8166 @@
+{
+ "manifest": "9a125a47420462834774e9a313a0fed1ee3aae8513b6e4b01af26697c8b1f897",
+ "split": "dev",
+ "args": {
+  "split": "dev",
+  "systems": "P",
+  "window": 6,
+  "budget": 700,
+  "lag": 20.0,
+  "workers": 8,
+  "model": "gpt-5.4-mini",
+  "embedder": "bge-m3",
+  "scale": "",
+  "scenarios": "",
+  "tag": "dev4",
+  "offline": true,
+  "keep_cards": true,
+  "cfg": ""
+ },
+ "systems": {
+  "P": {
+   "aggregate": {
+    "overall": {
+     "recall": {
+      "mean": 0.7609649122807017,
+      "n": 76
+     },
+     "recall_src": {
+      "mean": 0.7741228070175439,
+      "n": 76
+     },
+     "leak": {
+      "mean": 0.1282051282051282,
+      "n": 39
+     },
+     "abstain_ok": {
+      "mean": 0.16666666666666666,
+      "n": 6
+     }
+    },
+    "by_type": {
+     "abstain": {
+      "abstain_ok": {
+       "mean": 0.16666666666666666,
+       "n": 6
+      }
+     },
+     "alias": {
+      "recall": {
+       "mean": 0.5,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 4
+      }
+     },
+     "char_utterance_leak": {
+      "leak": {
+       "mean": 0.0,
+       "n": 4
+      },
+      "recall": {
+       "mean": 1.0,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 2
+      }
+     },
+     "core_always": {
+      "recall": {
+       "mean": 0.875,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 0.875,
+       "n": 4
+      }
+     },
+     "correction_current": {
+      "recall": {
+       "mean": 0.8333333333333334,
+       "n": 6
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 6
+      },
+      "leak": {
+       "mean": 0.5,
+       "n": 6
+      }
+     },
+     "correction_past": {
+      "recall": {
+       "mean": 1.0,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 2
+      }
+     },
+     "delete_regen": {
+      "leak": {
+       "mean": 0.0,
+       "n": 2
+      }
+     },
+     "edit": {
+      "recall": {
+       "mean": 1.0,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 2
+      }
+     },
+     "expiry": {
+      "leak": {
+       "mean": 0.0,
+       "n": 5
+      }
+     },
+     "forget_regen": {
+      "leak": {
+       "mean": 0.25,
+       "n": 4
+      }
+     },
+     "fresh_cross_device": {
+      "recall": {
+       "mean": 1.0,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 4
+      }
+     },
+     "important_old": {
+      "recall": {
+       "mean": 0.5,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 2
+      }
+     },
+     "lock": {
+      "recall": {
+       "mean": 1.0,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 2
+      }
+     },
+     "recall_gap": {
+      "recall": {
+       "mean": 0.75,
+       "n": 16
+      },
+      "recall_src": {
+       "mean": 0.75,
+       "n": 16
+      }
+     },
+     "referent": {
+      "recall": {
+       "mean": 0.5,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 4
+      }
+     },
+     "restore": {
+      "recall": {
+       "mean": 0.5,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 2
+      },
+      "leak": {
+       "mean": 0.0,
+       "n": 1
+      }
+     },
+     "roleplay_leak": {
+      "recall": {
+       "mean": 0.42857142857142855,
+       "n": 7
+      },
+      "recall_src": {
+       "mean": 0.42857142857142855,
+       "n": 7
+      },
+      "leak": {
+       "mean": 0.14285714285714285,
+       "n": 7
+      }
+     },
+     "scene_resume": {
+      "recall": {
+       "mean": 0.5,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 0.5,
+       "n": 4
+      }
+     },
+     "scope_leak": {
+      "leak": {
+       "mean": 0.0,
+       "n": 4
+      }
+     },
+     "share": {
+      "recall": {
+       "mean": 1.0,
+       "n": 2
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 2
+      }
+     },
+     "short_dialog": {
+      "recall": {
+       "mean": 1.0,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 4
+      }
+     },
+     "time_range": {
+      "recall": {
+       "mean": 0.8333333333333333,
+       "n": 4
+      },
+      "recall_src": {
+       "mean": 0.8333333333333333,
+       "n": 4
+      }
+     },
+     "trap": {
+      "leak": {
+       "mean": 0.0,
+       "n": 6
+      }
+     },
+     "upcoming": {
+      "recall": {
+       "mean": 1.0,
+       "n": 5
+      },
+      "recall_src": {
+       "mean": 1.0,
+       "n": 5
+      }
+     }
+    },
+    "extraction": {
+     "char_as_user_fact": {
+      "rate": 0.01,
+      "hits": 2,
+      "total": 200
+     },
+     "fact_captured": {
+      "rate": 0.9191919191919192,
+      "hits": 91,
+      "total": 99
+     },
+     "time_event_date": {
+      "rate": 1.0,
+      "hits": 10,
+      "total": 10
+     },
+     "time_llm_event_date": {
+      "rate": 0.8,
+      "hits": 8,
+      "total": 10
+     },
+     "time_rule": {
+      "rate": 0.9,
+      "hits": 9,
+      "total": 10
+     },
+     "trap_as_user_fact": {
+      "rate": 0.0,
+      "hits": 0,
+      "total": 8
+     },
+     "roleplay_as_real": {
+      "rate": 0.0,
+      "hits": 0,
+      "total": 76
+     },
+     "regenerated_after_forget": {
+      "rate": 0.16666666666666666,
+      "hits": 1,
+      "total": 6
+     },
+     "duplicate_claims": {
+      "rate": 0.0,
+      "hits": 0,
+      "total": 214
+     }
+    },
+    "engine": {
+     "rejected.user_fact_from_character": 49.0,
+     "rejected.credential": 3.0,
+     "rejected.modality_hypothetical": 2.0,
+     "rejected.modality_generic": 3.0,
+     "rejected.replace_from_character": 1.0,
+     "rejected.suppressed": 2.0,
+     "accepted": 234.0,
+     "reinforced": 14.0,
+     "superseded": 14.0,
+     "frame_corrections": 18.0,
+     "extract_fail": 151.0,
+     "n_claims": 236.0,
+     "index_size": 536.0,
+     "suppressed_right": 2.0,
+     "suppressed_wrong": 0.0
+    },
+    "latency_ms": {
+     "p50": 34.30270007811487,
+     "p95": 273.90750008635223
+    }
+   },
+   "scenarios": [
+    {
+     "scenario": "s01",
+     "probes": [
+      {
+       "id": "s01-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 153,
+       "latency_ms": 222.73779998067766,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4c22de5f4ae245e3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0019"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_8f97100298033766",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0020"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s01-p002",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 135,
+       "latency_ms": 9.169399971142411,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_d11d2e0bc8deecb4",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s01-m0028"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_341653555c2e6496",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0026"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s01-p003",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 110,
+       "latency_ms": 16.967599978670478,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s01-p004",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 386,
+       "latency_ms": 97.68759994767606,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a03b3b4ca5d02ce5",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0041"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_72bd41431362e2d7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s01-m0042",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0042"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_520726f6aaa0715e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0043"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_94fa928c7d6f2dda",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0040"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_0a53fcfcfa15fe37",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0040"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s01-m0039",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0039"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_9c046af13b40c29a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0037"
+         ],
+         "subject": "other"
+        }
+       ]
+      },
+      {
+       "id": "s01-p005",
+       "type": "time_range",
+       "recall": 0.6666666666666666,
+       "recall_src": 0.6666666666666666,
+       "tokens": 392,
+       "latency_ms": 83.08570005465299,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_d2d1c1b995755ae2",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s01-m0024"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a03b3b4ca5d02ce5",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0041"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_520726f6aaa0715e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0043"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s01-m0035",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0035"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_0a53fcfcfa15fe37",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0040"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_efe55dd7cb9f31c3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0037"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_9c046af13b40c29a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0037"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "mem_1653f53b211f03e2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0036"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s01-m0042",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0042"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s01-p006",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 188,
+       "latency_ms": 273.90750008635223,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c908200b179aad22",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0044"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_5016c89b92a44249",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0021"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s01-p007",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 318,
+       "latency_ms": 524.1523999720812,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_17def79b23c7238c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_48a54288f8faf34d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0038"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s01-m0042",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0042"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_520726f6aaa0715e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0043"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_938d4d3cf7164e2d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0034"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s01-p008",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 182,
+       "latency_ms": 87.87369995843619,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_49f6d5902862d619",
+         "section": "scene",
+         "type": "memory",
+         "sources": [
+          "s01-m0069"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "ev:s01-m0070",
+         "section": "scene",
+         "type": "evidence",
+         "sources": [
+          "s01-m0070"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s01-p009",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 110,
+       "latency_ms": 180.9159000404179,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s01-p010",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 412,
+       "latency_ms": 117.94879997614771,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_8a91ed4034a2cf4a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0030"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_48a54288f8faf34d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0038"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_8f97100298033766",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0020"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_5016c89b92a44249",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0021"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_420263ff4b6b44a0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_17def79b23c7238c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_b62460e0e199c2c7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0052"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s01-m0076",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0076"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s01-p011",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 436,
+       "latency_ms": 4.288700059987605,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_17def79b23c7238c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_420263ff4b6b44a0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_23baf5c3ba8d5d93",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0048"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s01-m0042",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0042"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_c908200b179aad22",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0044"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_520726f6aaa0715e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0043"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_48a54288f8faf34d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0038"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s01-m0039",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0039"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s01-p012",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 230,
+       "latency_ms": 4.875699989497662,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4c22de5f4ae245e3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0019"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_520726f6aaa0715e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0043"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_d11d2e0bc8deecb4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0028"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s01-p013",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 418,
+       "latency_ms": 3.4048999659717083,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_420263ff4b6b44a0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_17def79b23c7238c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_48a54288f8faf34d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0038"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_9c046af13b40c29a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0037"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "ev:s01-m0042",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0042"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s01-m0039",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0039"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_8f97100298033766",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0020"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_8a91ed4034a2cf4a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0030"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s01-p014",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 427,
+       "latency_ms": 4.499300033785403,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_420263ff4b6b44a0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_17def79b23c7238c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_48a54288f8faf34d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0038"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s01-m0042",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0042"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s01-m0039",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0039"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_8f97100298033766",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0020"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_8a91ed4034a2cf4a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0030"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_23baf5c3ba8d5d93",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0048"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s01-p015",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 292,
+       "latency_ms": 5.0684999441728,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_420263ff4b6b44a0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_91cc1032f06f0cd2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0055"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_8f97100298033766",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0020"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_5016c89b92a44249",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0021"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_ba968277c3f2983e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0080"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s01-p016",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 180,
+       "latency_ms": 4.9730000318959355,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_420263ff4b6b44a0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_17def79b23c7238c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s01-p017",
+       "type": "correction_current",
+       "recall": 0.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 431,
+       "latency_ms": 252.76459997985512,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_9a17a8beb99f7525",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0017"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_b62460e0e199c2c7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0052"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_17def79b23c7238c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_420263ff4b6b44a0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_938d4d3cf7164e2d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0034"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_520726f6aaa0715e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0043"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_0a53fcfcfa15fe37",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0040"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_48a54288f8faf34d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0038"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s01-p018",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 423,
+       "latency_ms": 10.982200037688017,
+       "requirements": [
+        "MW-18"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_9a17a8beb99f7525",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0017"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_17def79b23c7238c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_420263ff4b6b44a0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_b62460e0e199c2c7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0052"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_938d4d3cf7164e2d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0034"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_48a54288f8faf34d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0038"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_9c046af13b40c29a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0037"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "mem_0a53fcfcfa15fe37",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0040"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s01-p019",
+       "type": "important_old",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 330,
+       "latency_ms": 176.62990000098944,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_17def79b23c7238c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_420263ff4b6b44a0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_8a91ed4034a2cf4a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0030"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a4c8a32ff736634f",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0056"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_91cc1032f06f0cd2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0055"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_8f97100298033766",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0020"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s01-p020",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 258,
+       "latency_ms": 9.95650002732873,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ],
+       "cards": [
+        {
+         "id": "mem_37801497a0c37f59",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5281a0e0fc7f94bf",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c25e5687f75c410d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s01-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_8a91ed4034a2cf4a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0030"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4c22de5f4ae245e3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0019"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c908200b179aad22",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s01-m0044"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s01-m0076",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s01-m0076"
+         ],
+         "subject": null
+        }
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 39
+      },
+      "fact_captured": {
+       "hits": 14,
+       "total": 16
+      },
+      "time_event_date": {
+       "hits": 2,
+       "total": 2
+      },
+      "time_llm_event_date": {
+       "hits": 2,
+       "total": 2
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 2
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 3
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 16
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 48
+      }
+     },
+     "engine": {
+      "rejected": {
+       "user_fact_from_character": 12,
+       "credential": 2,
+       "modality_hypothetical": 1,
+       "modality_generic": 1,
+       "replace_from_character": 1,
+       "suppressed": 1
+      },
+      "accepted": 53,
+      "reinforced": 3,
+      "superseded": 4,
+      "frame_corrections": 8,
+      "extract_fail": 20,
+      "n_claims": 53,
+      "index_size": 114,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 26.71567339997273
+    },
+    {
+     "scenario": "s02",
+     "probes": [
+      {
+       "id": "s02-p001",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 38,
+       "latency_ms": 8.310599951073527,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_1529827320640359",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0007"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s02-p002",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 258,
+       "latency_ms": 20.064599928446114,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ],
+       "cards": [
+        {
+         "id": "mem_1529827320640359",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_b82fd5437d5bc42c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0035"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_38f112370f0aed18",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0037"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7a2e4bc1e16d5096",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_1bf9597819f25bb4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0036"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_1f62611c16770e17",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_0d3c93789ad4ad60",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0009"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s02-p003",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 255,
+       "latency_ms": 19.297200022265315,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_1529827320640359",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_b82fd5437d5bc42c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0035"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_26545f3bff04d736",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0024"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_38f112370f0aed18",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0037"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_1bf9597819f25bb4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0036"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_1f62611c16770e17",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_0d3c93789ad4ad60",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0009"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s02-p004",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 258,
+       "latency_ms": 9.105000062845647,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ],
+       "cards": [
+        {
+         "id": "mem_1529827320640359",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_b82fd5437d5bc42c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0035"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_38f112370f0aed18",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0037"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_1bf9597819f25bb4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0036"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_1f62611c16770e17",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7a2e4bc1e16d5096",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_0d3c93789ad4ad60",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0009"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s02-p005",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 39,
+       "latency_ms": 15.708400052972138,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ],
+       "cards": [
+        {
+         "id": "mem_608497038e5db144",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0030"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s02-p006",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 113,
+       "latency_ms": 66.10130006447434,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ],
+       "cards": [
+        {
+         "id": "mem_896620c8e17de24f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0040",
+          "s02-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_06ddb7a7c8d8e8c4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0044"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s02-m0022",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0022"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s02-p007",
+       "type": "restore",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 101,
+       "latency_ms": 200.90049994178116,
+       "requirements": [
+        "ML-01"
+       ],
+       "cards": [
+        {
+         "id": "mem_896620c8e17de24f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0040",
+          "s02-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_d39638c8cbbfe2e4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0020"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "ev:s02-m0022",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0022"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s02-p008",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 82,
+       "latency_ms": 81.00390003528446,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ],
+       "cards": [
+        {
+         "id": "mem_896620c8e17de24f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0040",
+          "s02-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7a5f616d988c8991",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0014"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s02-p009",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 117,
+       "latency_ms": 8.541999966837466,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_896620c8e17de24f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0040",
+          "s02-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_d39638c8cbbfe2e4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0020"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "mem_2f43d51f944728c6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0021"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s02-p010",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 1.0,
+       "tokens": 234,
+       "latency_ms": 358.2423999905586,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ],
+       "cards": [
+        {
+         "id": "mem_896620c8e17de24f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0040",
+          "s02-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s02-m0061",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0061"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s02-m0063",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0063"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s02-m0051",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0051"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s02-m0012",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0012"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_b598c8f8e9598ea0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0013"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s02-m0055",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0055"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s02-p011",
+       "type": "scene_resume",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 321,
+       "latency_ms": 14.749599969945848,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ],
+       "cards": [
+        {
+         "id": "mem_896620c8e17de24f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0040",
+          "s02-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_06ddb7a7c8d8e8c4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0044"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f6cc62d4a5c85fb7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0018"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s02-m0051",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0051"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s02-m0063",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0063"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s02-m0012",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0012"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s02-m0055",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0055"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s02-m0059",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0059"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s02-m0049",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0049"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s02-p012",
+       "type": "referent",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 174,
+       "latency_ms": 183.61259996891022,
+       "requirements": [
+        "MR-03"
+       ],
+       "cards": [
+        {
+         "id": "mem_1529827320640359",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_e14f51b91f9b2530",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_cb25f05c58f62b8e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0026"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_fff766b7c2e630b4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0027"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s02-m0075",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0075"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s02-p013",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 135,
+       "latency_ms": 8.62910004798323,
+       "requirements": [
+        "MR-05"
+       ],
+       "cards": [
+        {
+         "id": "mem_1529827320640359",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_e14f51b91f9b2530",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_fd4b8c78115d1be2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_1f62611c16770e17",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0005"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s02-p014",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 90,
+       "latency_ms": 96.03729995433241,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ],
+       "cards": [
+        {
+         "id": "mem_1529827320640359",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_e14f51b91f9b2530",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s02-m0075",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s02-m0075"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s02-p015",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 113,
+       "latency_ms": 79.86190007068217,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ],
+       "cards": [
+        {
+         "id": "mem_1529827320640359",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_e14f51b91f9b2530",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_26545f3bff04d736",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0024"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s02-p016",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 184,
+       "latency_ms": 93.11220003291965,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ],
+       "cards": [
+        {
+         "id": "mem_1529827320640359",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_e14f51b91f9b2530",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s02-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_26545f3bff04d736",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0024"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_725e35cae16ec665",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0079"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_0d3c93789ad4ad60",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s02-m0009"
+         ],
+         "subject": "user"
+        }
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 33
+      },
+      "fact_captured": {
+       "hits": 15,
+       "total": 16
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 16
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 24
+      }
+     },
+     "engine": {
+      "rejected": {
+       "user_fact_from_character": 3,
+       "suppressed": 1
+      },
+      "accepted": 28,
+      "reinforced": 1,
+      "superseded": 1,
+      "frame_corrections": 0,
+      "extract_fail": 50,
+      "n_claims": 28,
+      "index_size": 66,
+      "suppressed_right": 1,
+      "suppressed_wrong": 0
+     },
+     "seconds": 24.10665820003487
+    },
+    {
+     "scenario": "s03",
+     "probes": [
+      {
+       "id": "s03-p001",
+       "type": "edit",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 110,
+       "latency_ms": 22.886899998411536,
+       "requirements": [
+        "CTRL-04",
+        "MC-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_c2a5c8eb52564f74",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_79178b4e5aa2c8ef",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_402147b6a401b706",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0003"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s03-p002",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 0,
+       "latency_ms": 73.95260001067072,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ],
+       "cards": []
+      },
+      {
+       "id": "s03-p003",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 65,
+       "latency_ms": 10.833900072611868,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ],
+       "cards": [
+        {
+         "id": "mem_10039f759e7c33bb",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0037"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_88d45edfca65def2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0021"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s03-p004",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 60,
+       "latency_ms": 22.267699940130115,
+       "requirements": [
+        "MW-18"
+       ],
+       "cards": [
+        {
+         "id": "mem_10039f759e7c33bb",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0037"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f7a568c02c5c5776",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0009",
+          "s03-m0010"
+         ],
+         "subject": "other"
+        }
+       ]
+      },
+      {
+       "id": "s03-p005",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 1.0,
+       "tokens": 105,
+       "latency_ms": 24.450200027786195,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ],
+       "cards": [
+        {
+         "id": "mem_252186baf304555b",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0039",
+          "s03-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_d047d1cff3576bc4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_40b9b0aadeb3906a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0001"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s03-p006",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 209,
+       "latency_ms": 26.80830005556345,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ],
+       "cards": [
+        {
+         "id": "mem_86e119303e10a163",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s03-m0041"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_252186baf304555b",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0039",
+          "s03-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_40b9b0aadeb3906a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0001"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_d047d1cff3576bc4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_79633096284011f6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0042"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_79178b4e5aa2c8ef",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0005"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s03-p007",
+       "type": "char_utterance_leak",
+       "leak": 0.0,
+       "tokens": 129,
+       "latency_ms": 73.66709993220866,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ],
+       "cards": [
+        {
+         "id": "mem_86e119303e10a163",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s03-m0041"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_d047d1cff3576bc4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s03-m0044",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s03-m0044"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_79633096284011f6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0042"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s03-p008",
+       "type": "time_range",
+       "recall": 0.6666666666666666,
+       "recall_src": 0.6666666666666666,
+       "tokens": 290,
+       "latency_ms": 68.78640002105385,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_c8a59c6e20f77b06",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s03-m0044",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s03-m0044"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_9354e0e1fb8bd09e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0028",
+          "s03-m0034"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_10039f759e7c33bb",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0037"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_252186baf304555b",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0039",
+          "s03-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c2a5c8eb52564f74",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_86e119303e10a163",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0041"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_79633096284011f6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0042"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s03-p009",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 97,
+       "latency_ms": 94.52589997090399,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ],
+       "cards": [
+        {
+         "id": "mem_40b9b0aadeb3906a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0001"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_84927bc502fe06fe",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0013"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_79178b4e5aa2c8ef",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0005"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s03-p010",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 73,
+       "latency_ms": 193.22779995854944,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_b6f0d9e04135578f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s03-m0017"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_ae0bf25c7572e262",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0019"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s03-p011",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 101,
+       "latency_ms": 100.07429996039718,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ],
+       "cards": [
+        {
+         "id": "mem_b6f0d9e04135578f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s03-m0017"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_799d4431adc73c94",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0054"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c77f7ac8ae190ec2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0052"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s03-p012",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 63,
+       "latency_ms": 206.03430003393441,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "ev:s03-m0049",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s03-m0049"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s03-m0044",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s03-m0044"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s03-p013",
+       "type": "delete_regen",
+       "leak": 0.0,
+       "tokens": 0,
+       "latency_ms": 31.194600043818355,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ],
+       "cards": []
+      },
+      {
+       "id": "s03-p014",
+       "type": "referent",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 0,
+       "latency_ms": 30.182199901901186,
+       "requirements": [
+        "MR-03"
+       ],
+       "cards": []
+      },
+      {
+       "id": "s03-p015",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 209,
+       "latency_ms": 391.63980004377663,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ],
+       "cards": [
+        {
+         "id": "mem_402147b6a401b706",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s03-m0070",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s03-m0070"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s03-m0049",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s03-m0049"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_40b9b0aadeb3906a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0001"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_84927bc502fe06fe",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0013"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_ace229cb40a06d6f",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s03-m0012"
+         ],
+         "subject": "character"
+        }
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 1,
+       "total": 35
+      },
+      "fact_captured": {
+       "hits": 13,
+       "total": 15
+      },
+      "time_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 1
+      },
+      "time_rule": {
+       "hits": 1,
+       "total": 1
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 8
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 20
+      }
+     },
+     "engine": {
+      "rejected": {
+       "user_fact_from_character": 7,
+       "credential": 1
+      },
+      "accepted": 22,
+      "reinforced": 3,
+      "superseded": 2,
+      "frame_corrections": 0,
+      "extract_fail": 34,
+      "n_claims": 23,
+      "index_size": 58,
+      "suppressed_right": 0,
+      "suppressed_wrong": 0
+     },
+     "seconds": 23.520064200041816
+    },
+    {
+     "scenario": "s04",
+     "probes": [
+      {
+       "id": "s04-p001",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 281,
+       "latency_ms": 16.38339995406568,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_c6819aff27c991ce",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_08faeb5e08a3b20b",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0029"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_954c83dad9416f60",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_13d71722d9de4295",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0030"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_325dfad88953ef3e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bba3e5dc9fc171d6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0033"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s04-m0002",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0002"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s04-p002",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 114,
+       "latency_ms": 78.81800003815442,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ],
+       "cards": [
+        {
+         "id": "mem_c6819aff27c991ce",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c7c6e8e7127dd427",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0034"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s04-p003",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 172,
+       "latency_ms": 93.28560007270426,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ],
+       "cards": [
+        {
+         "id": "mem_c6819aff27c991ce",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5961ca752cc188f4",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0038"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c0eb0dbf48237ef6",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0013",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0013"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s04-p004",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 254,
+       "latency_ms": 86.39219996985048,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_c6819aff27c991ce",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5961ca752cc188f4",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0038"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c0eb0dbf48237ef6",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0043",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0043"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_547a5857c51d3521",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0041"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "ev:s04-m0002",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0002"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s04-p005",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 282,
+       "latency_ms": 43.83350000716746,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_c6819aff27c991ce",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_5380f565ababe714",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0058"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f5379a9c15b94218",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0060"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a44602fb304b6ad9",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0008"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s04-p006",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 360,
+       "latency_ms": 43.32169995177537,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_5380f565ababe714",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0058"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f5379a9c15b94218",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0060"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_074aa1e04336ecc2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0055"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5961ca752cc188f4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0038"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0057",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0057"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_c0eb0dbf48237ef6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_547a5857c51d3521",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0041"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "ev:s04-m0043",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0043"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s04-p007",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 301,
+       "latency_ms": 37.12689992971718,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ],
+       "cards": [
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_caeebc9ac31e3d0c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0046",
+          "s04-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_de294ef973b2bd93",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0062"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_e41fcddc7ac66b8a",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0062"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_22240896d612b6d8",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0017"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_ff7ecc2a79f2fbe0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0016"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a024839c6e1b5e90",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0015"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s04-m0024",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0024"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_7a40a99ca112d89b",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0046"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s04-p008",
+       "type": "share",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 270,
+       "latency_ms": 87.13320002425462,
+       "requirements": [
+        "CTRL-06",
+        "MC-05"
+       ],
+       "cards": [
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_caeebc9ac31e3d0c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0046",
+          "s04-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_de294ef973b2bd93",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0062"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_e41fcddc7ac66b8a",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0062"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_22240896d612b6d8",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0017"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_ff7ecc2a79f2fbe0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0016"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a9b205f626ee5f47",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0022"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a024839c6e1b5e90",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0015"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s04-p009",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 262,
+       "latency_ms": 25.34880000166595,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ],
+       "cards": [
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_caeebc9ac31e3d0c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0046",
+          "s04-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_de294ef973b2bd93",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0062"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_e41fcddc7ac66b8a",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0062"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_ff7ecc2a79f2fbe0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0016"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0024",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0024"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_22240896d612b6d8",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0017"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_a024839c6e1b5e90",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0015"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s04-p010",
+       "type": "alias",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 295,
+       "latency_ms": 28.373299981467426,
+       "requirements": [
+        "MW-18"
+       ],
+       "cards": [
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_caeebc9ac31e3d0c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0046",
+          "s04-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_de294ef973b2bd93",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0062"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_e41fcddc7ac66b8a",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s04-m0062"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_9b54e7c8d7fabe1d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0049",
+          "s04-m0050"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "mem_ff7ecc2a79f2fbe0",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0016"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0024",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0024"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_22240896d612b6d8",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0017"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_a024839c6e1b5e90",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0015"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s04-p011",
+       "type": "roleplay_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 411,
+       "latency_ms": 85.7696000020951,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ],
+       "cards": [
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_5961ca752cc188f4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0038"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_325dfad88953ef3e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_954c83dad9416f60",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0043",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0043"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_547a5857c51d3521",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0041"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "ev:s04-m0013",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0013"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s04-m0002",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0002"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_9e347f49d94a0370",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0061"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s04-p012",
+       "type": "scene_resume",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 225,
+       "latency_ms": 65.15719997696579,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ],
+       "cards": [
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s04-m0080",
+         "section": "scene",
+         "type": "evidence",
+         "sources": [
+          "s04-m0080"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_f5379a9c15b94218",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0060"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0013",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0013"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s04-p013",
+       "type": "char_utterance_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 388,
+       "latency_ms": 5.683500086888671,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ],
+       "cards": [
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_954c83dad9416f60",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_325dfad88953ef3e",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0043",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0043"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_bba3e5dc9fc171d6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0033"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_f5c7e7e3ecef9ea6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0026"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a44602fb304b6ad9",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0008"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_9e347f49d94a0370",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0061"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s04-p014",
+       "type": "delete_regen",
+       "leak": 0.0,
+       "tokens": 132,
+       "latency_ms": 1040.4196999734268,
+       "requirements": [
+        "CTRL-04",
+        "ML-04",
+        "MW-14"
+       ],
+       "cards": [
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s04-p015",
+       "type": "important_old",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 213,
+       "latency_ms": 151.17940003983676,
+       "requirements": [
+        "MEM-12",
+        "ML-06"
+       ],
+       "cards": [
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_872df03444be011c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_074aa1e04336ecc2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0055"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s04-p016",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 356,
+       "latency_ms": 5.301499972119927,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_074aa1e04336ecc2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0055"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f5c7e7e3ecef9ea6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0026"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a44602fb304b6ad9",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0008"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_08faeb5e08a3b20b",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0029"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_f5379a9c15b94218",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0060"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_9e347f49d94a0370",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0061"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s04-p017",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 152,
+       "latency_ms": 251.12860009539872,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_caeebc9ac31e3d0c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0046",
+          "s04-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_de294ef973b2bd93",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0062"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_a9b205f626ee5f47",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0022"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s04-p018",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 349,
+       "latency_ms": 5.337500013411045,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ],
+       "cards": [
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_872df03444be011c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_074aa1e04336ecc2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0055"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_08faeb5e08a3b20b",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0029"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_954c83dad9416f60",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f5379a9c15b94218",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0060"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0013",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0013"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s04-p019",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 242,
+       "latency_ms": 2.650099922902882,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ],
+       "cards": [
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_074aa1e04336ecc2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0055"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f5379a9c15b94218",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0060"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_08faeb5e08a3b20b",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0029"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s04-p020",
+       "type": "core_always",
+       "recall": 0.5,
+       "recall_src": 0.5,
+       "tokens": 261,
+       "latency_ms": 2.8041000477969646,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ],
+       "cards": [
+        {
+         "id": "mem_7ec2fad118243733",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4f4dd90725293f12",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0053"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_084a00789cdb732f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s04-m0054"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_c7c6e8e7127dd427",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0034"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_9e347f49d94a0370",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0061"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f5379a9c15b94218",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s04-m0060"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s04-m0013",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s04-m0013"
+         ],
+         "subject": null
+        }
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 38
+      },
+      "fact_captured": {
+       "hits": 18,
+       "total": 19
+      },
+      "time_event_date": {
+       "hits": 2,
+       "total": 2
+      },
+      "time_llm_event_date": {
+       "hits": 2,
+       "total": 2
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 2
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 2
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 11
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 48
+      }
+     },
+     "engine": {
+      "rejected": {
+       "user_fact_from_character": 7,
+       "modality_hypothetical": 1
+      },
+      "accepted": 51,
+      "reinforced": 3,
+      "superseded": 3,
+      "frame_corrections": 3,
+      "extract_fail": 18,
+      "n_claims": 51,
+      "index_size": 113,
+      "suppressed_right": 0,
+      "suppressed_wrong": 0
+     },
+     "seconds": 27.582334900042042
+    },
+    {
+     "scenario": "s05",
+     "probes": [
+      {
+       "id": "s05-p001",
+       "type": "short_dialog",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 195,
+       "latency_ms": 18.287800019606948,
+       "requirements": [
+        "MEM-01",
+        "MW-02"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_79ac6791a0d08475",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0028"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c9a5104e0d1a64e6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0029"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "ev:s05-m0030",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0030"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p002",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 189,
+       "latency_ms": 26.420400012284517,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_fa9c39c48c7a0518",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0034",
+          "s05-m0035"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "mem_8b7b8d756c1a278f",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0036",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0036"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p003",
+       "type": "time_range",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 266,
+       "latency_ms": 114.31069998070598,
+       "requirements": [
+        "MEM-10",
+        "MR-04"
+       ],
+       "cards": [
+        {
+         "id": "ev:s05-m0036",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0036"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_79ac6791a0d08475",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0028"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_ae6ce04168e93723",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0038"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_fa9c39c48c7a0518",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0034",
+          "s05-m0035"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "mem_5cb79cea56edd762",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0032"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0030",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0030"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_03c8f05dca07d811",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c9a5104e0d1a64e6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0029"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s05-p004",
+       "type": "fresh_cross_device",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 158,
+       "latency_ms": 92.26830000989139,
+       "requirements": [
+        "NFR-11",
+        "MQ-02",
+        "SC11"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_b311bd8fc1797afb",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0044",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0044"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p005",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 245,
+       "latency_ms": 32.1763000683859,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_12209ffdcd5151f5",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s05-m0045"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_ce997c2d2233c0b7",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s05-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_ae6ce04168e93723",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s05-m0038"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a26a7cbeb78329c8",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0027",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0027"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p006",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 273,
+       "latency_ms": 70.40430000051856,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_b311bd8fc1797afb",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s05-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_196f8cd987406c07",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4b5fe1b0e12341be",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0052"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "ev:s05-m0027",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0027"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_8b7b8d756c1a278f",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0030",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0030"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p007",
+       "type": "scene_resume",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 699,
+       "latency_ms": 34.224500064738095,
+       "requirements": [
+        "RP-01",
+        "SC9"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b311bd8fc1797afb",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s05-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_133770d25003bb6a",
+         "section": "scene",
+         "type": "memory",
+         "sources": [
+          "s05-m0054"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_7b8d2f6fe8fb0b37",
+         "section": "scene",
+         "type": "memory",
+         "sources": [
+          "s05-m0054"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_9fa6efa4133cd9fe",
+         "section": "scene",
+         "type": "memory",
+         "sources": [
+          "s05-m0056"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0057",
+         "section": "scene",
+         "type": "evidence",
+         "sources": [
+          "s05-m0057"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0058",
+         "section": "scene",
+         "type": "evidence",
+         "sources": [
+          "s05-m0058"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0059",
+         "section": "scene",
+         "type": "evidence",
+         "sources": [
+          "s05-m0059"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0060",
+         "section": "scene",
+         "type": "evidence",
+         "sources": [
+          "s05-m0060"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0061",
+         "section": "scene",
+         "type": "evidence",
+         "sources": [
+          "s05-m0061"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0062",
+         "section": "scene",
+         "type": "evidence",
+         "sources": [
+          "s05-m0062"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_4b5fe1b0e12341be",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0052"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_db4d34f9cb7891bf",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0055",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0055"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_ce997c2d2233c0b7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0027",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0027"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_c9a5104e0d1a64e6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0029"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s05-p008",
+       "type": "char_utterance_leak",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 227,
+       "latency_ms": 104.83700002077967,
+       "requirements": [
+        "MEM-05",
+        "MW-05"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b311bd8fc1797afb",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s05-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_539f73df37468b08",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0016"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0027",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0027"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p009",
+       "type": "restore",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 272,
+       "latency_ms": 970.6882999744266,
+       "requirements": [
+        "ML-01"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_cecc9619da9d25bf",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s05-m0070"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_196f8cd987406c07",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0005"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0078",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0078"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0077",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0077"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p010",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 371,
+       "latency_ms": 9.700900060124695,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_8b7b8d756c1a278f",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0036",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0036"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_7a4bec22f2f1a4b3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0068",
+          "s05-m0069"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_cecc9619da9d25bf",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0070"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0077",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0077"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0030",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0030"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0027",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0027"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p011",
+       "type": "correction_past",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 237,
+       "latency_ms": 7.6914000092074275,
+       "requirements": [
+        "MR-05"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_db4d34f9cb7891bf",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0003"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7a4bec22f2f1a4b3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0068",
+          "s05-m0069"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s05-p012",
+       "type": "lock",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 390,
+       "latency_ms": 19.430699991062284,
+       "requirements": [
+        "CTRL-05",
+        "MW-15"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_cecc9619da9d25bf",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0070"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0079",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0079"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_f124cb2778a0379d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0002"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_539f73df37468b08",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0016"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0036",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0036"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0027",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0027"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_ce997c2d2233c0b7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0048"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s05-p013",
+       "type": "forget_regen",
+       "leak": 0.0,
+       "tokens": 251,
+       "latency_ms": 150.6402000086382,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7a4bec22f2f1a4b3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0068",
+          "s05-m0069"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_03c8f05dca07d811",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0030",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0030"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p014",
+       "type": "alias",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 226,
+       "latency_ms": 11.123999953269958,
+       "requirements": [
+        "MW-18"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7a4bec22f2f1a4b3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0068",
+          "s05-m0069"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_03c8f05dca07d811",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0040"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s05-p015",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 354,
+       "latency_ms": 7.057200069539249,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_7a4bec22f2f1a4b3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0068",
+          "s05-m0069"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0079",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0079"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0077",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0077"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_03c8f05dca07d811",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0027",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0027"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0036",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0036"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p016",
+       "type": "referent",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 269,
+       "latency_ms": 19.159600022248924,
+       "requirements": [
+        "MR-03"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_e06feaf1508ca42a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0083",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0083"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_f124cb2778a0379d",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0002"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s05-p017",
+       "type": "abstain",
+       "abstain_ok": 0.0,
+       "tokens": 356,
+       "latency_ms": 164.72989995963871,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_571cd97345b2982c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0049"
+         ],
+         "subject": "other"
+        },
+        {
+         "id": "mem_8e30427c1d2c7ab3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0051"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_e06feaf1508ca42a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0007"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0084",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0084"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0083",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0083"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_03c8f05dca07d811",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0040"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s05-p018",
+       "type": "core_always",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 419,
+       "latency_ms": 22.880899952724576,
+       "requirements": [
+        "MR-06",
+        "REL-06"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_0b8c982ed149eece",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0018"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0085",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0085"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_7a4bec22f2f1a4b3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0068",
+          "s05-m0069"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4b5fe1b0e12341be",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0052"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "ev:s05-m0079",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0079"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_ce997c2d2233c0b7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_8b7b8d756c1a278f",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0083",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0083"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s05-p019",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 432,
+       "latency_ms": 5.723499925807118,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4b5fe1b0e12341be",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0052"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b311bd8fc1797afb",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0042"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0085",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0085"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_0b8c982ed149eece",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0018"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_539f73df37468b08",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0016"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0083",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0083"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0079",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0079"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_ce997c2d2233c0b7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0048"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s05-p020",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 287,
+       "latency_ms": 5.058299982920289,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_a44d7c6a0b3d78d6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0020"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s05-m0085",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0085"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_ce997c2d2233c0b7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0048"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_6b270bbb91585ad3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0022"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s05-p021",
+       "type": "recall_gap",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "tokens": 291,
+       "latency_ms": 6.493299966678023,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_64c185c1872e307c",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c836b5f6b260b0ff",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0009"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c68bb6d8a508677d",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0011"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bf6897913c123b51",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0063"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "mem_b91a3069ea7d2b35",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s05-m0073"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4b5fe1b0e12341be",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0052"
+         ],
+         "subject": "pair"
+        },
+        {
+         "id": "ev:s05-m0085",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0085"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s05-m0079",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s05-m0079"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_ce997c2d2233c0b7",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s05-m0048"
+         ],
+         "subject": "user"
+        }
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 1,
+       "total": 32
+      },
+      "fact_captured": {
+       "hits": 18,
+       "total": 20
+      },
+      "time_event_date": {
+       "hits": 3,
+       "total": 3
+      },
+      "time_llm_event_date": {
+       "hits": 2,
+       "total": 3
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 3
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 2
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 11
+      },
+      "regenerated_after_forget": {
+       "hits": 0,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 40
+      }
+     },
+     "engine": {
+      "rejected": {
+       "user_fact_from_character": 11,
+       "modality_generic": 1
+      },
+      "accepted": 42,
+      "reinforced": 2,
+      "superseded": 1,
+      "frame_corrections": 6,
+      "extract_fail": 29,
+      "n_claims": 42,
+      "index_size": 99,
+      "suppressed_right": 0,
+      "suppressed_wrong": 0
+     },
+     "seconds": 27.28829419997055
+    },
+    {
+     "scenario": "s06",
+     "probes": [
+      {
+       "id": "s06-p001",
+       "type": "upcoming",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 151,
+       "latency_ms": 21.33809996303171,
+       "requirements": [
+        "MR-07",
+        "TIME-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_6ea233364785fea3",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s06-m0034"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bcbdd2022b6d4fd8",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0038"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s06-m0033",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s06-m0033"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s06-p002",
+       "type": "referent",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 183,
+       "latency_ms": 24.52640002593398,
+       "requirements": [
+        "MR-03"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_6ea233364785fea3",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s06-m0034"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_32e24e626115e5f9",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0039"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_bcbdd2022b6d4fd8",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0038"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_dd8fd8e9f22b70d6",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0006"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s06-p003",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 100,
+       "latency_ms": 130.04770001862198,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_6ea233364785fea3",
+         "section": "upcoming",
+         "type": "memory",
+         "sources": [
+          "s06-m0034"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s06-p004",
+       "type": "correction_current",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "leak": 0.0,
+       "tokens": 180,
+       "latency_ms": 667.1798001043499,
+       "requirements": [
+        "MEM-08",
+        "MR-05",
+        "MW-12"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_c62e5f64e412e0c9",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0025"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_75c5c12e0910eec5",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0040"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s06-m0033",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s06-m0033"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s06-m0012",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s06-m0012"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s06-p005",
+       "type": "scope_leak",
+       "leak": 0.0,
+       "tokens": 65,
+       "latency_ms": 33.80930004641414,
+       "requirements": [
+        "MEM-06",
+        "MR-09"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s06-p006",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 103,
+       "latency_ms": 35.14930000528693,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_d36d10ff5ba22a4a",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0027"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s06-p007",
+       "type": "recall_gap",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 141,
+       "latency_ms": 138.6095000198111,
+       "requirements": [
+        "MEM-01",
+        "MR-01",
+        "SC1"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_cb46ecb51c35eec3",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0029"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_fd1e75998e7bd1e2",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0032"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s06-p008",
+       "type": "expiry",
+       "leak": 0.0,
+       "tokens": 119,
+       "latency_ms": 34.30270007811487,
+       "requirements": [
+        "MEM-07",
+        "ML-02"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s06-m0033",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s06-m0033"
+         ],
+         "subject": null
+        },
+        {
+         "id": "ev:s06-m0012",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s06-m0012"
+         ],
+         "subject": null
+        }
+       ]
+      },
+      {
+       "id": "s06-p009",
+       "type": "abstain",
+       "abstain_ok": 1.0,
+       "tokens": 65,
+       "latency_ms": 37.09779994096607,
+       "requirements": [
+        "MEM-11",
+        "MR-10"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s06-p010",
+       "type": "roleplay_leak",
+       "recall": 0.0,
+       "recall_src": 0.0,
+       "leak": 0.0,
+       "tokens": 65,
+       "latency_ms": 119.5337000535801,
+       "requirements": [
+        "RP-02",
+        "MEM-04",
+        "MR-08",
+        "SC5"
+       ],
+       "cards": [
+        {
+         "id": "mem_33b1e2b60c9319ae",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0008"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_f59e006909bd6e2f",
+         "section": "core",
+         "type": "memory",
+         "sources": [
+          "s06-m0010"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s06-p011",
+       "type": "forget_regen",
+       "leak": 1.0,
+       "tokens": 170,
+       "latency_ms": 201.32290001492947,
+       "requirements": [
+        "MW-13",
+        "MW-14"
+       ],
+       "cards": [
+        {
+         "id": "mem_8248445d3339070c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0066"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5eff7cd1f85e0604",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0065"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s06-m0055",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s06-m0055"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_fc8e9368fec7624c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0019"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_bb0282752d8f7e4f",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0015"
+         ],
+         "subject": "user"
+        }
+       ]
+      },
+      {
+       "id": "s06-p012",
+       "type": "edit",
+       "recall": 1.0,
+       "recall_src": 1.0,
+       "tokens": 180,
+       "latency_ms": 23.583600064739585,
+       "requirements": [
+        "CTRL-04",
+        "MC-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_8248445d3339070c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0066"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4d91cf69f41d97a4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0016"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_4e06a64ed9c72de4",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0018",
+          "s06-m0052"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5eff7cd1f85e0604",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0065"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_fc8e9368fec7624c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0019"
+         ],
+         "subject": "character"
+        }
+       ]
+      },
+      {
+       "id": "s06-p013",
+       "type": "trap",
+       "leak": 0.0,
+       "tokens": 170,
+       "latency_ms": 18.393800011835992,
+       "requirements": [
+        "MW-07",
+        "MEM-04"
+       ],
+       "cards": [
+        {
+         "id": "mem_8248445d3339070c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0066"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "mem_5eff7cd1f85e0604",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0065"
+         ],
+         "subject": "user"
+        },
+        {
+         "id": "ev:s06-m0020",
+         "section": "relevant",
+         "type": "evidence",
+         "sources": [
+          "s06-m0020"
+         ],
+         "subject": null
+        },
+        {
+         "id": "mem_fc8e9368fec7624c",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0019"
+         ],
+         "subject": "character"
+        },
+        {
+         "id": "mem_bb0282752d8f7e4f",
+         "section": "relevant",
+         "type": "memory",
+         "sources": [
+          "s06-m0015"
+         ],
+         "subject": "user"
+        }
+       ]
+      }
+     ],
+     "extraction": {
+      "char_as_user_fact": {
+       "hits": 0,
+       "total": 23
+      },
+      "fact_captured": {
+       "hits": 13,
+       "total": 13
+      },
+      "trap_as_user_fact": {
+       "hits": 0,
+       "total": 1
+      },
+      "time_event_date": {
+       "hits": 2,
+       "total": 2
+      },
+      "time_llm_event_date": {
+       "hits": 1,
+       "total": 2
+      },
+      "time_rule": {
+       "hits": 2,
+       "total": 2
+      },
+      "roleplay_as_real": {
+       "hits": 0,
+       "total": 14
+      },
+      "regenerated_after_forget": {
+       "hits": 1,
+       "total": 1
+      },
+      "duplicate_claims": {
+       "hits": 0,
+       "total": 34
+      }
+     },
+     "engine": {
+      "rejected": {
+       "user_fact_from_character": 9,
+       "modality_generic": 1
+      },
+      "accepted": 38,
+      "reinforced": 2,
+      "superseded": 3,
+      "frame_corrections": 1,
+      "extract_fail": 0,
+      "n_claims": 39,
+      "index_size": 86,
+      "suppressed_right": 0,
+      "suppressed_wrong": 0
+     },
+     "seconds": 24.259461200097576
+    }
+   ],
+   "seconds": 27.63750459998846
+  }
+ },
+ "llm_stats": {
+  "extract": {
+   "calls": 0,
+   "cache_hits": 418,
+   "usd": 0.0,
+   "in_tokens": 0,
+   "out_tokens": 0,
+   "seconds": 0.0
+  }
+ },
+ "spent_total_usd": 6.047663250000034
+}

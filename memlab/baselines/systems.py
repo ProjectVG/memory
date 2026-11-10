@@ -58,8 +58,8 @@ def _ts(s) -> float:
 
 
 class EngineSystem:
-    def __init__(self, llm, embedder, cfg: Config, lag_s: float = 20.0):
-        self.eng = MemoryEngine(Store(":memory:"), llm, embedder, cfg)
+    def __init__(self, llm, embedder, cfg: Config, lag_s: float = 20.0, reranker=None):
+        self.eng = MemoryEngine(Store(":memory:"), llm, embedder, cfg, reranker=reranker)
         self.lag = lag_s
         self.name = cfg.name
 
@@ -78,9 +78,9 @@ class EngineSystem:
     def control(self, action, target, ts, new_text=None, share_with=None):
         self.eng.control_by_message(action, target, ts=ts, new_text=new_text, share_with=share_with)
 
-    def recall(self, user, char, text, now, scene, budget):
+    def recall(self, user, char, text, now, scene, budget, debug=False):
         return self.eng.recall({"user_id": user, "character_id": char, "text": text, "now": now,
-                                "scene": scene, "budget_tokens": budget})
+                                "scene": scene, "budget_tokens": budget, "debug": debug})
 
     def claims_view(self, user):
         sup = self.eng._superseded_set(user)

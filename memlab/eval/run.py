@@ -45,6 +45,7 @@ VARIANTS = {
     "P-dense": {"search_mode": "dense", "name": "P-search-dense"},
     "P-nodecay": {"decay": False, "name": "P-no-decay"},
     "P-e5": {"name": "P-emb-e5"},
+    "P-norerank": {"rerank": False, "name": "P-no-rerank"},
 }
 
 _shared = {}
@@ -78,7 +79,8 @@ def make_system(key: str, args, cfg_over: dict):
         s = EngineSystem(llm, e5, cfg, lag_s=args.lag)
         s.eng.xindex = __import__("memlab.index", fromlist=["SearchIndex"]).SearchIndex(emb, "kiwi")
         return s
-    return EngineSystem(llm, emb, cfg, lag_s=args.lag)
+    rr = shared("rerank", lambda: __import__("memlab.rerank", fromlist=["Reranker"]).Reranker()) if args.rerank else None
+    return EngineSystem(llm, emb, cfg, lag_s=args.lag, reranker=rr)
 
 
 def load_distractors(names: list[str]) -> list[dict]:
@@ -93,7 +95,7 @@ def load_distractors(names: list[str]) -> list[dict]:
     return out
 
 
-def run_scenario(sc, key: str, args, cfg_over: dict, distractors: list[dict]) -> dict:
+def run_scenario(sc, key: str, args, cfg_over: dict, distractors: list[dict], on_probe=None) -> dict:
     sysm = make_system(key, args, cfg_over)
     u = sc.user["user_id"]
     first_char = sc.characters[0]["character_id"]
@@ -123,12 +125,24 @@ def run_scenario(sc, key: str, args, cfg_over: dict, distractors: list[dict]) ->
             scene = None
             if e.get("scene_id"):
                 scene = e["scene_id"] if e["scene_id"] in explicit else "resume"
-            res = sysm.recall(u, e["character_id"], e["query"], e["ts"], scene, args.budget)
+            if args.keep_cards and hasattr(sysm, "eng"):
+                res = sysm.recall(u, e["character_id"], e["query"], e["ts"], scene, args.budget, debug=True)
+            else:
+                res = sysm.recall(u, e["character_id"], e["query"], e["ts"], scene, args.budget)
+            if on_probe is not None:
+                on_probe(sysm, e, res)
             win = hist[e["character_id"]][-args.window:] if args.window > 0 else []
             s = score_probe(e, res, win)
             s["requirements"] = PROBE_REQ[e["probe_type"]]
             if args.keep_cards:
                 s["cards"] = [{k: cd.get(k) for k in ("id", "section", "type", "sources", "subject")} for cd in res["cards"]]
+                fl = res.get("flags") or {}
+                s["top_dense"], s["top_bm25"] = fl.get("top_dense"), fl.get("top_bm25")
+                dbg = res.get("debug") or {}
+                gold = {x for it in e.get("required", []) for x in it["sources"]}
+                gs = [v for v in dbg.values() if gold & set(v["sources"] or [])]
+                s["gold_dense"] = max((v["dense"] for v in gs), default=None)
+                s["gold_bm25"] = max((v["bm25"] for v in gs), default=None)
             probes_out.append(s)
     sysm.flush()
     claims = sysm.claims_view(u)
@@ -146,6 +160,9 @@ def run_scenario(sc, key: str, args, cfg_over: dict, distractors: list[dict]) ->
                  "superseded": mt["superseded"], "frame_corrections": mt["frame_corrections"],
                  "extract_fail": mt["extract_fail"], "n_claims": len(claims),
                  "index_size": sysm.eng.index.size(u)}
+        sup = mt.get("suppressed_msgs", [])
+        extra["suppressed_right"] = sum(sc.messages.get(x, {}).get("label") == "repeat_after_forget" for x in sup)
+        extra["suppressed_wrong"] = sum(sc.messages.get(x, {}).get("label") != "repeat_after_forget" for x in sup)
     return {"scenario": sc.scenario_id, "probes": probes_out, "extraction": ext, "engine": extra,
             "seconds": time.perf_counter() - t_start}
 
@@ -194,13 +211,14 @@ def main(argv=None):
     ap.add_argument("--budget", type=int, default=700)
     ap.add_argument("--lag", type=float, default=20.0)
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--model", default="gpt-5.4-mini")
+    ap.add_argument("--model", default="mix-v1", help="router label; providers from env keys")
     ap.add_argument("--embedder", default="bge-m3")
     ap.add_argument("--scale", default="")
     ap.add_argument("--scenarios", default="")
     ap.add_argument("--tag", default="main")
     ap.add_argument("--offline", action="store_true", help="use cached LLM responses only (no API calls)")
     ap.add_argument("--keep-cards", action="store_true")
+    ap.add_argument("--no-rerank", dest="rerank", action="store_false")
     ap.add_argument("--cfg", default="", help="JSON overrides for engine Config")
     args = ap.parse_args(argv)
     total = verify()
@@ -228,6 +246,7 @@ def main(argv=None):
     llm = _shared.get("llm")
     if llm is not None:
         out["llm_stats"] = {k: vars(v) for k, v in llm.stats.items()}
+        out["llm_calls_by_model"] = llm.by_model
         out["spent_total_usd"] = llm.ledger.total()
     path = ROOT / "results" / f"{args.split}_{args.tag}.json"
     path.parent.mkdir(exist_ok=True)

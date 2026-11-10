@@ -29,7 +29,18 @@ PRICES = {
     "gpt-5-nano": (0.05, 0.005, 0.40),
     "gpt-4.1-mini": (0.40, 0.10, 1.60),
     "text-embedding-3-small": (0.02, 0.02, 0.0),
+    # Gemini: free tier when available; ledger records a conservative paid-tier estimate (upper bound)
+    "gemini-3.1-flash-lite": (0.25, 0.025, 1.50),
+    "gemini-3.5-flash-lite": (0.25, 0.025, 1.50),
 }
+
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"
+# Cheapest-first provider mix (cost minimisation). Keys come from env vars only.
+DEFAULT_PROVIDERS = [
+    {"model": "gemini-3.1-flash-lite", "base_url": GEMINI_BASE, "key_env": "GEMINI_API_KEY", "effort": None, "primary": True},
+    {"model": "gemini-3.5-flash-lite", "base_url": GEMINI_BASE, "key_env": "GEMINI_API_KEY", "effort": None, "primary": True},
+    {"model": "gpt-5.4-nano", "base_url": None, "key_env": "OPENAI_API_KEY", "effort": "none", "primary": False},
+]
 
 
 class BudgetExceeded(RuntimeError):
@@ -127,31 +138,50 @@ class CallStats:
 
 
 class LLM:
-    """Structured-output chat call (OpenAI). Tests use FakeLLM instead."""
+    """Structured-output chat call routed over several providers (OpenAI-compatible endpoints).
 
-    def __init__(self, model: str = "gpt-5.4-mini", cache_dir: str | Path = "cache/llm",
+    - Each request is assigned deterministically (hash of its cache key) to one of the primary providers,
+      so different systems see the same model mix; on any failure (rate limit, schema error, outage) the
+      next provider is tried (NFR-08 / NFR-15).
+    - The cache key does not include the model, so cached responses replay whichever provider produced them.
+    """
+
+    def __init__(self, model: str = "mix-v1", cache_dir: str | Path = "cache/llm",
                  ledger_path: str | Path = "results/cost_ledger.jsonl", budget: float | None = None,
-                 offline: bool = False, reasoning_effort: str | None = "none"):
+                 offline: bool = False, providers: list[dict] | None = None):
         self.model = model
+        self.providers = [p for p in (providers or DEFAULT_PROVIDERS) if os.environ.get(p["key_env"])]
         self.cache = LLMCache(Path(cache_dir))
         b = budget if budget is not None else float(os.environ.get("MEMLAB_BUDGET_USD", "30"))
         self.ledger = Ledger(Path(ledger_path), b)
         self.offline = offline or os.environ.get("MEMLAB_OFFLINE") == "1"
-        self.reasoning_effort = reasoning_effort
         self.stats: dict[str, CallStats] = {}
-        self._client = None
-        self.fail_next = 0  # failure injection for tests/experiments
+        self.by_model: dict[str, int] = {}
+        self._clients: dict[str, object] = {}
+        self._cool: dict[str, float] = {}
+        self.fail_next = 0
 
-    def _client_get(self):
-        if self._client is None:
+    def _client(self, p: dict):
+        k = p["model"]
+        if k not in self._clients:
             from openai import OpenAI
-            self._client = OpenAI(timeout=90, max_retries=2)
-        return self._client
+            self._clients[k] = OpenAI(api_key=os.environ[p["key_env"]], base_url=p["base_url"], timeout=90, max_retries=1)
+        return self._clients[k]
 
     @staticmethod
     def key(model: str, prompt_version: str, payload: dict) -> str:
         blob = json.dumps({"m": model, "v": prompt_version, "p": payload}, ensure_ascii=False, sort_keys=True)
         return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+    def _order(self, k: str) -> list[dict]:
+        prim = [p for p in self.providers if p.get("primary")]
+        rest = [p for p in self.providers if not p.get("primary")]
+        if prim:
+            i = int(k[:8], 16) % len(prim)
+            prim = prim[i:] + prim[:i]
+        now = time.time()
+        order = prim + rest
+        return [p for p in order if self._cool.get(p["model"], 0) <= now] + [p for p in order if self._cool.get(p["model"], 0) > now]
 
     def call_json(self, *, purpose: str, prompt_version: str, system: str, payload: dict,
                   schema: dict, message_ids: list[str]) -> dict:
@@ -164,38 +194,44 @@ class LLM:
         if self.fail_next > 0:
             self.fail_next -= 1
             raise LLMUnavailable("injected failure")
-        if self.offline:
+        if self.offline or not self.providers:
             raise LLMUnavailable("offline mode and no cached response")
-        self.ledger.check(est=0.02)
-        t0 = time.perf_counter()
-        kwargs = dict(
-            model=self.model,
-            messages=[{"role": "system", "content": system},
-                      {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
-            response_format={"type": "json_schema", "json_schema": {"name": purpose, "schema": schema, "strict": True}},
-        )
-        if self.reasoning_effort:
-            kwargs["reasoning_effort"] = self.reasoning_effort
-        try:
-            resp = self._client_get().chat.completions.create(**kwargs)
-        except Exception as e:  # noqa: BLE001
-            log.warning("llm call failed purpose=%s err=%s", purpose, type(e).__name__)
-            raise LLMUnavailable(type(e).__name__) from e
-        dt = time.perf_counter() - t0
-        usage = resp.usage.model_dump() if resp.usage else {}
-        usd = cost_usd(self.model, usage)
-        self.ledger.add(self.model, purpose, usage, usd)
-        out = json.loads(resp.choices[0].message.content)
-        st.calls += 1
-        st.usd += usd
-        st.in_tokens += usage.get("prompt_tokens", 0)
-        st.out_tokens += usage.get("completion_tokens", 0)
-        st.seconds += dt
-        self.cache.put({"key": k, "model": self.model, "v": prompt_version, "purpose": purpose,
-                        "message_ids": message_ids, "response": out, "usage": usage, "seconds": dt}, purpose)
-        log.info("llm call purpose=%s in=%d out=%d usd=%.5f sec=%.2f", purpose,
-                 usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0), usd, dt)
-        return out
+        self.ledger.check(est=0.01)
+        msgs = [{"role": "system", "content": system},
+                {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
+        last = None
+        for p in self._order(k):
+            kwargs = dict(model=p["model"], messages=msgs, response_format={
+                "type": "json_schema", "json_schema": {"name": purpose, "schema": schema, "strict": True}})
+            if p.get("effort"):
+                kwargs["reasoning_effort"] = p["effort"]
+            t0 = time.perf_counter()
+            try:
+                resp = self._client(p).chat.completions.create(**kwargs)
+                out = json.loads(resp.choices[0].message.content)
+            except Exception as e:  # noqa: BLE001
+                last = e
+                name = type(e).__name__
+                if "RateLimit" in name:
+                    self._cool[p["model"]] = time.time() + 20
+                log.warning("llm call failed purpose=%s model=%s err=%s", purpose, p["model"], name)
+                continue
+            dt = time.perf_counter() - t0
+            usage = resp.usage.model_dump() if resp.usage else {}
+            usd = cost_usd(p["model"], usage)
+            self.ledger.add(p["model"], purpose, usage, usd)
+            st.calls += 1
+            st.usd += usd
+            st.in_tokens += usage.get("prompt_tokens", 0)
+            st.out_tokens += usage.get("completion_tokens", 0)
+            st.seconds += dt
+            self.by_model[p["model"]] = self.by_model.get(p["model"], 0) + 1
+            self.cache.put({"key": k, "model": p["model"], "v": prompt_version, "purpose": purpose,
+                            "message_ids": message_ids, "response": out, "usage": usage, "seconds": dt}, purpose)
+            log.info("llm call purpose=%s model=%s in=%d out=%d usd=%.5f sec=%.2f", purpose, p["model"],
+                     usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0), usd, dt)
+            return out
+        raise LLMUnavailable(type(last).__name__ if last else "no provider")
 
 
 class FakeLLM:
