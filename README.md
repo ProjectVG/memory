@@ -12,6 +12,20 @@
 | [docs/04-interfaces.md](docs/04-interfaces.md) | 답변·관계·먼저 말 걸기·관리 화면과의 접점 |
 | [docs/05-results.md](docs/05-results.md) | 실험 결과와 요구사항별 충족 증거 |
 | [docs/06-vs-human-design.md](docs/06-vs-human-design.md) | 사람이 진행한 설계와 같은 점·다른 점 |
+| [docs/07-research-log.md](docs/07-research-log.md) | 연구 과정 기록 (실패와 수정 포함) |
+| [docs/_artifacts/memory-report.html](docs/_artifacts/memory-report.html) | 최종 보고 페이지 (`python docs/_artifacts/build_report.py`로 결과 JSON에서 생성) |
+
+## 결과 한눈에 (고정 test 셋, 질문 402개)
+
+| 방식 | 회상률 | 누설률 | 정답 없음 판정 |
+|---|---|---|---|
+| **제안 방식** | **82.4%** | **8.2%** | 62.5% |
+| 기억만 (기존 설계형) | 79.2% | 9.5% | 79.2% |
+| 흔한 추출 (Mem0식) | 77.6% | 76.2% | 0% |
+| 원문 검색 | 76.7% | 39.5% | 0% |
+| 최근 대화만 | 69.0% | 46.3% | 0% |
+
+요구사항 충족 여부와 한계는 [docs/05-results.md](docs/05-results.md). 총 API 비용 $13.43.
 
 ## 1. 준비
 
@@ -56,22 +70,20 @@ API 키는 **환경변수로만** 받습니다. 코드·파일·로그에 키를
 .venv/Scripts/python -m memlab.eval.freeze verify
 ```
 
-저장된 LLM 응답(`cache/llm/`)으로 **비용 없이** 전체를 다시 돌리려면 `--offline`을 붙입니다.
+저장된 LLM 응답(`cache/llm/`)으로 **비용 없이** 최종 숫자 전체를 다시 계산합니다(본 비교, 대화방 없음, 설계 선택별 비교, 규모).
 
 ```bash
-.venv/Scripts/python -m memlab.eval.run --split test --systems P,B3,B2,B1,B0 --window 6 --tag main --offline
+bash results/replay_final.sh
+```
+
+개별 실행 예시:
+
+```bash
+.venv/Scripts/python -m memlab.eval.run --split test --systems P,B3,B2,B1,B0 --window 6 --tag final_main --offline
 ```
 
 ```bash
-.venv/Scripts/python -m memlab.eval.run --split test --systems P,B3,B2,B1,B0 --window 0 --tag newroom --offline
-```
-
-```bash
-.venv/Scripts/python -m memlab.eval.run --split test --systems P-soft,P-nopolicy,P-noguard,P-framepm,P-char3,P-char2,P-bm25,P-dense,P-nodecay,P-norerank --tag ablation --offline
-```
-
-```bash
-.venv/Scripts/python -m memlab.eval.run --split test --systems P,B3,B1 --scale all --scenarios s07,s10,s13,s16,s19,s22,s25,s28 --tag scale3k --offline
+.venv/Scripts/python -m memlab.eval.report results/test_final_main.json results/test_final_newroom.json results/test_final_ablation.json
 ```
 
 ```bash
@@ -79,8 +91,10 @@ API 키는 **환경변수로만** 받습니다. 코드·파일·로그에 키를
 ```
 
 ```bash
-.venv/Scripts/python -m memlab.eval.show results/test_main.json P,B3,B2,B1,B0
+.venv/Scripts/python -m memlab.eval.timeeval test
 ```
+
+API를 새로 부르며 처음부터 돌리려면 `results/run_final.sh`(키 환경변수 필요, 순차 실행).
 
 결과 JSON은 `results/`에 저장됩니다. 비용 원장은 `results/cost_ledger.jsonl`.
 

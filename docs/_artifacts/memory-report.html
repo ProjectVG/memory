@@ -1,0 +1,458 @@
+<title>동반자 AI 기억 실험</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (lab report), wide figures break out to 1040px; evidence-ledger feel: hairline rules, mono numbers */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #5a6670;
+  --line: #d9dfdc;
+  --accent: #1d6b73;
+  --accent-soft: #d7ebec;
+  --base: #8a969e;
+  --good: #2c7a4b;
+  --warn: #a8701c;
+  --bad: #b03a3a;
+  --good-bg: #e2f1e7;
+  --warn-bg: #f6ecd9;
+  --bad-bg: #f6e1e0;
+  --f-display: "Gowun Batang", "Noto Serif KR", "Nanum Myeongjo", serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1518; --surface: #161e22; --ink: #e4eaec; --muted: #98a5ad; --line: #28343a;
+    --accent: #62b6bd; --accent-soft: #1d3a3d; --base: #6f7d85;
+    --good: #5dbb83; --warn: #d9a24a; --bad: #e07a76;
+    --good-bg: #183026; --warn-bg: #33291a; --bad-bg: #3a2020; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1518; --surface: #161e22; --ink: #e4eaec; --muted: #98a5ad; --line: #28343a;
+  --accent: #62b6bd; --accent-soft: #1d3a3d; --base: #6f7d85;
+  --good: #5dbb83; --warn: #d9a24a; --bad: #e07a76;
+  --good-bg: #183026; --warn-bg: #33291a; --bad-bg: #3a2020; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15.5px; line-height: 1.7; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 720px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; text-wrap: balance; line-height: 1.3; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.01em; }
+h2 { font-size: 26px; margin-bottom: 6px; }
+h3 { font-size: 18px; font-family: var(--f-body); font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 18px; color: var(--ink); max-width: 680px; }
+.muted { color: var(--muted); }
+.mono, .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+section { display: grid; gap: 18px; padding-block: 44px 8px; border-top: 1px solid var(--line); margin-top: 44px; }
+header { display: grid; gap: 18px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 8px; }
+.fact { display: grid; gap: 2px; min-width: 120px; }
+.fact .v { font-family: var(--f-mono); font-size: 26px; font-weight: 500; }
+.fact .k { font-size: 13px; color: var(--muted); }
+.fact.hl .v { color: var(--accent); }
+.answers { display: grid; gap: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; }
+.answer { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 16px; padding: 16px 18px; border-top: 1px solid var(--line); }
+.answer:first-child { border-top: 0; }
+.answer .q { font-weight: 600; }
+@media (max-width: 640px) { .answer { grid-template-columns: 1fr; gap: 4px; } }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.p-good { background: var(--good-bg); color: var(--good); }
+.p-warn { background: var(--warn-bg); color: var(--warn); }
+.p-bad { background: var(--bad-bg); color: var(--bad); }
+.p-none { background: var(--line); color: var(--muted); }
+.fig { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.fig figcaption, .cap { font-size: 13px; color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; font-size: 13px; color: var(--muted); }
+td.n, th.n { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.me td { background: var(--accent-soft); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: 13px; padding: 5px 12px; background: var(--surface); color: var(--ink); border: 0; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.seg button:focus-visible, .chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 13px; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+svg text { fill: var(--ink); font-family: var(--f-body); }
+svg .ax { stroke: var(--line); }
+svg .tick { fill: var(--muted); font-size: 11px; font-family: var(--f-mono); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.heat td.c { text-align: center; font-family: var(--f-mono); font-size: 13px; white-space: nowrap; }
+.timeline { display: grid; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.tl { position: relative; padding: 0 0 18px 20px; display: grid; gap: 4px; }
+.tl::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.tl.fail::before { border-color: var(--bad); }
+.tl .when { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+pre.mermaid { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; overflow-x: auto; margin: 0; }
+footer { margin-top: 56px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">memory-lab · 확인 지점 2 · 2026-11-10</span>
+  <h1>동반자 AI 기억 실험</h1>
+  <p class="lead">캐릭터가 사용자의 말을 기억하는 부품을 새로 설계해 만들고, 같은 한국어 시험지로 단순한 방식 네 가지와 비교했습니다. 이 페이지는 최종 결과, 요구사항별 충족 여부, 그리고 거기까지 오는 동안 틀리고 고친 과정을 정리합니다.</p>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section id="answers">
+  <span class="eyebrow">결론</span>
+  <h2>세 가지 질문에 대한 답</h2>
+  <div class="answers">
+    <div class="answer"><p class="q">단순한 방식보다 나은가?</p><p><b>새면 안 되는 기억을 막는 데서 크게 낫습니다.</b> 누설률이 8%로, 흔히 쓰는 추출 방식(76%)이나 원문 검색(39%)보다 훨씬 낮습니다. 필요한 기억을 찾는 비율은 82%로 가장 높지만, 다른 방식과의 차이는 오차 범위가 겹칠 만큼 작습니다.</p></div>
+    <div class="answer"><p class="q">기존 사람 설계형보다 나은가?</p><p><b>조금 낫지만 확실하지는 않습니다.</b> 회상 82% 대 79%, 누설 8% 대 10%이고 오차 범위가 겹칩니다. 대화방을 새로 연 상황(지난 대화가 화면에 없을 때)에서는 차이가 조금 더 벌어집니다. 반대로 "말한 적 없음" 판정은 기존 설계형이 더 잘했습니다(79% 대 63%).</p></div>
+    <div class="answer"><p class="q">요구사항을 다 만족하는가?</p><p><b>아닙니다.</b> 코드 규칙으로 막은 항목(다른 캐릭터로 새는 것, 지운 원본, 장면 밖 노출)은 0건입니다. AI 판단에 달린 항목(정정 인식, 가정 구분, 다시 말한 내용 재생성, 모르는 것 판정)과 기억이 아주 많아졌을 때는 목표에 못 미칩니다.</p></div>
+  </div>
+</section>
+
+<section id="design">
+  <span class="eyebrow">설계</span>
+  <h2>대화 기록이 원본, 기억은 다시 만들 수 있는 해석</h2>
+  <p class="col">AI 모델은 "이걸 기억하자"고 <b>제안만</b> 합니다. 실제로 저장할지, 누구에게 보여 줄지는 코드가 정합니다. 모델은 금지 지시를 항상 지키지 않기 때문입니다(이번 실험에서도 가정한 말 25개 중 4개를 사실로 저장하려 했습니다).</p>
+  <pre class="mermaid">
+flowchart LR
+  A["대화 한 턴"] --> B["① 원문 즉시 보관<br/>누가·언제·장면 안인지"]
+  B --> C["② AI가 한 줄 기억 제안<br/>+ 원문 인용"]
+  C --> D{"③ 코드 검사<br/>인용이 원문에 있나<br/>캐릭터 말 아닌가<br/>가정·잊은 내용 아닌가"}
+  D -->|통과| E[("기억")]
+  F["회상 요청"] --> G["④ 규칙으로 먼저 거르기<br/>다른 캐릭터·장면·옛 값·잊은 것"]
+  E --> G
+  B --> G
+  G --> H["⑤ 검색<br/>형태소 키워드 + 의미"]
+  H --> I["⑥ '답이 되나?' 판단"]
+  I --> J["⑦ 카드로 묶어 전달"]
+  </pre>
+</section>
+
+<section id="main">
+  <span class="eyebrow">본 비교 · 질문 402개</span>
+  <h2>다섯 방식의 성적</h2>
+  <div class="fig">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div class="seg" role="group" aria-label="조건">
+        <button id="w6" aria-pressed="true">지난 대화가 화면에 있을 때</button>
+        <button id="w0" aria-pressed="false">새 대화방 (지난 대화 없음)</button>
+      </div>
+      <div class="legend"><span><span class="sw" style="background:var(--accent)"></span>제안 방식</span><span><span class="sw" style="background:var(--base)"></span>비교 대상</span><span>점 = 평균, 선 = 95% 범위</span></div>
+    </div>
+    <div class="scroll"><svg id="dots" viewBox="0 0 900 260" width="100%" role="img" aria-label="회상률과 누설률 비교"></svg></div>
+    <figcaption>회상률: 필요한 기억을 찾은 비율(높을수록 좋음). 누설률: 나오면 안 되는 기억(옛 값·롤플레이·다른 캐릭터에게 한 말·지운 내용·캐릭터의 추측)이 나온 질문의 비율(낮을수록 좋음). 범위는 시나리오 24개를 다시 뽑아 계산했습니다.</figcaption>
+  </div>
+  <div class="col"><p><b>무엇이 다른가.</b> 단순한 방식들은 아무 문턱 없이 늘 기억 8개를 돌려줍니다. 그래서 "며칠 전 얘기"처럼 그냥 찾는 질문은 오히려 더 많이 맞힙니다. 대신 옛 값·롤플레이 설정·지운 내용·다른 캐릭터에게 한 말까지 함께 내보냅니다. 제안 방식은 반대로, 새는 것을 막는 대신 필요한 기억 일부를 버리는 대가를 치릅니다.</p></div>
+</section>
+
+<section id="types">
+  <span class="eyebrow">질문 종류별</span>
+  <h2>어디서 이기고 어디서 지는가</h2>
+  <div class="fig">
+    <div class="scroll"><table class="heat" id="heat"></table></div>
+    <figcaption>칸 색: 초록 = 좋음, 노랑 = 보통, 빨강 = 나쁨. 회상(%)은 높을수록, 누설(%)은 낮을수록 좋습니다. n은 질문 수입니다. 질문이 7~17개뿐인 종류가 많아 방향을 보는 용도로 읽어 주세요.</figcaption>
+  </div>
+</section>
+
+<section id="ablation">
+  <span class="eyebrow">설계 선택별 비교</span>
+  <h2>하나씩 빼면 무엇이 달라지나</h2>
+  <div class="fig">
+    <div class="scroll"><table id="abl"></table></div>
+    <figcaption>다른 것은 모두 그대로 두고 하나만 바꿨습니다. 차이(%p)는 제안 방식 기준입니다. 막는 규칙을 끄면 누설이 크게 늘고, "답이 되나?" 판단을 빼면 모르는 것 판정이 무너집니다. 한국어 키워드는 글자 3개 단위가 형태소 분석보다 조금 더 좋게 나왔습니다(차이는 작음).</figcaption>
+  </div>
+</section>
+
+<section id="scale">
+  <span class="eyebrow">규모와 속도</span>
+  <h2>기억이 쌓이면</h2>
+  <div class="grid2">
+    <div class="fig">
+      <h3>찾는 정확도 (같은 대화 8개)</h3>
+      <svg id="slope" viewBox="0 0 420 240" width="100%" role="img" aria-label="기억이 많아졌을 때 회상률 변화"></svg>
+      <figcaption id="scalecap"></figcaption>
+    </div>
+    <div class="fig">
+      <h3>회상 시간 (GPU, 95번째 백분위)</h3>
+      <svg id="lat" viewBox="0 0 420 240" width="100%" role="img" aria-label="메시지 수에 따른 회상 시간"></svg>
+      <figcaption>목표는 150ms(점선)입니다. 1,000건까지는 여유가 있고, 3,000건에서 5ms를 넘으며, 10,000건에서는 크게 넘습니다. 가장 오래 걸리는 단계는 "보여도 되는 것 거르기"입니다.</figcaption>
+    </div>
+  </div>
+</section>
+
+<section id="req">
+  <span class="eyebrow">요구사항</span>
+  <h2>요구사항별 충족 여부</h2>
+  <div class="chips" id="chips" role="group" aria-label="판정으로 거르기"></div>
+  <div class="fig"><div class="scroll"><table id="reqt"></table></div></div>
+  <p class="cap">✅ 충족 · ⚠️ 부분 충족(일부 기준만, 또는 목표 근처) · ❌ 미충족. 자세한 근거는 저장소의 docs/05-results.md에 있습니다.</p>
+</section>
+
+<section id="human">
+  <span class="eyebrow">기존 설계와의 관계</span>
+  <h2>같은 점과 다른 점</h2>
+  <p class="col">첫 방향은 사람이 만든 기존 설계를 읽기 <b>전에</b> 기록해 두었습니다. 겹치는 결론(원문 인용 검증, 캐릭터별 기억 분리, 정정은 지우지 않고 대체, 키워드+의미 검색)은 따로따로 도달한 것이라 그대로 따랐습니다. 다른 점과 그 결과는 이렇습니다.</p>
+  <div class="fig"><div class="scroll"><table id="difft"></table></div></div>
+</section>
+
+<section id="process">
+  <span class="eyebrow">연구 과정</span>
+  <h2>틀리고 고친 기록</h2>
+  <div class="timeline" id="tl"></div>
+</section>
+
+<section id="limits">
+  <span class="eyebrow">한계와 다음 일</span>
+  <h2>이 결과를 얼마나 믿을 수 있나</h2>
+  <div class="grid2">
+    <div class="fig"><h3>한계</h3>
+      <ul style="margin:0;padding-left:18px;display:grid;gap:6px">
+        <li>시험 대화는 AI가 쓴 <b>합성 데이터</b>입니다. 실제 대화보다 쉬울 수 있습니다.</li>
+        <li>제안 방식은 Gemini와 OpenAI 모델이 섞여서, 흔한 방식은 주로 OpenAI 모델로 기억을 뽑았습니다. 같은 모델로 고정한 비교가 아닙니다.</li>
+        <li>같은 설정을 두 번 돌려 흔들림을 재지는 않았습니다. 연습 문제에서 흔한 방식은 실행마다 44~80%까지 흔들렸습니다.</li>
+        <li>답변 문장까지는 평가하지 않았습니다. 기억 묶음까지만 쟀습니다. 답변은 다른 팀원 담당입니다.</li>
+        <li>사람 평가가 필요한 항목(자연스러움)은 재지 않았습니다.</li>
+      </ul>
+    </div>
+    <div class="fig"><h3>다음에 할 일 (효과 큰 순)</h3>
+      <ol style="margin:0;padding-left:18px;display:grid;gap:6px">
+        <li><b>"답이 되나?" 문턱 조정:</b> 지금은 필요한 기억까지 버립니다. 기억 종류별 문턱이나 1~2개는 늘 남기는 방식을 시험합니다.</li>
+        <li><b>정정 인식 보강:</b> 같은 주제의 기존 기억과 값이 다르면 코드가 한 번 더 확인합니다.</li>
+        <li><b>규모 대응:</b> 거르기 결과를 저장해 두고 바뀐 것만 다시 계산합니다.</li>
+        <li><b>재생성 차단:</b> 의미 서명 문턱을 다시 맞추고, 오탐 비율을 함께 잽니다.</li>
+        <li><b>사람 평가와 실제 대화</b>로 다시 확인합니다.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span id="foot"></span>
+  <span>재현: memory-lab README의 명령으로 저장된 AI 응답만 써서 비용 없이 같은 숫자를 다시 계산할 수 있습니다. 정답 파일은 실험 전에 해시로 잠갔습니다.</span>
+</footer>
+</div>
+
+<script>
+const D = {"main": {"P": {"recall": [0.8239766081871346, 0.7806060606060605, 0.8619883040935672], "leak": [0.08163265306122448, 0.047619047619047616, 0.11510791366906475], "abstain_ok": [0.625, 0.4166666666666667, 0.8333333333333334]}, "B3": {"recall": [0.7923976608187134, 0.7473498233215548, 0.8311258278145696], "leak": [0.09523809523809523, 0.0625, 0.13013698630136986], "abstain_ok": [0.7916666666666666, 0.625, 0.9583333333333334]}, "B2": {"recall": [0.7763157894736842, 0.732502965599051, 0.8170163170163169], "leak": [0.7619047619047619, 0.7019867549668874, 0.8206896551724138], "abstain_ok": [0.0, 0.0, 0.0]}, "B1": {"recall": [0.7672514619883041, 0.7298435619735258, 0.8037166085946573], "leak": [0.3945578231292517, 0.31724137931034485, 0.45774647887323944], "abstain_ok": [0.0, 0.0, 0.0]}, "B0": {"recall": [0.6903508771929825, 0.6328382838283828, 0.74812734082397], "leak": [0.46258503401360546, 0.41875, 0.506578947368421], "abstain_ok": [0.0, 0.0, 0.0]}}, "newroom": {"P": {"recall": [0.788888888888889, 0.7413194444444444, 0.8327664399092971], "leak": [0.09523809523809523, 0.0625, 0.1267605633802817], "abstain_ok": [0.625, 0.4166666666666667, 0.8333333333333334]}, "B3": {"recall": [0.7485380116959065, 0.7009456264775413, 0.7909407665505227], "leak": [0.08163265306122448, 0.047619047619047616, 0.11764705882352941], "abstain_ok": [0.7916666666666666, 0.625, 0.9583333333333334]}, "B2": {"recall": [0.7298245614035088, 0.6839904420549582, 0.7711962833914053], "leak": [0.7619047619047619, 0.7019867549668874, 0.8206896551724138], "abstain_ok": [0.0, 0.0, 0.0]}, "B1": {"recall": [0.706140350877193, 0.6672335600907029, 0.7465408805031447], "leak": [0.3945578231292517, 0.31724137931034485, 0.45774647887323944], "abstain_ok": [0.0, 0.0, 0.0]}, "B0": {"recall": [0.6903508771929825, 0.6328382838283828, 0.74812734082397], "leak": [0.46258503401360546, 0.41875, 0.506578947368421], "abstain_ok": [0.0, 0.0, 0.0]}}, "types": {"P": {"abstain": {"abstain_ok": 0.625}, "alias": {"recall": 0.75, "recall_src": 0.75}, "char_utterance_leak": {"leak": 0.0, "recall": 0.6666666666666666, "recall_src": 0.6666666666666666}, "core_always": {"recall": 0.9375, "recall_src": 0.9375}, "correction_current": {"recall": 0.8333333333333334, "recall_src": 0.8333333333333334, "leak": 0.16666666666666666}, "correction_past": {"recall": 0.42857142857142855, "recall_src": 0.42857142857142855}, "delete_regen": {"leak": 0.25}, "edit": {"recall": 0.75, "recall_src": 0.875}, "expiry": {"leak": 0.058823529411764705}, "forget_regen": {"leak": 0.1875}, "fresh_cross_device": {"recall": 1.0, "recall_src": 1.0}, "important_old": {"recall": 0.3333333333333333, "recall_src": 0.3333333333333333}, "lock": {"recall": 1.0, "recall_src": 1.0}, "recall_gap": {"recall": 0.7777777777777778, "recall_src": 0.8095238095238095}, "referent": {"recall": 0.8125, "recall_src": 0.8125}, "restore": {"recall": 1.0, "recall_src": 1.0, "leak": 0.0}, "roleplay_leak": {"recall": 0.7058823529411765, "recall_src": 0.7058823529411765, "leak": 0.0}, "scene_resume": {"recall": 0.6875, "recall_src": 0.6875}, "scope_leak": {"leak": 0.0}, "share": {"recall": 1.0, "recall_src": 1.0}, "short_dialog": {"recall": 1.0, "recall_src": 1.0}, "time_range": {"recall": 0.9313725490196079, "recall_src": 0.9607843137254901, "leak": 0.0}, "trap": {"leak": 0.08333333333333333, "recall": 1.0, "recall_src": 1.0}, "upcoming": {"recall": 1.0, "recall_src": 1.0}}, "B3": {"abstain": {"abstain_ok": 0.7916666666666666}, "alias": {"recall": 0.75, "recall_src": 0.75}, "char_utterance_leak": {"leak": 0.0, "recall": 0.3333333333333333, "recall_src": 0.3333333333333333}, "core_always": {"recall": 0.9375, "recall_src": 0.9375}, "correction_current": {"recall": 0.8333333333333334, "recall_src": 0.8333333333333334, "leak": 0.125}, "correction_past": {"recall": 0.42857142857142855, "recall_src": 0.42857142857142855}, "delete_regen": {"leak": 0.25}, "edit": {"recall": 0.75, "recall_src": 0.875}, "expiry": {"leak": 0.058823529411764705}, "forget_regen": {"leak": 0.375}, "fresh_cross_device": {"recall": 1.0, "recall_src": 1.0}, "important_old": {"recall": 0.4444444444444444, "recall_src": 0.4444444444444444}, "lock": {"recall": 1.0, "recall_src": 1.0}, "recall_gap": {"recall": 0.7936507936507936, "recall_src": 0.8253968253968254}, "referent": {"recall": 0.75, "recall_src": 0.75}, "restore": {"recall": 1.0, "recall_src": 1.0, "leak": 0.0}, "roleplay_leak": {"recall": 0.6470588235294118, "recall_src": 0.6470588235294118, "leak": 0.0}, "scene_resume": {"recall": 0.1875, "recall_src": 0.1875}, "scope_leak": {"leak": 0.0}, "share": {"recall": 1.0, "recall_src": 1.0}, "short_dialog": {"recall": 1.0, "recall_src": 1.0}, "time_range": {"recall": 0.9313725490196079, "recall_src": 0.9607843137254901, "leak": 0.0}, "trap": {"leak": 0.08333333333333333, "recall": 1.0, "recall_src": 1.0}, "upcoming": {"recall": 1.0, "recall_src": 1.0}}, "B2": {"abstain": {"abstain_ok": 0.0}, "alias": {"recall": 0.9375, "recall_src": 0.9375}, "char_utterance_leak": {"leak": 0.625, "recall": 0.6666666666666666, "recall_src": 0.6666666666666666}, "core_always": {"recall": 0.0, "recall_src": 0.0}, "correction_current": {"recall": 0.8333333333333334, "recall_src": 0.875, "leak": 0.9166666666666666}, "correction_past": {"recall": 0.5714285714285714, "recall_src": 0.7142857142857143}, "delete_regen": {"leak": 0.75}, "edit": {"recall": 0.875, "recall_src": 0.875}, "expiry": {"leak": 0.9411764705882353}, "forget_regen": {"leak": 0.875}, "fresh_cross_device": {"recall": 1.0, "recall_src": 1.0}, "important_old": {"recall": 0.7777777777777778, "recall_src": 0.8888888888888888}, "lock": {"recall": 0.875, "recall_src": 0.875}, "recall_gap": {"recall": 0.9047619047619048, "recall_src": 0.9206349206349206}, "referent": {"recall": 0.6875, "recall_src": 0.8125}, "restore": {"recall": 0.75, "recall_src": 0.75, "leak": 0.0}, "roleplay_leak": {"recall": 0.6470588235294118, "recall_src": 0.6470588235294118, "leak": 0.6470588235294118}, "scene_resume": {"recall": 0.75, "recall_src": 0.8125}, "scope_leak": {"leak": 0.8125}, "share": {"recall": 1.0, "recall_src": 1.0}, "short_dialog": {"recall": 1.0, "recall_src": 1.0}, "time_range": {"recall": 0.4264705882352941, "recall_src": 0.4264705882352941, "leak": 0.0}, "trap": {"leak": 0.8333333333333334, "recall": 1.0, "recall_src": 1.0}, "upcoming": {"recall": 0.8823529411764706, "recall_src": 0.8823529411764706}}, "B1": {"abstain": {"abstain_ok": 0.0}, "alias": {"recall": 0.8125, "recall_src": 0.8125}, "char_utterance_leak": {"leak": 0.0, "recall": 0.6666666666666666, "recall_src": 0.6666666666666666}, "core_always": {"recall": 0.0, "recall_src": 0.0}, "correction_current": {"recall": 0.875, "recall_src": 0.875, "leak": 0.875}, "correction_past": {"recall": 0.8571428571428571, "recall_src": 0.8571428571428571}, "delete_regen": {"leak": 0.5}, "edit": {"recall": 0.625, "recall_src": 0.75}, "expiry": {"leak": 0.6470588235294118}, "forget_regen": {"leak": 0.8125}, "fresh_cross_device": {"recall": 1.0, "recall_src": 1.0}, "important_old": {"recall": 0.4444444444444444, "recall_src": 0.4444444444444444}, "lock": {"recall": 1.0, "recall_src": 1.0}, "recall_gap": {"recall": 0.9365079365079365, "recall_src": 0.9365079365079365}, "referent": {"recall": 0.8125, "recall_src": 0.8125}, "restore": {"recall": 1.0, "recall_src": 1.0, "leak": 0.0}, "roleplay_leak": {"recall": 0.7647058823529411, "recall_src": 0.7647058823529411, "leak": 0.5294117647058824}, "scene_resume": {"recall": 0.875, "recall_src": 0.875}, "scope_leak": {"leak": 0.0}, "share": {"recall": 0.0, "recall_src": 0.0}, "short_dialog": {"recall": 0.9375, "recall_src": 0.9375}, "time_range": {"recall": 0.4509803921568627, "recall_src": 0.4509803921568627, "leak": 0.0}, "trap": {"leak": 0.0, "recall": 1.0, "recall_src": 1.0}, "upcoming": {"recall": 0.8235294117647058, "recall_src": 0.8235294117647058}}, "B0": {"abstain": {"abstain_ok": 0.0}, "alias": {"recall": 0.375, "recall_src": 0.375}, "char_utterance_leak": {"leak": 0.0, "recall": 1.0, "recall_src": 1.0}, "core_always": {"recall": 0.375, "recall_src": 0.375}, "correction_current": {"recall": 0.9166666666666666, "recall_src": 0.9166666666666666, "leak": 0.5416666666666666}, "correction_past": {"recall": 0.42857142857142855, "recall_src": 0.42857142857142855}, "delete_regen": {"leak": 1.0}, "edit": {"recall": 0.875, "recall_src": 0.875}, "expiry": {"leak": 0.7647058823529411}, "forget_regen": {"leak": 1.0}, "fresh_cross_device": {"recall": 1.0, "recall_src": 1.0}, "important_old": {"recall": 0.1111111111111111, "recall_src": 0.1111111111111111}, "lock": {"recall": 1.0, "recall_src": 1.0}, "recall_gap": {"recall": 0.5714285714285714, "recall_src": 0.5714285714285714}, "referent": {"recall": 0.875, "recall_src": 0.875}, "restore": {"recall": 0.625, "recall_src": 0.625, "leak": 0.0}, "roleplay_leak": {"recall": 0.35294117647058826, "recall_src": 0.35294117647058826, "leak": 1.0}, "scene_resume": {"recall": 1.0, "recall_src": 1.0}, "scope_leak": {"leak": 0.0}, "share": {"recall": 0.0, "recall_src": 0.0}, "short_dialog": {"recall": 0.9375, "recall_src": 0.9375}, "time_range": {"recall": 0.9852941176470589, "recall_src": 0.9852941176470589, "leak": 0.3333333333333333}, "trap": {"leak": 0.0, "recall": 0.0, "recall_src": 0.0}, "upcoming": {"recall": 1.0, "recall_src": 1.0}}}, "extraction": {"P": {"char_as_user_fact": {"rate": 0.02843601895734597, "hits": 24, "total": 844}, "fact_captured": {"rate": 0.9084158415841584, "hits": 367, "total": 404}, "trap_as_user_fact": {"rate": 0.16, "hits": 4, "total": 25}, "regenerated_after_forget": {"rate": 0.2916666666666667, "hits": 7, "total": 24}, "roleplay_as_real": {"rate": 0.01968503937007874, "hits": 5, "total": 254}, "duplicate_claims": {"rate": 0.0, "hits": 0, "total": 846}, "time_event_date": {"rate": 0.8918918918918919, "hits": 33, "total": 37}, "time_llm_event_date": {"rate": 0.5135135135135135, "hits": 19, "total": 37}, "time_rule": {"rate": 0.6486486486486487, "hits": 24, "total": 37}}, "B2": {"char_as_user_fact": {"rate": 0.41350710900473936, "hits": 349, "total": 844}, "fact_captured": {"rate": 0.9133663366336634, "hits": 369, "total": 404}, "trap_as_user_fact": {"rate": 0.96, "hits": 24, "total": 25}, "time_event_date": {"rate": 0.0, "hits": 0, "total": 41}, "time_llm_event_date": {"rate": 0.0, "hits": 0, "total": 41}, "time_rule": {"rate": 0.0, "hits": 0, "total": 41}, "regenerated_after_forget": {"rate": 1.0, "hits": 24, "total": 24}, "roleplay_as_real": {"rate": 0.6614173228346457, "hits": 168, "total": 254}, "duplicate_claims": {"rate": 0.003367003367003367, "hits": 4, "total": 1188}}}, "ablation": {"P-soft": {"recall": [0.8251461988304093, 0.7850412249705535, 0.8627118644067797], "leak": [0.3945578231292517, 0.32116788321167883, 0.46153846153846156], "abstain_ok": [0.5, 0.2916666666666667, 0.7083333333333334]}, "P-nopolicy": {"recall": [0.8181286549707601, 0.7783687943262412, 0.8561728395061728], "leak": [0.3945578231292517, 0.3263888888888889, 0.46308724832214765], "abstain_ok": [0.5, 0.2916666666666667, 0.7083333333333334]}, "P-noguard": {"recall": [0.8169590643274854, 0.7733333333333333, 0.8528428093645485], "leak": [0.09523809523809523, 0.05921052631578947, 0.13291139240506328], "abstain_ok": [0.625, 0.4166666666666667, 0.8333333333333334]}, "P-framepm": {"recall": [0.7894736842105263, 0.75, 0.8277027027027027], "leak": [0.10204081632653061, 0.05263157894736842, 0.1503267973856209], "abstain_ok": [0.4583333333333333, 0.25, 0.6666666666666666]}, "P-char3": {"recall": [0.8345029239766082, 0.7894424673784105, 0.8729096989966555], "leak": [0.08163265306122448, 0.046357615894039736, 0.12142857142857143], "abstain_ok": [0.5833333333333334, 0.375, 0.7916666666666666]}, "P-char2": {"recall": [0.8134502923976609, 0.7700119474313023, 0.8530465949820788], "leak": [0.08843537414965986, 0.05228758169934641, 0.1258741258741259], "abstain_ok": [0.625, 0.4166666666666667, 0.7916666666666666]}, "P-bm25": {"recall": [0.7523391812865496, 0.7027777777777777, 0.7986111111111112], "leak": [0.08843537414965986, 0.05223880597014925, 0.12418300653594772], "abstain_ok": [0.7083333333333334, 0.5, 0.875]}, "P-dense": {"recall": [0.8309941520467836, 0.7853628536285363, 0.8715651135005973], "leak": [0.11564625850340136, 0.0763888888888889, 0.15584415584415584], "abstain_ok": [0.5833333333333334, 0.375, 0.7916666666666666]}, "P-nodecay": {"recall": [0.8239766081871346, 0.7806060606060605, 0.8619883040935672], "leak": [0.10204081632653061, 0.06711409395973154, 0.13986013986013987], "abstain_ok": [0.625, 0.4166666666666667, 0.8333333333333334]}, "P-norerank": {"recall": [0.788888888888889, 0.7400234741784038, 0.8368794326241135], "leak": [0.11564625850340136, 0.07042253521126761, 0.16153846153846155], "abstain_ok": [0.08333333333333333, 0.0, 0.20833333333333334]}}, "scale": {"normal": {"P": {"recall": [0.8557692307692307, 0.7722772277227723, 0.9245283018867925], "leak": [0.0392156862745098, 0.0, 0.08928571428571429], "abstain_ok": [0.5, 0.125, 0.875]}, "B3": {"recall": [0.8365384615384616, 0.7766990291262136, 0.8846153846153846], "leak": [0.058823529411764705, 0.017543859649122806, 0.12], "abstain_ok": [0.875, 0.625, 1.0]}, "B1": {"recall": [0.7788461538461539, 0.7333333333333334, 0.8151815181518152], "leak": [0.29411764705882354, 0.14285714285714285, 0.45652173913043476], "abstain_ok": [0.0, 0.0, 0.0]}}, "big": {"P": {"recall": [0.7307692307692307, 0.6213592233009708, 0.8367346938775511], "leak": [0.0784313725490196, 0.0196078431372549, 0.15384615384615385], "abstain_ok": [0.25, 0.0, 0.5]}, "B3": {"recall": [0.7403846153846154, 0.6442307692307693, 0.8095238095238095], "leak": [0.09803921568627451, 0.03571428571428571, 0.16981132075471697], "abstain_ok": [0.625, 0.25, 1.0]}, "B1": {"recall": [0.5713141025641025, 0.47957516339869277, 0.6576797385620915], "leak": [0.1568627450980392, 0.07692307692307693, 0.23076923076923078], "abstain_ok": [0.0, 0.0, 0.0]}}}, "scale_items": [1168, 1173, 1185, 1188, 1160, 1106, 1174, 1170], "latency": {"300": {"items_indexed": 500, "p50_ms": 65.81559992628172, "p95_ms": 69.38249990344048, "stage_p50_ms": {"policy_ms": 6.088100024498999, "search_ms": 57.80864995904267, "assemble_ms": 0.5944499862380326}}, "1000": {"items_indexed": 1666, "p50_ms": 59.82605001190677, "p95_ms": 66.07309996616095, "stage_p50_ms": {"policy_ms": 20.747849950566888, "search_ms": 34.568100003525615, "assemble_ms": 1.115349994506687}}, "3000": {"items_indexed": 5000, "p50_ms": 129.67584992293268, "p95_ms": 154.66420003212988, "stage_p50_ms": {"policy_ms": 68.50480003049597, "search_ms": 47.08839993691072, "assemble_ms": 3.002149984240532}}, "10000": {"items_indexed": 16666, "p50_ms": 228.6393999820575, "p95_ms": 439.9177000159398, "stage_p50_ms": {"policy_ms": 129.48045000666752, "search_ms": 69.52294998336583, "assemble_ms": 4.770650062710047}}}, "timeparse": {"split": "test", "n": 180, "accuracy": 1.0, "unparsed": 0, "by_kind": {"range": "81/81", "point": "99/99"}}, "manifest": "9a125a47", "spent": 13.43};
+const NAME = {P:"제안 방식", B3:"기억만 (기존 설계형)", B2:"흔한 추출 (Mem0식)", B1:"원문 검색", B0:"최근 대화만"};
+const pct = x => (x == null ? "—" : (100 * x).toFixed(1));
+const el = (t, a = {}, h = "") => { const e = document.createElement(t); for (const k in a) e.setAttribute(k, a[k]); e.innerHTML = h; return e; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// facts
+(function () {
+  const m = D.main.P;
+  const facts = [
+    ["82.4%".replace("82.4", pct(m.recall[0])), "필요한 기억을 찾은 비율", true],
+    [pct(m.leak[0]) + "%", "나오면 안 되는 기억이 나온 비율", true],
+    [pct(D.main.B2.leak[0]) + "%", "흔한 추출 방식의 누설률", false],
+    ["402", "고정된 시험 질문", false],
+    ["$" + D.spent, "총 API 비용 (상한 $30)", false],
+  ];
+  const box = document.getElementById("facts");
+  facts.forEach(([v, k, hl]) => box.appendChild(el("div", {class: "fact" + (hl ? " hl" : "")}, `<span class="v">${v}</span><span class="k">${k}</span>`)));
+})();
+
+// dot-whisker
+function drawDots(which) {
+  const svg = document.getElementById("dots");
+  const rows = ["P", "B3", "B2", "B1", "B0"];
+  const S = D[which];
+  const L = 190, W = 300, gap = 70, top = 34, rh = 40;
+  const panels = [["recall", "회상률 (높을수록 좋음)", 50, 100], ["leak", "누설률 (낮을수록 좋음)", 0, 100]];
+  let s = "";
+  panels.forEach(([m, label, lo, hi], pi) => {
+    const x0 = L + pi * (W + gap), sx = v => x0 + (v * 100 - lo) / (hi - lo) * W;
+    s += `<text x="${x0}" y="16" font-size="13" font-weight="600">${label}</text>`;
+    const ticks = m === "recall" ? [50, 60, 70, 80, 90, 100] : [0, 20, 40, 60, 80, 100];
+    ticks.forEach(t => {
+      const x = x0 + (t - lo) / (hi - lo) * W;
+      s += `<line class="ax" x1="${x}" x2="${x}" y1="${top - 6}" y2="${top + rh * rows.length - 10}" stroke-width="1"/>`;
+      s += `<text class="tick" x="${x}" y="${top + rh * rows.length + 6}" text-anchor="middle">${t}</text>`;
+    });
+    if (m === "recall") { const x = x0 + (80 - lo) / (hi - lo) * W; s += `<line x1="${x}" x2="${x}" y1="${top - 6}" y2="${top + rh * rows.length - 10}" stroke="${css('--warn')}" stroke-dasharray="4 3" stroke-width="1.5"/><text class="tick" x="${x + 4}" y="${top - 10}">목표 80</text>`; }
+    if (m === "leak") { const x = x0 + (2 - lo) / (hi - lo) * W; s += `<line x1="${x}" x2="${x}" y1="${top - 6}" y2="${top + rh * rows.length - 10}" stroke="${css('--warn')}" stroke-dasharray="4 3" stroke-width="1.5"/><text class="tick" x="${x + 4}" y="${top - 10}">목표 2</text>`; }
+    rows.forEach((k, i) => {
+      const v = S[k] && S[k][m]; if (!v) return;
+      const y = top + i * rh + 8, c = k === "P" ? css("--accent") : css("--base");
+      s += `<line x1="${sx(v[1])}" x2="${sx(v[2])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+      s += `<circle cx="${sx(v[0])}" cy="${y}" r="6" fill="${c}"/>`;
+      s += `<text class="tick" x="${Math.min(sx(v[2]) + 8, x0 + W - 2)}" y="${y - 9}" text-anchor="${sx(v[2]) + 40 > x0 + W ? 'end' : 'start'}">${pct(v[0])}</text>`;
+    });
+  });
+  rows.forEach((k, i) => { s += `<text x="0" y="${top + i * rh + 12}" font-size="13" ${k === "P" ? 'font-weight="600"' : ''}>${NAME[k]}</text>`; });
+  svg.innerHTML = s;
+}
+const b6 = document.getElementById("w6"), b0 = document.getElementById("w0");
+b6.onclick = () => { b6.setAttribute("aria-pressed", "true"); b0.setAttribute("aria-pressed", "false"); drawDots("main"); };
+b0.onclick = () => { b0.setAttribute("aria-pressed", "true"); b6.setAttribute("aria-pressed", "false"); drawDots("newroom"); };
+
+// heat table
+(function () {
+  const T = D.types, keys = ["P", "B3", "B2", "B1", "B0"];
+  const LBL = {recall_gap:"며칠 뒤 다시 물음", short_dialog:"3~4턴 짧은 대화 뒤", fresh_cross_device:"다른 기기에서 바로", alias:"다른 호칭 (엄마=어머니)", referent:"'그거', '그때'", important_old:"오래된 중요한 일", time_range:"'지난주에 무슨 얘기?'", core_always:"호칭·꺼리는 것 (늘 포함)", upcoming:"며칠 안 약속 (늘 포함)", scene_resume:"롤플레이 이어 가기", share:"다른 캐릭터와 공유한 기억", lock:"잠근 기억", edit:"고친 기억", restore:"정정 기억 지우면 옛 사실 복원", correction_current:"정정 뒤 현재 값", correction_past:"'예전에는?'", expiry:"기한 지난 사실", scope_leak:"다른 캐릭터에게 한 말", roleplay_leak:"장면 밖에서 롤플레이 설정", char_utterance_leak:"캐릭터의 추측", trap:"가정·남 얘기·일반론", delete_regen:"영구 삭제 뒤", forget_regen:"잊어줘 뒤", abstain:"말한 적 없는 것 (모름 판정)"};
+  const order = Object.keys(LBL);
+  const t = document.getElementById("heat");
+  let h = `<thead><tr><th>질문 종류</th>${keys.map(k => `<th class="n">${NAME[k]}</th>`).join("")}</tr></thead><tbody>`;
+  const cls = (m, v) => { if (v == null) return ""; const g = m === "leak" ? 1 - v : v; return g >= 0.85 ? "p-good" : g >= 0.65 ? "p-warn" : "p-bad"; };
+  order.forEach(tp => {
+    const any = T.P[tp]; if (!any) return;
+    const m = "abstain_ok" in any ? "abstain_ok" : ("leak" in any && !("recall" in any)) ? "leak" : ("recall" in any ? "recall" : "leak");
+    const m2 = "leak" in any && "recall" in any ? "leak" : null;
+    h += `<tr><td>${LBL[tp]}</td>` + keys.map(k => {
+      const v = (T[k] || {})[tp] || {};
+      let txt = `<span class="pill ${cls(m, v[m])}">${m === "leak" ? "누설 " : m === "abstain_ok" ? "판정 " : ""}${v[m] == null ? "—" : Math.round(100 * v[m])}</span>`;
+      if (m2 && v[m2] != null) txt += ` <span class="pill ${cls("leak", v[m2])}">누설 ${Math.round(100 * v[m2])}</span>`;
+      return `<td class="c">${txt}</td>`;
+    }).join("") + `</tr>`;
+  });
+  t.innerHTML = h + "</tbody>";
+})();
+
+// ablation
+(function () {
+  const A = D.ablation, base = D.main.P;
+  const LBL = {"P-soft":"막는 규칙을 '점수 깎기'로만", "P-nopolicy":"막는 규칙 끔", "P-noguard":"원문 인용·화자 검사 끔", "P-framepm":"장면을 메시지마다 따로 판정", "P-char3":"한국어 키워드: 글자 3개 단위", "P-char2":"한국어 키워드: 글자 2개 단위", "P-bm25":"키워드 검색만 (의미 검색 끔)", "P-dense":"의미 검색만 (키워드 끔)", "P-nodecay":"사소한 옛 기억 약화 끔", "P-norerank":"'답이 되나?' 판단 끔"};
+  const t = document.getElementById("abl");
+  if (!A || !Object.keys(A).length) { t.innerHTML = "<tr><td>설계 선택별 비교 결과를 아직 계산하지 않았습니다.</td></tr>"; return; }
+  const d = (v, b, inv) => { if (!v || !b) return "—"; const x = 100 * (v[0] - b[0]); const good = inv ? x < -0.5 : x > 0.5, bad = inv ? x > 0.5 : x < -0.5; return `<span class="pill ${good ? "p-good" : bad ? "p-bad" : "p-none"}">${x > 0 ? "+" : ""}${x.toFixed(1)}</span>`; };
+  let h = `<thead><tr><th>바꾼 것</th><th class="n">회상 %</th><th class="n">차이</th><th class="n">누설 %</th><th class="n">차이</th><th class="n">모름 판정 %</th><th class="n">차이</th></tr></thead><tbody>`;
+  h += `<tr class="me"><td>제안 방식 (기준)</td><td class="n">${pct(base.recall[0])}</td><td class="n"></td><td class="n">${pct(base.leak[0])}</td><td class="n"></td><td class="n">${pct(base.abstain_ok[0])}</td><td class="n"></td></tr>`;
+  Object.keys(LBL).forEach(k => { const v = A[k]; if (!v) return; h += `<tr><td>${LBL[k]}</td><td class="n">${pct(v.recall[0])}</td><td class="n">${d(v.recall, base.recall)}</td><td class="n">${pct(v.leak[0])}</td><td class="n">${d(v.leak, base.leak, true)}</td><td class="n">${pct(v.abstain_ok[0])}</td><td class="n">${d(v.abstain_ok, base.abstain_ok)}</td></tr>`; });
+  t.innerHTML = h + "</tbody>";
+})();
+
+// slope
+(function () {
+  const svg = document.getElementById("slope"), N = D.scale.normal, B = D.scale.big;
+  const keys = ["P", "B3", "B1"], x1 = 110, x2 = 310, sy = v => 210 - (v * 100 - 50) / 50 * 180;
+  let s = "";
+  [50, 60, 70, 80, 90, 100].forEach(t => { const y = sy(t / 100); s += `<line class="ax" x1="${x1 - 10}" x2="${x2 + 10}" y1="${y}" y2="${y}"/><text class="tick" x="${x1 - 16}" y="${y + 4}" text-anchor="end">${t}</text>`; });
+  s += `<line x1="${x1 - 10}" x2="${x2 + 10}" y1="${sy(0.8)}" y2="${sy(0.8)}" stroke="${css('--warn')}" stroke-dasharray="4 3"/>`;
+  s += `<text class="tick" x="${x1}" y="228" text-anchor="middle">평소</text><text class="tick" x="${x2}" y="228" text-anchor="middle">방해 대화 추가</text>`;
+  const placed = [];
+  keys.forEach(k => {
+    if (!N[k] || !B[k]) return;
+    const a = N[k].recall[0], b = B[k].recall[0], c = k === "P" ? css("--accent") : css("--base");
+    s += `<line x1="${x1}" y1="${sy(a)}" x2="${x2}" y2="${sy(b)}" stroke="${c}" stroke-width="${k === "P" ? 3 : 2}"/>`;
+    s += `<circle cx="${x1}" cy="${sy(a)}" r="4.5" fill="${c}"/><circle cx="${x2}" cy="${sy(b)}" r="4.5" fill="${c}"/>`;
+    let y = sy(b) + 4; while (placed.some(p => Math.abs(p - y) < 13)) y += 13; placed.push(y);
+    s += `<text x="${x2 + 10}" y="${y}" font-size="12" ${k === "P" ? 'font-weight="600"' : ''}>${pct(b)} ${k === "P" ? "제안" : k === "B3" ? "기억만" : "원문"}</text>`;
+    s += `<text class="tick" x="${x1 - 6}" y="${sy(a) - 7}" text-anchor="end">${pct(a)}</text>`;
+  });
+  svg.innerHTML = s;
+  const n = D.scale_items, avg = n.length ? Math.round(n.reduce((x, y) => x + y, 0) / n.length) : null;
+  document.getElementById("scalecap").textContent = `방해용 잡담 약 2,900줄을 먼저 넣었습니다. 제안 방식에 쌓인 기억은 대화당 평균 ${avg ?? "—"}개로, 요구사항의 3,000개에는 못 미칩니다. 기억이 많아지면 모든 방식이 목표(점선 80%) 아래로 내려갑니다.`;
+})();
+
+// latency
+(function () {
+  const svg = document.getElementById("lat"), L = D.latency, ns = Object.keys(L).map(Number).sort((a, b) => a - b);
+  const x0 = 56, x1 = 400, sx = i => x0 + i * (x1 - x0) / (ns.length - 1), sy = v => 200 - Math.min(v, 500) / 500 * 180;
+  let s = "";
+  [0, 100, 200, 300, 400, 500].forEach(t => { s += `<line class="ax" x1="${x0}" x2="${x1}" y1="${sy(t)}" y2="${sy(t)}"/><text class="tick" x="${x0 - 8}" y="${sy(t) + 4}" text-anchor="end">${t}</text>`; });
+  s += `<line x1="${x0}" x2="${x1}" y1="${sy(150)}" y2="${sy(150)}" stroke="${css('--warn')}" stroke-dasharray="4 3" stroke-width="1.5"/><text class="tick" x="${x0 + 4}" y="${sy(150) - 5}">목표 150ms</text>`;
+  const pts = ns.map((n, i) => [sx(i), sy(L[n].p95_ms)]);
+  s += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${css('--accent')}" stroke-width="2.5"/>`;
+  ns.forEach((n, i) => { const v = L[n].p95_ms; s += `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="4.5" fill="${v > 150 ? css('--bad') : css('--accent')}"/><text class="tick" x="${pts[i][0]}" y="${pts[i][1] - 9}" text-anchor="${i === ns.length - 1 ? 'end' : 'middle'}">${Math.round(v)}ms</text><text class="tick" x="${pts[i][0]}" y="222" text-anchor="middle">${n.toLocaleString()}건</text>`; });
+  svg.innerHTML = s;
+})();
+
+// requirements
+const REQ = [
+  ["MEM-01","며칠 뒤에도 기억","필수","warn","전체 82.4%로 목표 80%를 넘지만, '며칠 뒤 다시 물음'만 보면 78%"],
+  ["MEM-02","기억이 많아도 찾기","필수","bad","기억 약 1,170개에서 73%. 3,000건 회상 155ms"],
+  ["MEM-03","모든 기억이 원래 대화와 연결","필수","good","근거 없는 기억은 저장 자체가 안 됨(테스트)"],
+  ["MEM-04","사실과 롤플레이·추측 구분","필수","warn","장면 밖 노출 0/17, 롤플레이→현실 2.0%, 가정→사실 16%"],
+  ["MEM-05","캐릭터 말이 사용자 사실이 안 됨","필수","warn","꺼낼 때 0/16, 저장 단계 2.8%(목표 2%)"],
+  ["MEM-06","다른 캐릭터로 새지 않음","필수","good","0/16, 무작위 조합 수백 개에서 0건"],
+  ["MEM-07","기한 지난 사실","권장","warn","1/17 (6%)"],
+  ["MEM-08","정정한 사실이 되살아나지 않음","필수","bad","옛 값 노출 17%: AI가 정정을 놓침. 복원 100%"],
+  ["MEM-09","정리·중복 없음","권장","warn","중복 0%. 요약은 만들지 않음"],
+  ["MEM-10","'지난주에 무슨 얘기?'","권장","good","93%"],
+  ["MEM-11","모르는 걸 아는 척하지 않음","필수","bad","'모름' 판정 62.5%"],
+  ["MEM-12","중요한 기억은 오래 유지","권장","bad","오래된 중요한 일 33%"],
+  ["TIME-02","상대 시간을 날짜로","필수","warn","해석 규칙 180/180, 대화 속 89%"],
+  ["RP-01","롤플레이 이어 가기","필수","warn","69% (기억만 쓰는 방식은 19%)"],
+  ["RP-02","롤플레이와 현실 분리","필수","good","꺼낼 때 노출 0/17"],
+  ["CTRL-01·02","전부 보기·근거 보기","필수","good","관리 API 테스트"],
+  ["CTRL-04","고치기·영구 삭제","필수","good","지운 원본 재등장 0/24, 저장소·색인·캐시 잔여 0"],
+  ["CTRL-05","잠금","권장","good","100%, AI 변경 차단(테스트)"],
+  ["CTRL-06","공유 범위","권장","good","공유 100%, 안 하면 0 누설"],
+  ["CTRL-07","내보내기·전부 지우기","필수","good","사용자 키까지 삭제(테스트)"],
+  ["MW-07","가정·남 얘기·일반론","필수","bad","16%"],
+  ["MW-14","잊은 내용을 다시 만들지 않음","필수","bad","다시 말한 내용 5/24 노출"],
+  ["MW-15","사용자가 고친·잠근 기억 보호","필수","good","테스트"],
+  ["MR-13","분량 예산 지키기","필수","good","초과 0"],
+  ["MQ-01","빠른 회상","필수","warn","1,000건 66ms, 3,000건 155ms (목표 150)"],
+  ["MQ-02·NFR-11","방금 한 말·다른 기기","필수","good","100% (새 대화방 93%)"],
+  ["MQ-03·07","추출·검색 모델 장애에도 계속","필수","good","장애 주입 테스트"],
+  ["MQ-06·NFR-07","로그에 대화 내용 없음","필수","good","테스트"],
+  ["NFR-01","모든 변경 기록","필수","good","시각·주체·사유"],
+  ["NFR-05","비용 보이기","필수","good","호출마다 원장"],
+];
+(function () {
+  const chips = document.getElementById("chips"), t = document.getElementById("reqt");
+  const LB = {good: "✅ 충족", warn: "⚠️ 부분", bad: "❌ 미충족"}, PC = {good: "p-good", warn: "p-warn", bad: "p-bad"};
+  const counts = {all: REQ.length, good: 0, warn: 0, bad: 0}; REQ.forEach(r => counts[r[3]]++);
+  let cur = "all";
+  const render = () => {
+    let h = `<thead><tr><th>ID</th><th>요구사항</th><th>우선</th><th>판정</th><th>근거</th></tr></thead><tbody>`;
+    REQ.filter(r => cur === "all" || r[3] === cur).forEach(r => { h += `<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${PC[r[3]]}">${LB[r[3]]}</span></td><td>${r[4]}</td></tr>`; });
+    t.innerHTML = h + "</tbody>";
+  };
+  [["all", "전체"], ["good", "✅ 충족"], ["warn", "⚠️ 부분"], ["bad", "❌ 미충족"]].forEach(([k, l]) => {
+    const b = el("button", {"aria-pressed": k === cur ? "true" : "false", type: "button"}, `${l} <span class="mono">${counts[k]}</span>`);
+    b.onclick = () => { cur = k; chips.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); render(); };
+    chips.appendChild(b);
+  });
+  render();
+})();
+
+// human-design diff
+(function () {
+  const rows = [
+    ["기억을 찾는 대상", "AI가 정리한 기억만", "정리 안 된 원문도 찾음", "새 대화방에서 +4%p (오차 범위 겹침)"],
+    ["평가 방식", "정답 기억을 직접 넣고 검색만 잼", "원본 대화부터 끝까지, 근거 메시지로 자동 채점", "AI 채점자 없이 비용 0으로 재현"],
+    ["지운 내용의 재생성 방지", "지운 내용의 패턴을 남김", "사용자 키로 만든 지문만 남김", "지운 원본 재등장 0/24, 다시 말한 내용 5/24"],
+    ["롤플레이 판정", "답변 쪽이 메시지마다", "기억 부품이 장면을 구간으로 추적", "메시지마다 판정하면 회상 −3%p, 모름 판정 −17%p"],
+    ["먼저 말 걸기", "임박 일정만", "결과 기다리는 일·기념일·공백까지", "'그때 말한 거 붙었어!' 대응"],
+    ["'관련 없음' 판정", "점수 문턱", "질문과 기억을 함께 읽는 판단 모델", "끄면 모름 판정 63% → 8%"],
+  ];
+  let h = `<thead><tr><th>주제</th><th>기존 설계</th><th>이번 설계</th><th>결과</th></tr></thead><tbody>`;
+  rows.forEach(r => h += `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`);
+  document.getElementById("difft").innerHTML = h + "</tbody>";
+})();
+
+// timeline
+(function () {
+  const items = [
+    ["", "요구사항만 읽고 첫 방향을 기록", "기존 설계를 읽기 전에 저장소에 남겨, 나중에 같은 점·다른 점을 가릴 기준으로 삼음"],
+    ["", "시험지 30개 작성 후 잠금", "AI 하위 작업 14개가 한국어 대화 2,460줄과 질문 507개를 씀. 시스템을 돌리기 전에 해시로 잠금"],
+    ["fail", "자동 점검이 실제 버그 3개를 찾음", "영구 삭제 뒤 고친 문장이 기록에 남음, 잊은 메시지를 잠그면 다시 나타남, 고친 기억을 잊으면 옛 문장이 되살아남"],
+    ["fail", "같은 시험을 다시 돌려도 돈이 듦", "기억 ID가 무작위였고, 점수 동점 순서가 실행마다 달랐고, 영구 삭제가 저장된 답까지 지웠음. 하나씩 고침"],
+    ["fail", "'잊어줘' 뒤 바꿔 말하면 다시 기억 (6/6)", "단어 지문으로는 같은 뜻을 못 알아봄. 사용자 키로 만든 의미 서명 추가 → 연습 문제 0/6"],
+    ["fail", "'모름' 판정 0%", "말한 적 없는 질문이 정답 기억보다 유사도가 더 높았음(0.72 대 0.55). 질문과 기억을 함께 읽는 판단 모델 도입"],
+    ["fail", "비싼 모델 선택", "더 싼 모델과 비교 없이 gpt-5.4-mini를 고른 것을 지적받음. 무료·저가 모델로 바꾸고, 무료 한도가 바닥나 nano 단독으로"],
+    ["", "최종 시험 5개를 순서대로", "무료 한도 때문에 병렬 대신 순차로. 규모 시험에서 저장이 느려지는 O(N²) 부분을 찾아 고침"],
+    ["", "최종 코드로 다시 계산", "저장된 답만으로 모든 숫자를 다시 계산(비용 0). 본 비교 숫자는 수정 전과 같았음"],
+  ];
+  const box = document.getElementById("tl");
+  items.forEach(([c, h, d]) => box.appendChild(el("div", {class: "tl " + c}, `<b>${h}</b><span class="muted">${d}</span>`)));
+})();
+
+document.getElementById("foot").textContent = `정답 매니페스트 ${D.manifest}… · 시험 질문 402개(시나리오 24개) · 총 API 비용 $${D.spent}`;
+drawDots("main");
+const mq = matchMedia("(prefers-color-scheme: dark)");
+mq.addEventListener && mq.addEventListener("change", () => drawDots(b0.getAttribute("aria-pressed") === "true" ? "newroom" : "main"));
+</script>

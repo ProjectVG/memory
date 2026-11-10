@@ -1,0 +1,32 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\imdls\workspace\AI Chat\memory-lab\memlab\embed.py:98: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self._model.get_sentence_embedding_dimension()
+P            recall=0.8239766081871346 leak=0.08163265306122448 abstain=0.625 p95=323.1417000060901 (46s)
+B3           recall=0.7923976608187134 leak=0.09523809523809523 abstain=0.7916666666666666 p95=223.88810000848025 (13s)
+B2           recall=0.7763157894736842 leak=0.7619047619047619 abstain=0.0 p95=25.69539996329695 (4s)
+B1           recall=0.7672514619883041 leak=0.3945578231292517 abstain=0.0 p95=19.26660002209246 (1s)
+B0           recall=0.6903508771929825 leak=0.46258503401360546 abstain=0.0 p95=5.48789999447763 (0s)
+wrote C:\Users\imdls\workspace\AI Chat\memory-lab\results\test_final_main.json spent_total_usd 13.430362320000127
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\imdls\workspace\AI Chat\memory-lab\memlab\embed.py:98: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self._model.get_sentence_embedding_dimension()
+P            recall=0.788888888888889 leak=0.09523809523809523 abstain=0.625 p95=420.1999999349937 (46s)
+B3           recall=0.7485380116959065 leak=0.08163265306122448 abstain=0.7916666666666666 p95=320.8230999298394 (18s)
+B2           recall=0.7298245614035088 leak=0.7619047619047619 abstain=0.0 p95=45.356999966315925 (6s)
+B1           recall=0.706140350877193 leak=0.3945578231292517 abstain=0.0 p95=32.12260000873357 (1s)
+B0           recall=0.6903508771929825 leak=0.46258503401360546 abstain=0.0 p95=7.693100022152066 (0s)
+wrote C:\Users\imdls\workspace\AI Chat\memory-lab\results\test_final_newroom.json spent_total_usd 13.430362320000127
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\imdls\workspace\AI Chat\memory-lab\memlab\embed.py:98: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self._model.get_sentence_embedding_dimension()
+P-soft       recall=0.8251461988304093 leak=0.3945578231292517 abstain=0.5 p95=423.7394999945536 (52s)
+P-nopolicy   recall=0.8181286549707601 leak=0.3945578231292517 abstain=0.5 p95=402.7465999824926 (22s)
+P-noguard    recall=0.8169590643274854 leak=0.09523809523809523 abstain=0.625 p95=386.40429999213666 (23s)
+P-framepm    recall=0.7894736842105263 leak=0.10204081632653061 abstain=0.4583333333333333 p95=365.2728999732062 (26s)
+P-char3      recall=0.8345029239766082 leak=0.08163265306122448 abstain=0.5833333333333334 p95=343.0895999772474 (24s)
+P-char2      recall=0.8134502923976609 leak=0.08843537414965986 abstain=0.625 p95=347.6630999939516 (20s)
+P-bm25       recall=0.7523391812865496 leak=0.08843537414965986 abstain=0.7083333333333334 p95=320.1173000270501 (17s)
+P-dense      recall=0.8309941520467836 leak=0.11564625850340136 abstain=0.5833333333333334 p95=344.81120004784316 (19s)
+P-nodecay    recall=0.8239766081871346 leak=0.10204081632653061 abstain=0.625 p95=239.1363000497222 (15s)
+P-norerank   recall=0.788888888888889 leak=0.11564625850340136 abstain=0.08333333333333333 p95=129.02610003948212 (13s)
+wrote C:\Users\imdls\workspace\AI Chat\memory-lab\results\test_final_ablation.json spent_total_usd 13.430362320000127
