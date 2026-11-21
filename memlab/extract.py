@@ -99,3 +99,36 @@ WEEKDAYS = "월화수목금토일"
 
 def fmt_dt(dt) -> str:
     return f"{dt.strftime('%Y-%m-%d')} ({WEEKDAYS[dt.weekday()]}) {dt.strftime('%H:%M')}"
+
+
+# ---- persona check (MW-19) ------------------------------------------------------------------------------------
+# A separate call, so the extraction prompt and its cached responses stay unchanged (replays remain exact).
+PERSONA_PROMPT_VERSION = "pc-v1"
+
+PERSONA_SYSTEM = """너는 동반자 AI 캐릭터의 '설정 검사원'이다. 캐릭터가 대화 중 자기 자신에 대해 말한 내용(후보 기억)이
+캐릭터의 정해진 설정과 모순되는지 판정한다. JSON만 출력한다.
+
+입력:
+- character: 캐릭터 이름과 정해진 설정(facts). 설정이 기준이다.
+- claims: 기억 후보. 각각 i(번호), text(기억 문장), quote(캐릭터가 실제로 한 말).
+
+판정(verdict):
+- consistent: 설정에 있는 내용과 같거나, 설정을 그대로 풀어 말한 것.
+- new: 설정에 없지만 설정과 부딪히지 않는 새 경험·취향·일상(오늘 먹은 것, 들어온 책, 고양이가 한 짓 등).
+- contradicts: 설정에 적힌 사실(이름, 나이, 직업, 가족, 날짜, 숫자, 장소, 취향, 반려동물 정보 등)과 어긋난다.
+  예) 설정 "고양이는 두 살쯤" + 후보 "고양이는 다섯 살" → contradicts. 설정 "단 음식은 별로" + 후보 "단 걸 아주 좋아한다" → contradicts.
+판단이 애매하면 new로 둔다(새 경험은 막지 않는다). conflict에는 contradicts일 때 부딪히는 설정 문장을 짧게, 아니면 빈 문자열."""
+
+PERSONA_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "results": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False,
+            "properties": {"i": {"type": "integer"},
+                           "verdict": {"type": "string", "enum": ["consistent", "new", "contradicts"]},
+                           "conflict": {"type": "string"}},
+            "required": ["i", "verdict", "conflict"]}},
+    },
+    "required": ["results"],
+}

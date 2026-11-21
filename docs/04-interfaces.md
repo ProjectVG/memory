@@ -105,7 +105,9 @@ flowchart LR
 
 - 기억은 `character_id`에 묶인다. 캐릭터 **설정을 바꿔도 ID가 같으면** 기억·관계는 유지된다(CHAR-04).
 - 캐릭터가 대화에서 말한 자기 경험은 `subject: character`, `evidence: char_self`로 **그 관계 안에서만** 저장된다. 공용 서버에서 다른 사용자에게 새지 않는다.
-- **아직 없는 것:** 설정 변경 시 기존 캐릭터 자기 기억과의 모순 재검사(CHAR-04 + MW-19). 접점(`list_memories(subject=character)` + `archive(reason="contradicts_persona")`)은 있으나 자동 검사는 만들지 않았다.
+- **설정 대조 (MW-19, 2026-11-22 추가).** 페르소나 담당이 시작할 때 `set_persona(character_id, {"name", "facts": [문장, ...]})`로 캐릭터의 정해진 설정을 넘긴다(메모리에만 둠, 설정의 주인은 페르소나 담당). 등록된 캐릭터는 추출 직후 캐릭터 자기 기억 후보만 모아 별도 호출(`purpose="persona_check"`, 프롬프트 `pc-v1`)로 설정과 대조하고, `contradicts`면 만들지 않는다(거절 사유 `contradicts_persona`). 설정에 없는 새 경험(`new`)은 막지 않는다(ID-04). 검사 호출이 실패하면 **캐릭터 자기 기억만** 버린다(`persona_check_unavailable`, 사용자 기억은 영향 없음). 등록하지 않으면 동작이 이전과 같고 추가 호출도 없다. 추출 프롬프트는 바꾸지 않았으므로 저장된 추출 응답 재현(`replay_final.sh`)은 그대로다.
+- **설정 변경 시 재검사 (CHAR-04).** `recheck_persona(user_id, character_id, ts=None, dry_run=False)`: 현재 설정과 모순되는 활성 캐릭터 자기 기억을 보관(`archive(reason="contradicts_persona", actor="auto")`)하고 목록을 돌려준다. 지우지 않으며 `restore`로 되살릴 수 있다. 잠긴 기억, 사용자가 고친 기억은 건드리지 않는다. 언제 부를지는 호출 쪽이 정한다(companion-proto는 설정 `version`이 바뀐 뒤 첫 시작에 한 번).
+- 알려진 점: 추출 프롬프트 입력의 `character`에는 여전히 `{"id"}`만 들어간다(프롬프트 문구는 "이름과 설정"). 바꾸면 캐시 키가 바뀌어 재현이 깨지므로 대조는 별도 호출로 했다.
 - 복제(CHAR-05): 새 `character_id`로 시작하면 원본 기억과 섞이지 않는다.
 
 ## 4.6 기억 관리 화면과의 접점 (MI-05, CTRL-01~07)

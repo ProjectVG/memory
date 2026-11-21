@@ -71,6 +71,8 @@ class Config:
     include_candidates: bool = True
     evidence_when_claimed: bool = False  # evidence layer covers only utterances with no current claim
     open_days: int = 14                  # pending outcomes ('면접 봤어, 결과 기다려') stay in an 'open' section
+    persona_check: bool = True           # MW-19: drop character self-memories that contradict the character's
+                                         # setting. Active only for characters registered with set_persona().
     name: str = "proposed"
 
 
@@ -125,6 +127,7 @@ class MemoryEngine:
         self.store = store
         self.reranker = reranker
         self.llm = llm
+        self.personas: dict[str, dict] = {}  # character_id -> {"name", "facts": [...]} (set_persona)
         self.cfg = cfg or Config()
         self.embedder = embedder
         self.index = SearchIndex(embedder if self.cfg.search_mode != "bm25" else None, self.cfg.tokenizer)
@@ -293,11 +296,76 @@ class MemoryEngine:
         self._apply_frames(u, c, seg, out.get("frames", []), st)
         seg_now = {m["id"]: self.store.message(m["id"]) for m in seg}
         existing_ids = {e["id"] for e in existing}
-        for mem in out.get("memories", []):
+        mems = out.get("memories", [])
+        blocked = self._persona_conflicts(c, mems, seg_now)
+        for i, mem in enumerate(mems):
+            if i in blocked:
+                self._reject(blocked[i])
+                continue
             self._apply_memory(u, c, mem, seg_now, existing_ids)
         for req in out.get("requests", []):
             self._apply_request(u, c, req, seg_now, existing_ids)
         self.metrics.setdefault("extract_ms", []).append((time.perf_counter() - t0) * 1000)
+
+    # ---- persona check (MW-19) ----
+    def set_persona(self, character_id: str, persona: dict | None) -> None:
+        """Register the character's fixed setting: {"name": str, "facts": [str, ...]}. None unregisters.
+        Character self-memories that contradict it are not created (MW-19). Kept in memory only: the caller
+        (the persona component) owns the setting and passes it at start-up."""
+        if persona and persona.get("facts"):
+            self.personas[character_id] = {"name": persona.get("name", character_id), "facts": list(persona["facts"])}
+        else:
+            self.personas.pop(character_id, None)
+
+    def _check_persona(self, c: str, items: list[dict], message_ids: list[str]) -> dict[int, dict]:
+        """items: [{"text", "quote"}]. Returns {index: result} for every item. Raises LLMUnavailable."""
+        persona = self.personas[c]
+        payload = {"character": persona,
+                   "claims": [{"i": i, "text": it["text"], "quote": it.get("quote", "")} for i, it in enumerate(items)]}
+        out = self.llm.call_json(purpose="persona_check", prompt_version=X.PERSONA_PROMPT_VERSION,
+                                 system=X.PERSONA_SYSTEM, payload=payload, schema=X.PERSONA_SCHEMA,
+                                 message_ids=message_ids)
+        self.metrics["persona_check_calls"] = self.metrics.get("persona_check_calls", 0) + 1
+        return {r["i"]: r for r in out.get("results", []) if isinstance(r.get("i"), int)}
+
+    def _persona_conflicts(self, c: str, mems: list[dict], seg: dict[str, dict]) -> dict[int, str]:
+        """Indices of proposed character self-memories to drop, with the reject reason."""
+        if not (self.cfg.persona_check and c in self.personas):
+            return {}
+        idx = [i for i, m in enumerate(mems)
+               if (m.get("subject") == "character" or m.get("evidence") == "char_self")
+               and (seg.get(m.get("source_msg")) or {}).get("speaker") == "character"]
+        if not idx:
+            return {}
+        items = [mems[i] for i in idx]
+        try:
+            res = self._check_persona(c, items, sorted({m["source_msg"] for m in items}))
+        except LLMUnavailable:
+            # Fail closed for character self-memories only: losing one is cheap, keeping a contradiction is not.
+            return {i: "persona_check_unavailable" for i in idx}
+        return {i: "contradicts_persona" for k, i in enumerate(idx) if res.get(k, {}).get("verdict") == "contradicts"}
+
+    def recheck_persona(self, user_id: str, character_id: str, ts=None, dry_run: bool = False) -> list[dict]:
+        """Re-check active character self-memories against the current setting (CHAR-04: the setting changed).
+        Contradicting ones are archived (reason 'contradicts_persona', actor 'auto'; restorable), never deleted."""
+        if character_id not in self.personas:
+            return []
+        sup = self._superseded_set(user_id)
+        cands = [cl for cl in self.store.claims(user_id, character_id, include_archived=False)
+                 if cl["subject"] == "character" and cl["evidence"] == "char_self" and cl["id"] not in sup
+                 and not cl["locked"] and not cl["user_edited"]]
+        if not cands:
+            return []
+        res = self._check_persona(character_id, [dict(text=cl["text"], quote=cl["quote"]) for cl in cands],
+                                  sorted({cl["source_msg"] for cl in cands if cl["source_msg"]}))
+        hits = []
+        for k, cl in enumerate(cands):
+            r = res.get(k, {})
+            if r.get("verdict") == "contradicts":
+                hits.append({"id": cl["id"], "text": cl["text"], "conflict": r.get("conflict", "")})
+                if not dry_run:
+                    self.archive(cl["id"], reason="contradicts_persona", ts=ts, actor="auto")
+        return hits
 
     # ---- frames ----
     def _apply_frames(self, u, c, seg, frames, st) -> None:
