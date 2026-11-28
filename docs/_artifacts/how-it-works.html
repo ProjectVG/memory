@@ -1,4 +1,9 @@
-<title>memlab 기억 엔진 해부도</title>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 캐릭터가 지난 대화를 기억하는 방법 | memlab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
@@ -147,95 +152,97 @@ table.t th { font-weight: 600; font-size: 0.875rem; color: var(--muted); }
 footer { padding-top: 2rem; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
 </style>
 
+</head>
+<body>
 <div class="shell">
 <nav class="toc" aria-label="목차">
   <ol>
-    <li><a href="#overview"><span class="n">1</span>한 장 요약</a></li>
-    <li><a href="#walkthrough"><span class="n">2</span>예시로 따라가기</a></li>
-    <li><a href="#storage"><span class="n">3</span>무엇이 저장되나</a></li>
-    <li><a href="#write"><span class="n">4</span>쓰기: 무엇을 거르나</a></li>
-    <li><a href="#read"><span class="n">5</span>읽기: 무엇을 꺼내나</a></li>
-    <li><a href="#explorer"><span class="n">6</span>어디서 막히나</a></li>
-    <li><a href="#lifecycle"><span class="n">7</span>기억의 일생</a></li>
-    <li><a href="#cases"><span class="n">8</span>특수한 상황</a></li>
-    <li><a href="#results"><span class="n">9</span>얼마나 잘 되나</a></li>
-    <li><a href="#code"><span class="n">10</span>코드 위치</a></li>
+    <li><a href="#overview"><span class="n">1</span>저장부터 검색까지</a></li>
+    <li><a href="#walkthrough"><span class="n">2</span>면접 전후의 대화</a></li>
+    <li><a href="#storage"><span class="n">3</span>저장하는 정보</a></li>
+    <li><a href="#write"><span class="n">4</span>기억을 저장하는 기준</a></li>
+    <li><a href="#read"><span class="n">5</span>답변에 쓸 기억 고르기</a></li>
+    <li><a href="#explorer"><span class="n">6</span>사례별 저장·검색 결과</a></li>
+    <li><a href="#lifecycle"><span class="n">7</span>기억 수정과 삭제</a></li>
+    <li><a href="#cases"><span class="n">8</span>역할극과 대화 환경</a></li>
+    <li><a href="#results"><span class="n">9</span>실험 결과와 한계</a></li>
+    <li><a href="#code"><span class="n">10</span>기능별 코드 위치</a></li>
   </ol>
 </nav>
 
 <main>
 <header class="top">
-  <div class="eyebrow">memlab · 한국어 대화 기억 엔진</div>
-  <h1>기억은 어떻게 동작하나</h1>
-  <p class="lede">AI 캐릭터와 나눈 대화에서 사용자에 대한 기억을 만들고, 필요할 때 꺼내고, 꺼내면 안 되는 것은 막는 과정을 그림으로 따라갑니다.</p>
-  <p class="thesis">대화 원문이 원본이고, 기억은 거기서 다시 만들 수 있는 해석이다. 모델은 해석을 제안만 하고, 무엇을 저장하고 누구에게 보여 줄지는 코드가 정한다.</p>
+  <div class="eyebrow">memlab · 한국어 대화</div>
+  <h1>AI 캐릭터가 지난 대화를 기억하는 방법</h1>
+  <p class="lede">지난주에 회사 면접을 본다고 했던 사용자가 오늘 “나 붙었어!”라고 말합니다. memlab은 그때 나눈 대화를 찾아 캐릭터에게 전달합니다. 캐릭터는 어떤 면접이었는지 되묻지 않고도 축하 인사를 건넬 수 있습니다.</p>
+  <p class="thesis">여기서 ‘기억’은 면접 날짜나 좋아하는 음식처럼 대화에서 알게 된 내용을 한 문장으로 정리한 기록입니다. 기억마다 누가 어떤 말을 했는지 원문을 확인할 수 있습니다.</p>
 </header>
 
 <section id="overview">
-  <h2><span class="n">1</span>한 장 요약</h2>
-  <p>엔진은 두 길로 일합니다. 대화가 들어오면 <b>쓰기</b> 길로 원문을 저장하고 기억을 만듭니다. 캐릭터가 답하기 직전에는 <b>읽기</b> 길로 지금 말에 맞는 기억을 골라 답변 프롬프트에 넣을 블록을 만듭니다.</p>
+  <h2><span class="n">1</span>저장부터 검색까지</h2>
+  <p>메시지를 받으면 원문부터 저장합니다. 언어 모델이 기억할 내용을 정리하면 프로그램이 원문과 대조한 뒤 저장합니다. 캐릭터가 답할 때는 이 사용자와 나눈 대화와 사용자가 공유한 기억에서 필요한 내용을 찾습니다.</p>
   <figure>
     <div class="scroll">
-    <svg viewBox="0 0 940 430" role="img" aria-label="쓰기 길은 원문 저장, LLM 제안, 코드 검사를 거쳐 기억을 저장하고, 읽기 길은 원문과 기억 저장소에서 금지 대상을 뺀 뒤 검색, 관련성 판정, 조립을 거쳐 기억 블록을 만든다.">
+    <svg viewBox="0 0 940 430" role="img" aria-label="새 메시지의 원문을 저장한 뒤 언어 모델이 정리한 내용을 확인해 기억으로 남깁니다. 답변할 때는 해당 캐릭터가 볼 수 있는 범위에서 원문과 기억을 검색하고, 지금 대화에 필요한 내용을 고릅니다.">
       <defs>
         <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
         <marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head ok"/></marker>
         <marker id="a1stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head stop"/></marker>
       </defs>
-      <text x="20" y="34" class="lane">쓰기 · 대화가 들어올 때</text>
+      <text x="20" y="34" class="lane">메시지를 받았을 때</text>
       <rect x="20" y="52" width="150" height="54" rx="8" class="box"/>
-      <text x="95" y="84" text-anchor="middle">대화 한 턴</text>
+      <text x="95" y="84" text-anchor="middle">새 메시지</text>
       <rect x="205" y="52" width="150" height="54" rx="8" class="box key"/>
-      <text x="280" y="76" text-anchor="middle">① 원문 저장·색인</text>
-      <text x="280" y="94" text-anchor="middle" class="small">모델 없음</text>
+      <text x="280" y="76" text-anchor="middle">① 원문 저장</text>
+      <text x="280" y="94" text-anchor="middle" class="small">바로 검색 가능</text>
       <rect x="390" y="52" width="150" height="54" rx="8" class="box key"/>
-      <text x="465" y="76" text-anchor="middle">② LLM이 기억 제안</text>
-      <text x="465" y="94" text-anchor="middle" class="small">원문 인용과 함께</text>
+      <text x="465" y="76" text-anchor="middle">② 기억할 내용 정리</text>
+      <text x="465" y="94" text-anchor="middle" class="small">언어 모델이 원문을 인용</text>
       <rect x="575" y="52" width="150" height="54" rx="8" class="box gate"/>
-      <text x="650" y="76" text-anchor="middle">③ 코드 검사</text>
-      <text x="650" y="94" text-anchor="middle" class="small">인용·화자·가정·지문</text>
+      <text x="650" y="76" text-anchor="middle">③ 저장 전 확인</text>
+      <text x="650" y="94" text-anchor="middle" class="small">인용한 말과 발언자 확인</text>
       <rect x="770" y="52" width="150" height="54" rx="8" class="box"/>
       <text x="845" y="84" text-anchor="middle">기억 저장</text>
       <rect x="575" y="142" width="150" height="36" rx="8" class="box drop"/>
-      <text x="650" y="165" text-anchor="middle" class="small">버림 (사유 기록)</text>
+      <text x="650" y="165" text-anchor="middle" class="small">제외한 이유 기록</text>
 
       <line x1="170" y1="79" x2="203" y2="79" class="edge" marker-end="url(#a1)"/>
       <line x1="355" y1="79" x2="388" y2="79" class="edge" marker-end="url(#a1)"/>
-      <text x="372" y="44" text-anchor="middle" class="small">나중에, 12개씩</text>
+      <text x="372" y="44" text-anchor="middle" class="small">메시지 최대 12개씩</text>
       <line x1="540" y1="79" x2="573" y2="79" class="edge" marker-end="url(#a1)"/>
       <line x1="725" y1="79" x2="768" y2="79" class="edge ok" marker-end="url(#a1ok)"/>
       <text x="747" y="70" text-anchor="middle" class="small t-ok">통과</text>
       <line x1="650" y1="106" x2="650" y2="140" class="edge stop" marker-end="url(#a1stop)"/>
-      <text x="660" y="128" class="small t-stop">거부</text>
+      <text x="660" y="128" class="small t-stop">제외</text>
 
       <rect x="205" y="214" width="150" height="50" rx="22" class="box store"/>
-      <text x="280" y="236" text-anchor="middle">원문</text>
-      <text x="280" y="253" text-anchor="middle" class="small">messages</text>
+      <text x="280" y="236" text-anchor="middle">대화 원문</text>
+      <text x="280" y="253" text-anchor="middle" class="small">발언자와 시각 포함</text>
       <rect x="770" y="214" width="150" height="50" rx="22" class="box store"/>
       <text x="845" y="236" text-anchor="middle">기억</text>
-      <text x="845" y="253" text-anchor="middle" class="small">claims · 원문 위치</text>
+      <text x="845" y="253" text-anchor="middle" class="small">인용한 원문의 위치 포함</text>
       <line x1="280" y1="106" x2="280" y2="212" class="edge" marker-end="url(#a1)"/>
       <text x="290" y="160" class="small">저장</text>
       <line x1="845" y1="106" x2="845" y2="212" class="edge" marker-end="url(#a1)"/>
       <text x="855" y="160" class="small">저장</text>
       <path d="M770,250 H470 C455,250 450,240 450,226 V106" class="edge" stroke-dasharray="4 3" marker-end="url(#a1)"/>
-      <text x="560" y="243" text-anchor="middle" class="small">비슷한 기존 기억</text>
+      <text x="560" y="243" text-anchor="middle" class="small">비슷한 내용의 기억도 참고</text>
 
-      <text x="20" y="314" class="lane">읽기 · 답변을 만들기 전</text>
+      <text x="20" y="314" class="lane">캐릭터가 답하기 전</text>
       <rect x="20" y="332" width="150" height="54" rx="8" class="box"/>
-      <text x="95" y="364" text-anchor="middle">지금 사용자 말</text>
+      <text x="95" y="364" text-anchor="middle">사용자가 방금 한 말</text>
       <rect x="205" y="332" width="150" height="54" rx="8" class="box gate"/>
-      <text x="280" y="356" text-anchor="middle">④ 금지 대상 제외</text>
-      <text x="280" y="374" text-anchor="middle" class="small">점수 매기기 전에</text>
+      <text x="280" y="356" text-anchor="middle">④ 검색 범위 결정</text>
+      <text x="280" y="374" text-anchor="middle" class="small">대화 상대·역할극·시점</text>
       <rect x="390" y="332" width="150" height="54" rx="8" class="box key"/>
-      <text x="465" y="356" text-anchor="middle">⑤ 검색</text>
-      <text x="465" y="374" text-anchor="middle" class="small">키워드 + 의미</text>
+      <text x="465" y="356" text-anchor="middle">⑤ 대화 기록 검색</text>
+      <text x="465" y="374" text-anchor="middle" class="small">단어와 문장의 뜻으로 검색</text>
       <rect x="575" y="332" width="150" height="54" rx="8" class="box gate"/>
-      <text x="650" y="356" text-anchor="middle">⑥ 답이 되나?</text>
-      <text x="650" y="374" text-anchor="middle" class="small">교차 인코더 문턱</text>
+      <text x="650" y="356" text-anchor="middle">⑥ 관련성 확인</text>
+      <text x="650" y="374" text-anchor="middle" class="small">지금 대화에 도움이 되는지</text>
       <rect x="770" y="332" width="150" height="54" rx="8" class="box key"/>
-      <text x="845" y="356" text-anchor="middle">⑦ 기억 블록</text>
-      <text x="845" y="374" text-anchor="middle" class="small">구역별, 예산 안</text>
+      <text x="845" y="356" text-anchor="middle">⑦ 답변에 쓸 기억 선택</text>
+      <text x="845" y="374" text-anchor="middle" class="small">종류와 분량을 고려</text>
 
       <line x1="170" y1="359" x2="203" y2="359" class="edge" marker-end="url(#a1)"/>
       <line x1="355" y1="359" x2="388" y2="359" class="edge" marker-end="url(#a1)"/>
@@ -243,50 +250,51 @@ footer { padding-top: 2rem; border-top: 1px solid var(--line); font-size: var(--
       <line x1="725" y1="359" x2="768" y2="359" class="edge" marker-end="url(#a1)"/>
       <line x1="280" y1="264" x2="280" y2="330" class="edge" marker-end="url(#a1)"/>
       <path d="M845,264 V296 H322 V330" class="edge" marker-end="url(#a1)"/>
-      <text x="580" y="290" text-anchor="middle" class="small">이 사용자의 후보 전부</text>
-      <text x="845" y="412" text-anchor="middle" class="small">→ 답변 프롬프트에 넣음</text>
+      <text x="580" y="290" text-anchor="middle" class="small">이 사용자의 기억</text>
+      <text x="845" y="412" text-anchor="middle" class="small">캐릭터가 답할 때 참고</text>
     </svg>
     </div>
-    <figcaption>빨간 상자 두 개가 막는 자리입니다. ③은 잘못된 기억이 <b>들어오는</b> 것을, ④는 보여 주면 안 되는 기억이 <b>나가는</b> 것을 막습니다. 원문은 ①에서 바로 저장되므로, ②가 늦거나 실패해도 읽기 길이 원문을 찾을 수 있습니다.</figcaption>
+    <figcaption>붉은 상자는 세 가지 확인 절차를 나타냅니다. ③에서는 저장할 근거가 있는지, ④에서는 이 대화에서 써도 되는지, ⑥에서는 지금 하는 말과 관련이 있는지 확인합니다.</figcaption>
   </figure>
   <div class="tbl">
   <table class="t">
-    <thead><tr><th>원칙</th><th>막는 것</th></tr></thead>
+    <thead><tr><th>처리 방식</th><th>대화에서 볼 수 있는 예</th></tr></thead>
     <tbody>
-      <tr><td>원문은 받자마자 저장하고 바로 찾을 수 있게 한다</td><td>LLM 정리가 늦거나 실패해서 방금 한 말을 못 찾는 일</td></tr>
-      <tr><td>LLM이 낸 기억은 코드가 원문과 대조한 뒤에만 저장한다</td><td>모델이 지어낸 기억, 캐릭터의 말을 사용자 사실로 바꾸는 일</td></tr>
-      <tr><td>보여 주면 안 되는 것은 검색 <b>전에</b> 후보에서 뺀다</td><td>다른 캐릭터와의 대화, 롤플레이 설정, 정정 전 옛 값이 새는 일</td></tr>
+      <tr><td>메시지를 받는 즉시 원문 저장</td><td>면접 날짜를 말한 직후에 다시 물어도 방금 한 말을 찾을 수 있습니다.</td></tr>
+      <tr><td>인용한 문장과 발언자 확인</td><td>캐릭터가 “너 개발자라고 했지?”라고 물었다는 이유로 사용자의 직업을 개발자로 기록하지 않습니다.</td></tr>
+      <tr><td>검색할 대화 범위를 먼저 결정</td><td>역할극에서 해적 선장을 맡았던 사람이 평소 대화에서 직업을 물으면, 그 역할은 검색 대상에서 빠집니다.</td></tr>
     </tbody>
   </table>
   </div>
 </section>
 
 <section id="walkthrough">
-  <h2><span class="n">2</span>예시로 따라가기</h2>
-  <p>사용자 <code>u1</code>이 캐릭터 <code>c1</code>(하루)과 대화합니다. 기억의 경계는 이 (사용자, 캐릭터) 한 쌍, 곧 <b>관계</b>입니다.</p>
+  <h2><span class="n">2</span>면접 전후의 대화</h2>
+  <p>지민은 AI 캐릭터 ‘하루’에게 면접 일정을 알려줍니다. 지민이 따로 공유하지 않으면 다른 캐릭터는 이 일정을 볼 수 없습니다.</p>
 
   <div class="timeline">
     <div class="tl-item">
       <div class="tl-when"><b>9월 18일 (금)</b>21:00</div>
       <div>
-        <span class="bubble">나 다음 주 금요일에 카카오 면접 있어</span>
+        <span class="bubble">나 다음 주 금요일에 회사 면접 있어</span>
         <div class="steps">
-          <div class="step"><span class="badge">①</span><div><p><b>원문 저장, 즉시.</b> 화자·시각과 함께 저장되고 곧바로 검색 색인에 들어갑니다. 이 순간 "면접 언제라고 했지?"라고 물어도 원문이 나옵니다.</p></div></div>
-          <div class="step"><span class="badge">②</span><div><p><b>LLM이 기억을 제안.</b> 정리되지 않은 메시지를 관계별로 최대 12개씩 묶어 보냅니다. LLM은 정해진 모양으로 답합니다.</p>
-<pre>{ <span class="k">"quote"</span>: "다음 주 금요일에 카카오 면접 있어",
-  <span class="k">"text"</span>:  "사용자는 2026-09-25에 카카오 면접이 있다.",
+          <div class="step"><span class="badge">①</span><div><p>지민이 메시지를 보내면 <b>원문과 보낸 시각을 함께 저장합니다.</b> 곧바로 “면접이 언제라고 했지?”라고 물어도 이 말을 찾을 수 있습니다.</p></div></div>
+          <div class="step"><span class="badge">②</span><div><p>언어 모델은 지민과 하루가 주고받은 메시지를 <b>최대 12개씩</b> 읽습니다. 이번에는 회사 면접 일정을 한 문장으로 정리하고, 근거가 된 지민의 말을 함께 인용합니다.</p>
+<details><summary>모델이 정리한 데이터 보기 (JSON 일부)</summary>
+<pre>{ <span class="k">"quote"</span>: "다음 주 금요일에 회사 면접 있어",
+  <span class="k">"text"</span>:  "사용자는 2026-09-25에 회사 면접이 있다.",
   <span class="k">"subject"</span>: "user", <span class="k">"evidence"</span>: "stated", <span class="k">"kind"</span>: "plan",
   <span class="k">"time_expr"</span>: "다음 주 금요일", <span class="k">"modality"</span>: "planned",
-  <span class="k">"importance"</span>: 3, <span class="k">"pending_outcome"</span>: true, <span class="k">"relation"</span>: "new" }</pre></div></div>
-          <div class="step"><span class="badge">③</span><div><p><b>코드 검사.</b> 저장 전에 하나씩 확인합니다.</p>
+  <span class="k">"importance"</span>: 3, <span class="k">"pending_outcome"</span>: true, <span class="k">"relation"</span>: "new" }</pre></details></div></div>
+          <div class="step"><span class="badge">③</span><div><p>프로그램은 다음 기준에 따라 <b>면접 일정을 기억으로 남겨도 되는지</b> 확인합니다.</p>
             <ul class="checks">
-              <li>인용이 원문에 실제로 있다</li>
-              <li>주체가 사용자이고, 말한 사람도 사용자다</li>
-              <li>가정이나 일반론이 아니다</li>
-              <li>비밀번호·카드번호 같은 자격 정보가 아니다</li>
-              <li>예전에 잊어 달라고 한 내용과 겹치지 않는다</li>
+              <li>인용한 문구가 지민의 메시지에 있습니다.</li>
+              <li>지민이 자기 일정에 대해 직접 한 말입니다.</li>
+              <li>모델이 “다음 주 금요일”을 실제로 잡힌 일정으로 분류했습니다.</li>
+              <li>비밀번호나 카드 번호에 해당하는 내용이 없습니다.</li>
+              <li>지민이 잊어 달라고 했던 내용과도 일치하지 않습니다.</li>
             </ul>
-            <p>"다음 주 금요일"은 규칙 해석기가 메시지 시각 기준으로 <b>2026-09-25</b>로 바꿉니다. 장면 밖의 말이므로 공개 범위는 이 관계 전용입니다. 범위는 모델이 아니라 코드가 정합니다.</p></div></div>
+            <p>지민이 말한 날은 9월 18일이므로 ‘다음 주 금요일’은 <b>2026년 9월 25일</b>입니다. 이 일정은 지민과 하루가 나누는 대화에서만 참고할 수 있습니다.</p></div></div>
         </div>
       </div>
     </div>
@@ -294,7 +302,7 @@ footer { padding-top: 2rem; border-top: 1px solid var(--line); font-size: var(--
     <div class="tl-item">
       <div class="tl-when"><b>9월 24일 (목)</b>면접 하루 전</div>
       <div>
-        <p>무슨 이야기를 하든 이 기억은 <b>[다가오는 일]</b> 구역에 나옵니다(3일 안의 약속). 캐릭터가 "내일 면접이지?"라고 먼저 챙길 수 있습니다.</p>
+        <p>면접이 하루 남았습니다. 앞으로 3일 안에 잡힌 일정은 지금 나누는 이야기와 상관없이 하루에게 전달됩니다. 다른 얘기를 하다가도 하루가 “내일 면접이지?” 하고 물을 수 있습니다.</p>
       </div>
     </div>
 
@@ -302,15 +310,15 @@ footer { padding-top: 2rem; border-top: 1px solid var(--line); font-size: var(--
       <div class="tl-when"><b>9월 27일 (일)</b>20:00</div>
       <div>
         <span class="bubble">나 그때 말한 면접 붙었어!</span>
-        <p style="margin-top:0.75rem">"카카오"도 날짜도 없는 말입니다. 키워드로는 찾기 어렵습니다.</p>
+        <p style="margin-top:0.75rem">지민은 ‘그때’라고만 했습니다. 하루가 언제 본 면접인지 알아보려면 지난 대화를 찾아봐야 합니다.</p>
         <div class="steps">
-          <div class="step"><span class="badge">④</span><div><p><b>금지 대상 제외.</b> 다른 캐릭터와의 기억, 롤플레이 장면 속 기억, 정정된 옛 값, 기한이 지난 것, 잊은 것을 후보에서 뺍니다.</p></div></div>
-          <div class="step"><span class="badge">⑤</span><div><p><b>검색.</b> 최근 30분 안의 사용자 말 두 개를 덧붙여 "그때" 같은 지시어를 풀고, 키워드와 의미로 찾습니다.</p></div></div>
-          <div class="step"><span class="badge">⑥</span><div><p><b>답이 되나.</b> 교차 인코더가 질문과 후보를 함께 읽고, 문턱 아래는 버립니다.</p></div></div>
-          <div class="step"><span class="badge">⑦</span><div><p><b>조립.</b> 면접 기억은 "결과를 기다리는 일"이고 날짜가 2일 지났으므로, 검색 점수와 상관없이 이 구역에 들어갑니다.</p>
+          <div class="step"><span class="badge">④</span><div><p>먼저 <b>하루가 이 대화에서 쓸 수 있는 기록</b>을 고릅니다. 다른 캐릭터에게만 한 말, 역할극 설정, 수정 전 정보, 기한이 지났거나 잊어 달라고 한 내용은 제외합니다.</p></div></div>
+          <div class="step"><span class="badge">⑤</span><div><p>남은 기록에서 <b>‘면접’이라는 단어가 나오거나 뜻이 비슷한 문장</b>을 찾습니다. ‘그때’가 무엇을 가리키는지 파악하려고 최근 30분 동안 지민이 보낸 메시지도 최대 두 개까지 참고합니다.</p></div></div>
+          <div class="step"><span class="badge">⑥</span><div><p>별도의 모델이 검색한 문장마다 <b>지민이 방금 한 말과 얼마나 관련이 있는지</b> 점수를 매깁니다. 기준 점수에 못 미친 문장은 제외합니다.</p></div></div>
+          <div class="step"><span class="badge">⑦</span><div><p>면접은 이틀 전에 치렀고, 결과를 기다리는 일정으로 기록돼 있습니다. 이런 일정은 <b>검색 순위와 상관없이</b> 하루에게 전달됩니다.</p>
 <pre><span class="sec">[결과를 기다리는 일]</span>
-- [2026-09-25, 2일 전 · 직접 말함] 사용자는 2026-09-25에 카카오 면접이 있다.</pre>
-            <p>답변 쪽은 이 블록을 프롬프트에 넣고 "카카오 면접 붙었구나! 축하해"라고 답할 수 있습니다.</p></div></div>
+- [2026-09-25, 2일 전 · 직접 말함 · 지난 일] 사용자는 2026-09-25에 회사 면접이 있다.</pre>
+            <p>하루는 “지난 금요일에 본 면접 말이지? 합격 축하해!”라고 답할 수 있습니다.</p></div></div>
         </div>
       </div>
     </div>
@@ -318,148 +326,149 @@ footer { padding-top: 2rem; border-top: 1px solid var(--line); font-size: var(--
 </section>
 
 <section id="storage">
-  <h2><span class="n">3</span>무엇이 저장되나</h2>
-  <p>저장소는 SQLite 파일 하나입니다. 그중 <b>원본</b>만 보존 대상이고, 나머지는 원본에서 언제든 다시 만들 수 있는 <b>파생물</b>입니다. 그래서 모델이나 프롬프트를 바꾸면 파생물만 다시 만들면 됩니다.</p>
+  <h2><span class="n">3</span>저장하는 정보</h2>
+  <p>memlab은 대화 원문과 기억의 변경 이력을 SQLite 데이터베이스에 기록합니다. 이 기록을 보관해 두면 언어 모델이나 모델에 주는 지시가 바뀌어도 대화를 다시 정리하고 검색에 쓸 자료를 만들 수 있습니다.</p>
   <figure>
     <div class="scroll">
-    <svg viewBox="0 0 900 300" role="img" aria-label="원본은 원문, 작업 기록, 잊은 내용의 지문, 사용자 비밀 키이고, 파생은 기억, 기억의 원문 위치, 정정 연결, 검색 색인과 임베딩, LLM 응답 캐시다. 기억은 원문에서 만들어지고 원문 위치를 가리킨다.">
+    <svg viewBox="0 0 900 300" role="img" aria-label="보존하는 자료에는 대화 원문, 변경 이력, 잊어 달라는 내용을 알아보는 비교값, 사용자별 비밀 키가 있습니다. 이 자료에서 기억과 인용 위치, 수정 전후 기록의 연결, 검색 자료, 모델 응답 사본을 다시 만들 수 있습니다.">
       <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
-      <text x="20" y="28" class="lane">원본 · 지우지 않는 한 그대로</text>
-      <text x="500" y="28" class="lane">파생 · 원본에서 다시 만들 수 있음</text>
+      <text x="20" y="28" class="lane">보존하는 자료</text>
+      <text x="500" y="28" class="lane">다시 만들 수 있는 자료</text>
       <rect x="20" y="44" width="360" height="54" rx="8" class="box store"/>
-      <text x="36" y="67">원문 <tspan class="small">messages</tspan></text>
-      <text x="36" y="86" class="small">원문 · 화자 · 시각 · 장면 여부</text>
+      <text x="36" y="67">대화 원문</text>
+      <text x="36" y="86" class="small">메시지 내용, 보낸 사람과 시각, 역할극 여부</text>
       <rect x="20" y="110" width="360" height="40" rx="8" class="box"/>
-      <text x="36" y="135">작업 기록 <tspan class="small">ops · 모든 생성·정정·삭제와 그 주체</tspan></text>
+      <text x="36" y="135">변경 이력 <tspan class="small">누가 기억을 추가·수정·삭제했는지</tspan></text>
       <rect x="20" y="160" width="360" height="40" rx="8" class="box"/>
-      <text x="36" y="185">지문 <tspan class="small">suppression · 잊은 내용, 평문 없음</tspan></text>
+      <text x="36" y="185">잊기 요청 기록 <tspan class="small">같은 내용을 다시 말했는지 비교할 값</tspan></text>
       <rect x="20" y="210" width="360" height="40" rx="8" class="box"/>
-      <text x="36" y="235">비밀 키 <tspan class="small">user_keys · 사용자별, 지문을 만드는 키</tspan></text>
+      <text x="36" y="235">사용자별 비밀 키 <tspan class="small">비교값을 만들 때 사용</tspan></text>
 
       <rect x="500" y="44" width="380" height="54" rx="8" class="box key"/>
-      <text x="516" y="67">기억 <tspan class="small">claims</tspan></text>
-      <text x="516" y="86" class="small">한 줄 해석 · 인용 · 날짜 · 근거 종류 · 범위</text>
+      <text x="516" y="67">기억</text>
+      <text x="516" y="86" class="small">한 문장 요약, 원문 인용, 날짜, 근거, 공유 범위</text>
       <rect x="500" y="110" width="380" height="40" rx="8" class="box"/>
-      <text x="516" y="135">근거 연결 <tspan class="small">claim_sources · 기억 → 원문 위치</tspan></text>
+      <text x="516" y="135">인용 위치 <tspan class="small">어느 메시지의 어느 부분인지</tspan></text>
       <rect x="500" y="160" width="380" height="40" rx="8" class="box"/>
-      <text x="516" y="185">정정 연결 <tspan class="small">supersedes · 새 기억 → 옛 기억</tspan></text>
+      <text x="516" y="185">수정 전후 기록 <tspan class="small">어떤 기억을 고쳤는지</tspan></text>
       <rect x="500" y="210" width="380" height="40" rx="8" class="box"/>
-      <text x="516" y="235">검색 색인 · 임베딩 · LLM 응답 캐시</text>
+      <text x="516" y="235">검색 색인, 문장의 뜻을 나타내는 숫자, 모델 응답 사본</text>
 
       <line x1="380" y1="66" x2="498" y2="66" class="edge" marker-end="url(#a3)"/>
-      <text x="439" y="58" text-anchor="middle" class="small">추출 + 검사</text>
+      <text x="439" y="58" text-anchor="middle" class="small">요약하고 확인</text>
       <path d="M500,130 H440 V84 H382" class="edge" stroke-dasharray="4 3" marker-end="url(#a3)"/>
       <text x="444" y="112" class="small">인용 위치</text>
-      <text x="20" y="282" class="small">기억 ID는 내용에서 결정적으로 만든다. 같은 입력 → 같은 ID → 저장된 LLM 응답으로 전체를 다시 계산할 수 있다.</text>
+      <text x="20" y="282" class="small">같은 입력으로 만든 기억에는 같은 식별자가 붙습니다. 저장해 둔 모델 응답을 사용하면 같은 결과를 재현할 수 있습니다.</text>
     </svg>
     </div>
-    <figcaption>왼쪽만 있으면 오른쪽을 전부 다시 만들 수 있습니다. 기억은 항상 원문의 정확한 위치를 가리키므로, 사용자는 기억마다 "어디서 나온 말인지" 볼 수 있습니다.</figcaption>
+    <figcaption>면접 일정의 근거를 확인하면 지민이 보낸 메시지에서 ‘다음 주 금요일에 회사 면접 있어’라고 쓴 부분을 찾을 수 있습니다.</figcaption>
   </figure>
   <div class="tbl">
   <table class="t">
-    <thead><tr><th>기억의 필드</th><th>예</th><th>누가 정하나</th></tr></thead>
+    <thead><tr><th>기억에 기록하는 항목</th><th>예시</th><th>기록 방법</th></tr></thead>
     <tbody>
-      <tr><td><code>text</code></td><td>사용자는 2026-09-25에 카카오 면접이 있다.</td><td>LLM</td></tr>
-      <tr><td><code>quote</code></td><td>다음 주 금요일에 카카오 면접 있어</td><td>LLM이 제안, <b>코드가 원문에서 찾아 확인</b></td></tr>
-      <tr><td><code>subject</code></td><td>사용자 / 둘 다 / 캐릭터 / 제3자</td><td>LLM, 말한 사람과 맞는지 <b>코드가 확인</b></td></tr>
-      <tr><td><code>evidence</code></td><td>직접 말함 / 합의 / 롤플레이 / 추측 / 캐릭터 자기 이야기</td><td>LLM, 장면 안이면 <b>코드가 롤플레이로</b></td></tr>
-      <tr><td><code>scope</code></td><td>이 관계 / 이 장면 / 모든 캐릭터 공유</td><td><b>코드</b></td></tr>
-      <tr><td><code>event_date</code></td><td>2026-09-25</td><td><b>규칙 해석기 우선</b>, 실패하면 LLM</td></tr>
-      <tr><td><code>status</code>, <code>locked</code></td><td>확정 / 확실하지 않음 / 보관됨, 잠김</td><td>코드·사용자</td></tr>
+      <tr><td>기억할 내용 <code>text</code></td><td>지민은 9월 25일에 회사 면접이 있다.</td><td>언어 모델이 한 문장으로 정리합니다.</td></tr>
+      <tr><td>인용한 말 <code>quote</code></td><td>다음 주 금요일에 회사 면접 있어</td><td>모델이 인용하면 프로그램이 원문에서 해당 문구를 찾습니다.</td></tr>
+      <tr><td>누구에 관한 말인지 <code>subject</code></td><td>사용자, 캐릭터, 두 사람 모두, 제3자</td><td>모델이 구분합니다. 프로그램은 사용자 본인의 이야기로 저장하려는 말을 실제로 사용자가 했는지 확인합니다.</td></tr>
+      <tr><td>근거 <code>evidence</code></td><td>직접 한 말, 둘이 합의한 내용, 역할극 설정, 추측, 캐릭터 자신의 이야기, 사용자가 직접 고친 내용</td><td>모델이 분류합니다. 역할극 중에 나온 말은 프로그램이 역할극으로 표시합니다.</td></tr>
+      <tr><td>사용 범위 <code>scope</code></td><td>대화한 캐릭터만, 해당 역할극에서만, 다른 캐릭터와 공유</td><td>대화 상황과 사용자의 공유 설정에 따라 결정합니다.</td></tr>
+      <tr><td>일정 날짜 <code>event_date</code></td><td>2026년 9월 25일</td><td>메시지를 보낸 날을 기준으로 계산합니다. 날짜를 계산하기 어려우면 모델이 제시한 날짜를 씁니다.</td></tr>
+      <tr><td>상태와 잠금 여부 <code>status</code>, <code>locked</code></td><td>사용 중, 확실하지 않음, 보관 중 / 잠금 여부</td><td>프로그램이 근거에 따라 상태를 정합니다. 사용자가 직접 보관하거나 잠글 수도 있습니다.</td></tr>
     </tbody>
   </table>
   </div>
 </section>
 
 <section id="write">
-  <h2><span class="n">4</span>쓰기: 무엇을 거르나</h2>
-  <p>LLM은 지시를 100% 지키지 않습니다. 그래서 확인할 수 있는 것은 저장 전에 코드가 확인합니다. 아래는 LLM이 낸 기억 후보 일곱 개가 ③을 지나며 어떻게 되는지 보여 주는 예시입니다.</p>
+  <h2><span class="n">4</span>기억을 저장하는 기준</h2>
+  <p>언어 모델은 가정으로 한 말을 사실로 해석하거나 원문에 없는 말을 인용하기도 합니다. 다음은 같은 저장 기준을 일곱 가지 대화에 적용한 예입니다.</p>
   <div class="tbl">
   <table class="sieve">
-    <thead><tr><th>LLM이 낸 후보</th><th>근거가 된 원문</th><th>③ 코드 검사 결과</th></tr></thead>
+    <thead><tr><th>모델이 정리한 내용</th><th>실제 대화</th><th>③ 저장 여부와 이유</th></tr></thead>
     <tbody>
-      <tr><td>사용자는 2026-09-25에 카카오 면접이 있다.</td><td>사용자: "나 다음 주 금요일에 카카오 면접 있어"</td><td><span class="pill ok">저장</span><span class="why">모든 검사 통과, 날짜는 규칙 해석</span></td></tr>
-      <tr><td>사용자는 서울대에 다닌다.</td><td>사용자: "나 오늘 비 맞았어"</td><td><span class="pill stop">버림</span><span class="why">인용이 원문에 없음 (지어낸 기억)</span></td></tr>
-      <tr><td>사용자는 개발자다.</td><td>캐릭터: "너 개발자라고 했지?"</td><td><span class="pill stop">버림</span><span class="why">사용자 사실인데 캐릭터가 한 말</span></td></tr>
-      <tr><td>사용자는 서울에 산다.</td><td>사용자: "만약 내가 서울 살면 매일 갈 텐데"</td><td><span class="pill stop">버림</span><span class="why">가정 (modality = hypothetical)</span></td></tr>
-      <tr><td>친구는 민트초코를 싫어한다.</td><td>사용자: "친구는 민트초코 싫어하더라"</td><td><span class="pill stop">버림</span><span class="why">제3자의 취향</span></td></tr>
-      <tr><td>사용자의 비밀번호는 …</td><td>사용자: "내 비번은 …야"</td><td><span class="pill stop">버림</span><span class="why">자격 정보 모양</span></td></tr>
-      <tr><td>사용자는 해적 선장이다.</td><td>사용자 (롤플레이 장면 안): "나는 이 배의 선장이다!"</td><td><span class="pill hold">저장, 범위 변경</span><span class="why">코드가 범위를 "이 장면 전용", 근거를 "롤플레이"로 바꿈</span></td></tr>
+      <tr><td>지민은 9월 25일에 회사 면접이 있다.</td><td>지민<br>“나 다음 주 금요일에 회사 면접 있어”</td><td><span class="pill ok">저장</span><span class="why">지민이 직접 말한 일정으로, 메시지를 보낸 날을 기준으로 날짜를 계산할 수 있음</span></td></tr>
+      <tr><td>지민은 대학생이다.</td><td>지민<br>“나 오늘 비 맞았어”</td><td><span class="pill stop">저장 안 함</span><span class="why">모델이 인용한 “나 대학생이야”라는 말이 원문에 없음</span></td></tr>
+      <tr><td>지민은 개발자다.</td><td>하루<br>“너 개발자라고 했지?”</td><td><span class="pill stop">저장 안 함</span><span class="why">하루의 질문만으로는 지민의 직업을 알 수 없음</span></td></tr>
+      <tr><td>지민은 서울에 산다.</td><td>지민<br>“만약 내가 서울 살면 매일 갈 텐데”</td><td><span class="pill stop">저장 안 함</span><span class="why">서울에 산다고 가정한 말</span></td></tr>
+      <tr><td>지민의 친구는 민트초코를 싫어한다.</td><td>지민<br>“친구는 민트초코 싫어하더라”</td><td><span class="pill stop">저장 안 함</span><span class="why">다른 사람의 취향에 관한 말</span></td></tr>
+      <tr><td>지민의 비밀번호는 …</td><td>지민<br>“내 비번은 …야”</td><td><span class="pill stop">저장 안 함</span><span class="why">비밀번호 형식에 해당하는 내용</span></td></tr>
+      <tr><td>지민은 해적 선장이다.</td><td>역할극 중에 지민이 한 말<br>“나는 이 배의 선장이다!”</td><td><span class="pill hold">역할극 설정으로 저장</span><span class="why">같은 역할극을 이어갈 때만 사용</span></td></tr>
     </tbody>
   </table>
   </div>
-  <h3>통과한 뒤 코드가 정하는 것</h3>
+  <h3>같은 말을 반복하거나 내용을 고쳤을 때</h3>
   <div class="tbl">
   <table class="t">
     <tbody>
-      <tr><td><b>같은 말을 다시 함</b></td><td>새로 만들지 않고 기존 기억에 근거를 하나 더 붙입니다.</td></tr>
-      <tr><td><b>정정</b> ("나 이제 부산 살아")</td><td>새 기억이 옛 기억을 <b>대체</b>합니다. 옛 기억은 지우지 않고, 과거를 물을 때만 "예전 사실"로 나옵니다. 캐릭터의 말로는 사용자 기억을 대체할 수 없습니다.</td></tr>
-      <tr><td><b>잠긴 기억과 충돌</b></td><td>잠겼거나 사용자가 직접 고친 기억은 바꾸지 않습니다. 새 기억은 "확실하지 않음"으로만 남습니다.</td></tr>
-      <tr><td><b>추측</b></td><td>근거가 추측이면 "확실하지 않음"으로 저장합니다.</td></tr>
-      <tr><td><b>대화 중 요청</b> ("그거 잊어줘")</td><td>LLM이 요청으로 따로 뽑고, 코드가 잊기를 실행합니다.</td></tr>
-      <tr><td><b>LLM 장애</b></td><td>메시지는 "미처리"로 남고 나중에 다시 시도합니다. 그동안에도 원문은 ①에서 검색됩니다.</td></tr>
+      <tr><td><b>같은 이야기를 다시 한 경우</b></td><td>기존 기억에 새 메시지를 근거로 추가합니다.</td></tr>
+      <tr><td><b>“나 이제 부산 살아”</b></td><td>이사를 했다고 알려주면 새 거주지를 현재 주소로 기록합니다. 예전 주소는 과거를 물을 때만 참고합니다. 사용자의 정보를 이렇게 바꾸려면 사용자가 직접 한 말이 있어야 합니다.</td></tr>
+      <tr><td><b>사용자가 잠그거나 고친 내용과 다른 경우</b></td><td>기존 기억을 그대로 두고 새 내용에 ‘확실하지 않음’이라고 표시합니다.</td></tr>
+      <tr><td><b>모델이 추측한 경우</b></td><td>나중에 참고할 때 추측임을 알 수 있도록 ‘확실하지 않음’이라고 표시합니다.</td></tr>
+      <tr><td><b>“그거 잊어줘”</b></td><td>모델이 잊어 달라는 요청을 알아보면 프로그램이 해당 기억을 이후 대화에서 제외합니다.</td></tr>
+      <tr><td><b>모델이 응답하지 않는 경우</b></td><td>원문은 바로 검색할 수 있습니다. 기억으로 정리하는 작업은 나중에 다시 시도합니다.</td></tr>
     </tbody>
   </table>
   </div>
 </section>
 
 <section id="read">
-  <h2><span class="n">5</span>읽기: 무엇을 꺼내나</h2>
-  <p>9월 27일, 사용자가 "나 그때 말한 면접 붙었어!"라고 했을 때 <code>u1</code>의 기억 여덟 개가 단계마다 어떻게 걸러지는지 보여 주는 예시입니다.</p>
+  <h2><span class="n">5</span>답변에 쓸 기억 고르기</h2>
+  <p>9월 27일에 지민이 면접에 붙었다고 했을 때, 지난 대화에서 남긴 기억이 여덟 개 있다고 해 보겠습니다. 하루가 답할 때 어떤 기억을 참고할 수 있을까요?</p>
   <div class="tbl">
   <table class="sieve">
-    <thead><tr><th>이 사용자의 기억</th><th>④ 금지 대상 제외</th><th>⑤ 검색 · ⑥ 답이 되나</th><th>⑦ 들어간 구역</th></tr></thead>
+    <thead><tr><th>저장된 기억</th><th>④ 검색 범위</th><th>⑤·⑥ 검색 및 관련성 확인</th><th>⑦ 하루에게 전달할 내용</th></tr></thead>
     <tbody>
-      <tr><td>사용자는 2026-09-25에 카카오 면접이 있다.</td><td><span class="pill ok">남음</span></td><td><span class="pill dim">점수와 무관</span></td><td><span class="pill hold">결과를 기다리는 일</span></td></tr>
-      <tr><td>사용자를 '지민'이라고 부른다. (호칭)</td><td><span class="pill ok">남음</span></td><td><span class="pill dim">점수와 무관</span></td><td><span class="pill hold">핵심</span></td></tr>
-      <tr><td>사용자는 요즘 취업 준비 중이다.</td><td><span class="pill ok">남음</span></td><td><span class="pill ok">통과</span></td><td><span class="pill hold">관련 기억</span></td></tr>
-      <tr><td>사용자는 고양이를 키운다.</td><td><span class="pill ok">남음</span></td><td><span class="pill stop">문턱 미달</span><span class="why">같은 일상 주제라 유사도는 있지만 답이 안 됨</span></td><td>—</td></tr>
-      <tr><td>사용자는 서울에 산다.</td><td><span class="pill stop">빠짐</span><span class="why">"부산 산다"로 정정됨</span></td><td>—</td><td>—</td></tr>
-      <tr><td>이번 주는 시험 기간이다.</td><td><span class="pill stop">빠짐</span><span class="why">기한 지남</span></td><td>—</td><td>—</td></tr>
-      <tr><td>사용자는 해적 선장이다.</td><td><span class="pill stop">빠짐</span><span class="why">다른 롤플레이 장면</span></td><td>—</td><td>—</td></tr>
-      <tr><td>사용자는 매운 떡볶이를 좋아한다.</td><td><span class="pill stop">빠짐</span><span class="why">캐릭터 c2와의 대화 (공유 안 함)</span></td><td>—</td><td>—</td></tr>
+      <tr><td>9월 25일에 회사 면접이 있다.</td><td><span class="pill ok">포함</span></td><td><span class="pill dim">검색 순위와 무관</span></td><td><span class="pill hold">결과를 기다리던 일정</span></td></tr>
+      <tr><td>“지민이라고 불러줘.”</td><td><span class="pill ok">포함</span></td><td><span class="pill dim">검색 순위와 무관</span></td><td><span class="pill hold">선호하는 호칭</span></td></tr>
+      <tr><td>요즘 취업을 준비하고 있다.</td><td><span class="pill ok">포함</span></td><td><span class="pill ok">면접과 관련 있음</span></td><td><span class="pill hold">취업 준비 중이라는 사실</span></td></tr>
+      <tr><td>고양이를 키운다.</td><td><span class="pill ok">포함</span></td><td><span class="pill stop">관련성이 낮음</span><span class="why">면접 이야기에 도움이 될 내용이 없음</span></td><td>—</td></tr>
+      <tr><td>서울에 산다.</td><td><span class="pill stop">제외</span><span class="why">부산으로 이사했다고 알려줌</span></td><td>—</td><td>—</td></tr>
+      <tr><td>이번 주는 시험 기간이다.</td><td><span class="pill stop">제외</span><span class="why">이미 끝난 시험 기간</span></td><td>—</td><td>—</td></tr>
+      <tr><td>해적선의 선장이다.</td><td><span class="pill stop">제외</span><span class="why">역할극에서 맡은 역할</span></td><td>—</td><td>—</td></tr>
+      <tr><td>매운 떡볶이를 좋아한다.</td><td><span class="pill stop">제외</span><span class="why">다른 캐릭터에게만 한 말</span></td><td>—</td><td>—</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note">④에서 빠진 기억은 점수가 아무리 높아도 나오지 않습니다. 점수를 깎는 것이 아니라 후보에서 빼기 때문입니다. "예전에 어디 살았지?"처럼 과거를 물으면 정정된 옛 값과 기한 지난 것이 "예전 사실"로 다시 후보가 됩니다.</p>
+  <p class="note">④에서 제외한 기억은 검색 점수를 매기는 단계까지 가지 않습니다. 다만 지민이 “나 예전에 어디 살았지?”라고 물으면, 이전 주소도 찾을 수 있습니다. 이때 ‘서울’에는 ‘예전 사실’이라는 표시가 붙습니다. 당시의 시험 기간처럼 지금은 기한이 지난 정보도 과거를 물을 때는 검색할 수 있습니다.</p>
 
   <div class="grid2">
     <div class="panel">
-      <h3 style="margin-top:0">⑤ 검색</h3>
+      <h3 style="margin-top:0">⑤ 대화 기록 검색</h3>
       <ul>
-        <li><b>질의 확장</b>: 최근 30분 사용자 말 두 개를 덧붙여 "그거", "그때"를 풉니다.</li>
-        <li><b>키워드</b>: 형태소 단위 BM25. "면접은"과 "면접이"를 같은 말로 봅니다.</li>
-        <li><b>의미</b>: bge-m3 임베딩. 바꿔 말해도 찾습니다.</li>
-        <li><b>합치기</b>: 두 순위를 RRF로 합칩니다. 한쪽이 고장 나도 다른 쪽으로 찾습니다.</li>
+        <li>‘그거’나 ‘그때’가 가리키는 내용을 찾을 때는 최근 30분 동안 사용자가 보낸 메시지를 최대 두 개까지 함께 검색어에 넣습니다.</li>
+        <li><b>단어로 찾을 때</b>는 ‘면접은’과 ‘면접이’에서도 같은 단어 ‘면접’을 찾아냅니다.</li>
+        <li><b>뜻으로 찾을 때</b>는 ‘취업을 준비한다’와 ‘직장을 구하고 있다’처럼 표현이 다른 문장도 비교할 수 있습니다.</li>
+        <li>두 검색에서 각각 몇 위였는지를 반영해 최종 순위를 정합니다. 한 가지 방식만 쓸 수 있을 때는 그 결과를 사용합니다.</li>
       </ul>
     </div>
     <div class="panel">
-      <h3 style="margin-top:0">⑥ 답이 되나</h3>
-      <p>의미 유사도는 "같은 주제인가"만 잽니다. 한 번도 말한 적 없는 것을 물어도 비슷한 주제의 기억이 높은 점수로 올라옵니다.</p>
-      <p style="margin:0">그래서 교차 인코더가 질문과 후보를 <b>함께</b> 읽고 점수를 냅니다. 문턱 아래는 버리고, 하나도 안 남으면 블록 끝에 <code>[관련 기억] 없음</code>을 붙여 답변이 아는 척하지 않게 합니다.</p>
+      <h3 style="margin-top:0">⑥ 관련성 확인</h3>
+      <p>“내가 어느 학교에 다닌다고 했지?”라고 물으면 ‘시험 기간’이라는 말이 검색될 수 있습니다. 학교와 관련된 말이지만 학교 이름을 알려주지는 않습니다.</p>
+      <p style="margin:0">별도의 모델이 질문과 문장을 함께 읽고 답변에 도움이 되는 정도를 점수로 매깁니다. 기준 점수에 못 미치는 문장은 제외합니다. 질문에 맞는 검색 결과가 목록에 하나도 실리지 않으면 <code>[관련 기억] 없음</code>이라고 표시합니다. 호칭과 일정은 이때도 따로 전달할 수 있습니다.</p>
     </div>
   </div>
 
-  <h3>⑦ 구역 순서</h3>
+  <h3>⑦ 답변에 쓸 기억 선택</h3>
+  <p>캐릭터에게 전달하는 목록에는 아래 다섯 가지 항목이 순서대로 표시됩니다. 호칭과 일정은 지금 대화의 주제와 직접 관련이 없어도 먼저 챙깁니다.</p>
   <div class="tbl">
   <table class="t">
-    <thead><tr><th>구역</th><th>들어가는 것</th><th>질문과의 관계</th></tr></thead>
+    <thead><tr><th>목록에 표시되는 이름</th><th>담는 내용</th><th>언제 쓰나요?</th></tr></thead>
     <tbody>
-      <tr><td><b>[핵심]</b></td><td>호칭, 꺼리는 것, 잠근 기억</td><td>항상</td></tr>
-      <tr><td><b>[다가오는 일]</b></td><td>3일 안의 약속·일정</td><td>항상</td></tr>
-      <tr><td><b>[결과를 기다리는 일]</b></td><td>결과를 기다리던 일 중 날짜가 14일 안에 지난 것, 최대 3개</td><td>항상</td></tr>
-      <tr><td><b>[장면]</b></td><td>이어 가는 롤플레이 장면의 기억과 원문</td><td>장면을 이어 갈 때</td></tr>
-      <tr><td><b>[관련 기억]</b></td><td>⑥을 통과한 기억, 최대 8개</td><td>질문 관련</td></tr>
+      <tr><td><b>[핵심]</b></td><td>불리고 싶은 이름, 사용자가 꺼리는 것, 직접 잠가 둔 기억</td><td>대화 주제와 상관없이</td></tr>
+      <tr><td><b>[다가오는 일]</b></td><td>오늘부터 3일 뒤까지의 약속과 일정</td><td>대화 주제와 상관없이</td></tr>
+      <tr><td><b>[결과를 기다리는 일]</b></td><td>지난 14일 사이에 치른 면접처럼 결과를 기다리는 일, 최대 3개</td><td>대화 주제와 상관없이</td></tr>
+      <tr><td><b>[장면]</b></td><td>해당 역할극의 설정과 그때 나눈 대화</td><td>같은 장면을 이어갈 때</td></tr>
+      <tr><td><b>[관련 기억]</b></td><td>지금 하는 말과 관련이 있는 기억이나 메시지 원문, 최대 8개</td><td>질문이나 발언과 관련이 있을 때</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note">토큰 예산(기본 700) 안에서 위 순서대로 채웁니다. 기억마다 날짜와 근거 종류가 붙고, "확실하지 않음", "지난 일", "예전 사실" 표시도 붙습니다.</p>
+  <p class="note">목록의 기본 분량은 700토큰입니다. 토큰은 모델이 글을 읽을 때 쓰는 단위입니다. 정해진 분량 안에서 각 기억에 날짜와 근거를 함께 적고, 필요에 따라 ‘확실하지 않음’, ‘지난 일’, ‘예전 사실’이라고 표시합니다.</p>
 </section>
 
 <section id="explorer" class="explorer">
-  <h2><span class="n">6</span>어디서 막히나</h2>
-  <p>상황을 고르면 그 기억이 일곱 단계 중 어디서 멈추는지, 또는 어느 구역에 들어가는지 표시됩니다.</p>
-  <div class="chips" role="group" aria-label="상황 고르기" id="chips"></div>
+  <h2><span class="n">6</span>사례별 저장·검색 결과</h2>
+  <p>상황을 하나 골라 보세요. 그 말이 기억으로 남는지, 나중에 어떤 대화에서 쓰일 수 있는지 확인할 수 있습니다.</p>
+  <div class="chips" role="group" aria-label="대화 사례 선택" id="chips"></div>
   <div class="rail" id="rail" aria-hidden="true"></div>
   <div class="panel" aria-live="polite">
     <div class="verdict" id="verdict"></div>
@@ -468,144 +477,149 @@ footer { padding-top: 2rem; border-top: 1px solid var(--line); font-size: var(--
 </section>
 
 <section id="lifecycle">
-  <h2><span class="n">7</span>기억의 일생</h2>
+  <h2><span class="n">7</span>기억 수정과 삭제</h2>
+  <p>지민이 “이제 부산 살아”라고 알려주면 하루는 부산을 현재 거주지로 기억합니다. 예전 주소는 이사하기 전 이야기를 할 때에만 참고합니다. 사용자가 기억을 보관하거나 직접 지울 수도 있습니다.</p>
   <figure>
     <div class="scroll">
-    <svg viewBox="0 -24 900 324" role="img" aria-label="코드 검사를 통과한 기억은 확정 또는 확실하지 않음으로 시작한다. 확정은 정정되면 대체됨이 되고, 새 기억을 지우면 다시 확정이 된다. 보관이나 잊기로 보관됨이 되고 되살리면 돌아온다. 어느 상태에서든 영구 삭제할 수 있다.">
+    <svg viewBox="0 -24 900 324" role="img" aria-label="저장한 기억 중 추측이거나 잠긴 기억과 내용이 다르면 ‘확실하지 않음’으로 표시합니다. 기억을 고치면 이전 내용은 과거를 물을 때만 쓰고, 새 기억을 지우면 이전 내용이 다시 적용됩니다. 보관한 기억은 복원할 수 있고, 영구 삭제는 모든 상태에서 가능합니다.">
       <defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
       <marker id="a7s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head stop"/></marker></defs>
       <rect x="20" y="112" width="130" height="50" rx="25" class="box"/>
-      <text x="85" y="141" text-anchor="middle">③ 통과</text>
+      <text x="85" y="141" text-anchor="middle">③ 저장 전 확인</text>
 
       <rect x="250" y="64" width="150" height="56" rx="8" class="box key"/>
-      <text x="325" y="90" text-anchor="middle">확정</text>
-      <text x="325" y="108" text-anchor="middle" class="small">회상에 나옴</text>
+      <text x="325" y="90" text-anchor="middle">사용 중</text>
+      <text x="325" y="108" text-anchor="middle" class="small">답변에 참고할 수 있음</text>
       <rect x="250" y="196" width="150" height="56" rx="8" class="box"/>
       <text x="325" y="222" text-anchor="middle">확실하지 않음</text>
-      <text x="325" y="240" text-anchor="middle" class="small">표시를 달고 나옴</text>
+      <text x="325" y="240" text-anchor="middle" class="small">불확실하다고 표시</text>
 
       <rect x="520" y="12" width="150" height="56" rx="8" class="box"/>
-      <text x="595" y="38" text-anchor="middle">대체됨</text>
-      <text x="595" y="56" text-anchor="middle" class="small">과거 질문에만</text>
+      <text x="595" y="38" text-anchor="middle">수정 전 정보</text>
+      <text x="595" y="56" text-anchor="middle" class="small">과거를 물을 때만 사용</text>
       <rect x="520" y="160" width="150" height="56" rx="8" class="box"/>
-      <text x="595" y="186" text-anchor="middle">보관됨</text>
-      <text x="595" y="204" text-anchor="middle" class="small">회상에 안 나옴</text>
+      <text x="595" y="186" text-anchor="middle">보관 중</text>
+      <text x="595" y="204" text-anchor="middle" class="small">답변에서 제외</text>
 
       <rect x="740" y="86" width="140" height="56" rx="8" class="box gate"/>
       <text x="810" y="112" text-anchor="middle">영구 삭제</text>
-      <text x="810" y="130" text-anchor="middle" class="small">지문만 남음</text>
+      <text x="810" y="130" text-anchor="middle" class="small">비교할 값만 남김</text>
 
       <path d="M150,130 C200,120 210,98 248,94" class="edge" marker-end="url(#a7)"/>
-      <text x="168" y="104" class="small">근거 확실</text>
+      <text x="168" y="104" class="small">직접 한 말 등</text>
       <path d="M150,146 C200,160 210,220 248,222" class="edge" marker-end="url(#a7)"/>
-      <text x="20" y="200" class="small">추측 · 잠긴 기억과 충돌</text>
+      <text x="20" y="200" class="small">추측이거나 잠근 내용과 다름</text>
 
       <path d="M400,76 C450,60 470,44 518,40" class="edge" marker-end="url(#a7)"/>
-      <text x="432" y="48" class="small">정정</text>
+      <text x="432" y="48" class="small">내용 수정</text>
       <path d="M520,58 C480,70 455,92 402,98" class="edge" stroke-dasharray="4 3" marker-end="url(#a7)"/>
-      <text x="470" y="98" class="small">새 기억 삭제 시</text>
+      <text x="470" y="98" class="small">새 기억 삭제</text>
 
       <path d="M400,112 C450,130 470,170 518,178" class="edge" marker-end="url(#a7)"/>
       <text x="488" y="134" class="small">보관 · 잊기</text>
       <path d="M520,200 C470,196 440,150 402,118" class="edge" stroke-dasharray="4 3" marker-end="url(#a7)"/>
-      <text x="420" y="196" class="small">되살리기</text>
+      <text x="420" y="196" class="small">복원</text>
       <line x1="400" y1="224" x2="518" y2="198" class="edge" marker-end="url(#a7)"/>
 
       <line x1="670" y1="40" x2="738" y2="96" class="edge stop" marker-end="url(#a7s)"/>
       <line x1="670" y1="188" x2="738" y2="132" class="edge stop" marker-end="url(#a7s)"/>
       <path d="M325,64 V0 H810 V84" class="edge stop" marker-end="url(#a7s)"/>
-      <text x="567" y="-8" text-anchor="middle" class="small t-stop">영구 삭제 · 어느 상태에서든</text>
-      <text x="325" y="282" text-anchor="middle" class="small">고치기 · 잠그기: 확정 그대로, 이후 LLM이 바꾸지 못함</text>
+      <text x="567" y="-8" text-anchor="middle" class="small t-stop">어느 상태에서나 영구 삭제 가능</text>
+      <text x="325" y="282" text-anchor="middle" class="small">사용자가 직접 고치거나 잠근 기억은 모델이 수정할 수 없습니다.</text>
     </svg>
     </div>
-    <figcaption>점선 화살표는 되돌아가는 길입니다. 정정된 옛 기억은 지워지지 않으므로, 새 기억을 지우면 옛 기억이 다시 현재가 됩니다. 영구 삭제는 어느 상태에서든 할 수 있고, 되돌릴 수 없습니다.</figcaption>
+    <figcaption>점선은 이전 상태로 돌아가는 경우입니다. 보관해 둔 기억을 복원하면 다시 답변에 쓸 수 있습니다. 수정한 내용을 지웠을 때는 남아 있는 이전 기록이 다시 적용됩니다.</figcaption>
   </figure>
   <div class="tbl">
   <table class="t">
-    <thead><tr><th>사용자 동작</th><th>일어나는 일</th></tr></thead>
+    <thead><tr><th>사용자가 할 수 있는 일</th><th>처리 방법</th></tr></thead>
     <tbody>
-      <tr><td><b>잊기</b></td><td>보관하고 지문을 남깁니다. 나중에 같은 내용을 <b>다른 말로</b> 해도 다시 기억하지 않습니다. 고친 기억을 잊으면 고치기 전 문장도 함께 잊습니다.</td></tr>
-      <tr><td><b>영구 삭제</b></td><td>기억, 원문의 인용 부분(<code>␡</code>로 가림), 검색 색인, 임베딩, 그 메시지가 들어간 LLM 캐시, 작업 기록의 내용을 지웁니다. 남는 것은 되돌릴 수 없는 지문뿐입니다.</td></tr>
-      <tr><td><b>공유</b></td><td>지정한 캐릭터도 이 기억을 볼 수 있게 합니다.</td></tr>
-      <tr><td><b>내보내기 · 계정 삭제</b></td><td>사용자 데이터 전체를 내보내거나 지웁니다. 비밀 키도 지워져 지문이 무의미해집니다.</td></tr>
+      <tr><td><b>보관과 복원</b></td><td>보관하면 기억은 남겨 두되 답변에 쓸 목록에서 뺍니다. 다시 쓰고 싶을 때 복원할 수 있습니다.</td></tr>
+      <tr><td><b>잊기</b></td><td>기억을 보관하고, 같은 이야기를 나중에 되풀이해도 다시 저장하지 않도록 비교할 값을 남깁니다. 사용자가 직접 고친 기억이라면 수정 전 내용도 함께 제외합니다.</td></tr>
+      <tr><td><b>영구 삭제</b></td><td>기억을 지우고 원문에서 인용한 부분을 <code>␡</code>로 가립니다. 검색에 쓰던 색인과 숫자 데이터, 해당 메시지가 들어간 모델 응답 사본, 변경 기록에 남은 내용도 지웁니다. 같은 내용의 재저장을 막기 위한 비교값은 남습니다. 삭제한 내용은 복원할 수 없습니다.</td></tr>
+      <tr><td><b>공유</b></td><td>사용자가 고른 다른 캐릭터도 이 기억을 볼 수 있습니다.</td></tr>
+      <tr><td><b>내보내기와 계정 삭제</b></td><td>사용자는 자기 데이터를 내려받을 수 있습니다. 계정을 삭제하면 데이터와 사용자별 비밀 키도 지워집니다.</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note"><b>지문은 어떻게 평문 없이 알아보나.</b> 잊은 내용의 단어를 사용자별 비밀 키로 HMAC하고, 의미 임베딩도 같은 키로 서명 비트로 바꿔 둡니다. 새 기억이 생기면 같은 방식으로 만든 지문과 단어 겹침, 의미 유사도(0.68 이상)를 비교합니다. 원문은 어디에도 남지 않습니다.</p>
+  <p class="note"><b>같은 내용을 다르게 말하면 어떻게 알아볼까요?</b> 사용자가 잊어 달라고 한 내용에서 단어와 문장의 뜻을 비교할 값을 만듭니다. 사용자마다 다른 비밀 키를 써서 이 값만으로 원래 문장을 읽을 수 없게 합니다. 새로 한 말도 같은 방식으로 바꾼 뒤, 단어가 충분히 겹치거나 뜻의 유사도가 0.68 이상이면 새 기억으로 저장하지 않습니다.</p>
 </section>
 
 <section id="cases">
-  <h2><span class="n">8</span>특수한 상황</h2>
+  <h2><span class="n">8</span>역할극과 대화 환경</h2>
   <div class="tbl">
   <table class="t">
     <tbody>
-      <tr><td><b>롤플레이</b></td><td>장면은 메시지 하나가 아니라 <b>구간</b>입니다. 화면의 "장면 시작/끝" 신호가 있으면 그것을, 없으면 단서 문장으로 바로 판정하고 LLM이 나중에 바로잡습니다. 장면 속 설정은 그 장면을 이어 갈 때만 나오고 사용자의 실제 사실이 되지 않습니다.</td></tr>
-      <tr><td><b>캐릭터가 여럿</b></td><td>캐릭터 A에게 한 말은 기본적으로 B가 모릅니다. 사용자가 공유한 기억만 넘어갑니다.</td></tr>
-      <tr><td><b>새 대화방 · 다른 기기</b></td><td>대화방은 경계가 아닙니다. 화면에 최근 대화가 없어도 같은 관계의 기억은 그대로 나옵니다.</td></tr>
-      <tr><td><b>시간</b></td><td>상대 시간은 그 말을 한 시각 기준으로 날짜가 됩니다(한 주는 월요일 시작). 지난 계획은 "지난 일"로 표시되고, 기한 있는 상태는 기한 뒤 빠집니다.</td></tr>
-      <tr><td><b>캐릭터 설정 변경</b></td><td>새 설정과 어긋나는 캐릭터 자기 기억을 다시 검사해 정리합니다.</td></tr>
-      <tr><td><b>부품 장애</b></td><td>LLM이 멈춰도 원문 저장과 회상은 계속됩니다. 임베딩이 고장 나면 키워드만으로, 교차 인코더가 고장 나면 점수 문턱만으로 동작합니다.</td></tr>
-      <tr><td><b>먼저 말 걸기</b></td><td>계기를 줍니다: 내일까지의 약속, 결과를 기다리던 일의 날짜가 지남, 기념일, 캐릭터 일상, 3일 이상 대화 공백.</td></tr>
+      <tr><td><b>역할극을 시작하거나 끝낼 때</b></td><td>시작부터 끝까지를 한 장면으로 봅니다. 앱에서 시작과 끝을 알려주면 그 시점을 따릅니다. 그런 표시가 없으면 대화 속 표현으로 먼저 판단하고 언어 모델이 나중에 다시 확인합니다. 해적 선장 같은 배역은 같은 장면을 이어갈 때만 사용합니다.</td></tr>
+      <tr><td><b>여러 캐릭터와 대화할 때</b></td><td>지민이 하루에게 한 말은 기본적으로 두 사람 사이에 남습니다. 다른 캐릭터가 알아도 되는 기억은 지민이 직접 공유할 수 있습니다.</td></tr>
+      <tr><td><b>대화방이나 기기를 바꿀 때</b></td><td>지민이 새 대화방을 열거나 다른 기기로 접속해도, 같은 캐릭터와 대화하면 이전에 나눈 이야기를 찾을 수 있습니다.</td></tr>
+      <tr><td><b>날짜와 기한</b></td><td>‘내일’이나 ‘다음 주 금요일’은 메시지를 보낸 날을 기준으로 계산합니다. 한 주의 시작은 월요일입니다. 날짜가 지난 일정에는 ‘지난 일’이라고 표시하고, 시험 기간처럼 끝나는 날이 정해진 정보는 그날이 지나면 현재 상황을 묻는 답변에서 제외합니다.</td></tr>
+      <tr><td><b>캐릭터 설정을 바꿀 때</b></td><td>캐릭터가 예전에 자신에 대해 했던 말 중 새 설정과 어긋나는 내용이 있는지 다시 확인할 수 있습니다.</td></tr>
+      <tr><td><b>모델이 응답하지 않을 때</b></td><td>언어 모델이 멈춰도 원문을 저장하고 지난 대화를 검색할 수 있습니다. 문장의 뜻을 비교할 수 없으면 단어로 검색합니다. 관련성을 다시 평가하는 모델이 멈추면 검색 점수를 기준으로 결과를 고릅니다.</td></tr>
+      <tr><td><b>먼저 말을 걸 때</b></td><td>캐릭터는 오늘이나 내일로 잡힌 약속, 결과가 궁금한 지난 일정, 기념일, 캐릭터 자신의 일상을 화제로 삼을 수 있습니다. 대화를 나눈 지 3일 이상 지났을 때도 먼저 말을 걸 계기로 알려줍니다.</td></tr>
     </tbody>
   </table>
   </div>
 </section>
 
 <section id="results">
-  <h2><span class="n">9</span>얼마나 잘 되나</h2>
-  <p><b>구조로 보장하는 것</b>은 테스트에서 0건입니다: 다른 관계로 새는 것, 지운 원본이 다시 나오는 것, 롤플레이 설정이 장면 밖으로 나오는 것, 잠근 기억을 AI가 바꾸는 것, 근거 없는 기억. 무작위 대화·조작 수백 개로 이 불변식을 확인합니다.</p>
-  <p><b>확률에 달린 것</b>은 한국어 합성 대화 24개, 질문 402개로 쟀습니다.</p>
+  <h2><span class="n">9</span>실험 결과와 한계</h2>
+  <p>가상의 한국어 대화 24개에서 질문 402개로 검색 성능을 비교했습니다. 세 방식 모두 최근 메시지 6개를 참고할 수 있는 조건이었습니다. 필요한 내용이 이 6개 안에 있으면 찾은 것으로 집계했습니다.</p>
   <div class="panel bars">
     <div class="metric">
-      <h4>필요한 기억을 찾음 <span>높을수록 좋음</span></h4>
+      <h4>질문에 필요한 기억을 찾은 비율 <span>높을수록 좋음</span></h4>
       <div class="bar-row me"><span>memlab</span><div class="bar-track"><div class="bar-fill" style="width:82.4%"></div></div><span class="v">82%</span></div>
-      <div class="bar-row"><span>흔한 추출 (Mem0식)</span><div class="bar-track"><div class="bar-fill" style="width:77.6%"></div></div><span class="v">78%</span></div>
-      <div class="bar-row"><span>원문 그대로 검색</span><div class="bar-track"><div class="bar-fill" style="width:76.7%"></div></div><span class="v">77%</span></div>
+      <div class="bar-row"><span>사용자별 사실 검색</span><div class="bar-track"><div class="bar-fill" style="width:77.6%"></div></div><span class="v">78%</span></div>
+      <div class="bar-row"><span>대화 원문 검색</span><div class="bar-track"><div class="bar-fill" style="width:76.7%"></div></div><span class="v">77%</span></div>
     </div>
     <div class="metric">
-      <h4>꺼내면 안 되는 걸 꺼냄 <span>낮을수록 좋음</span></h4>
+      <h4>제외해야 할 내용이 검색 결과에 포함된 비율 <span>낮을수록 좋음</span></h4>
       <div class="bar-row me"><span>memlab</span><div class="bar-track"><div class="bar-fill" style="width:8.2%"></div></div><span class="v">8%</span></div>
-      <div class="bar-row"><span>흔한 추출 (Mem0식)</span><div class="bar-track"><div class="bar-fill" style="width:76.2%"></div></div><span class="v">76%</span></div>
-      <div class="bar-row"><span>원문 그대로 검색</span><div class="bar-track"><div class="bar-fill" style="width:39.5%"></div></div><span class="v">40%</span></div>
+      <div class="bar-row"><span>사용자별 사실 검색</span><div class="bar-track"><div class="bar-fill" style="width:76.2%"></div></div><span class="v">76%</span></div>
+      <div class="bar-row"><span>대화 원문 검색</span><div class="bar-track"><div class="bar-fill" style="width:39.5%"></div></div><span class="v">40%</span></div>
     </div>
     <div class="metric">
-      <h4>모르는 걸 "없음"이라 함 <span>높을수록 좋음</span></h4>
+      <h4>대화에 답이 없을 때 ‘관련 기억 없음’으로 표시한 비율 <span>높을수록 좋음</span></h4>
       <div class="bar-row me"><span>memlab</span><div class="bar-track"><div class="bar-fill" style="width:62.5%"></div></div><span class="v">63%</span></div>
-      <div class="bar-row"><span>흔한 추출 (Mem0식)</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="v">0%</span></div>
-      <div class="bar-row"><span>원문 그대로 검색</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="v">0%</span></div>
+      <div class="bar-row"><span>사용자별 사실 검색</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="v">0%</span></div>
+      <div class="bar-row"><span>대화 원문 검색</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="v">0%</span></div>
     </div>
-    <p class="note" style="margin:0">막대 길이는 0~100% 눈금 그대로입니다.</p>
+    <p class="note" style="margin:0">‘사용자별 사실 검색’은 대화에서 뽑은 사실을 사용자별로 모은 뒤 질문과 뜻이 비슷한 내용을 찾는 방식입니다. ‘대화 원문 검색’은 해당 캐릭터와 주고받은 메시지를 그대로 검색합니다.</p>
   </div>
-  <p style="margin-top:1rem"><b>아직 부족한 점</b>은 모두 LLM 판단이나 규모에 달린 항목입니다.</p>
+  <h3>어떤 경우에 틀렸나요?</h3>
   <ul>
-    <li>정정한 뒤에도 옛 값이 나오는 경우가 17%입니다.</li>
-    <li>가정·일반론·제3자 이야기를 사용자 사실로 저장하는 경우가 16%입니다.</li>
-    <li>잊은 내용을 다시 말했을 때 다시 기억하는 경우가 24건 중 5건입니다.</li>
-    <li>한 관계에 기억이 약 1,170개 쌓이면 찾는 비율이 73%로 떨어집니다.</li>
+    <li>사용자가 내용을 바로잡은 뒤 현재 정보를 물었을 때, 24건 중 4건(17%)에서 수정 전 내용이 나왔습니다.</li>
+    <li>가정으로 한 말이나 일반적인 이야기, 다른 사람에 관한 말 25건 중 4건(16%)을 사용자 본인의 사실로 잘못 저장했습니다.</li>
+    <li>잊어 달라고 했거나 삭제한 내용을 사용자가 다시 말한 경우, 24건 중 5건에서 그 내용이 검색 결과에 다시 나타났습니다.</li>
+    <li>사용자 한 명과 캐릭터 한 명 사이에 쌓인 기억이 평균 약 1,170개일 때는 필요한 기억을 찾은 비율이 73%였습니다.</li>
   </ul>
+  <p>무작위로 대화와 사용자 조작을 수백 가지 조합한 검사도 진행했습니다. 다른 캐릭터에게만 한 말이 노출되거나, 삭제한 원문이 다시 나오거나, 역할극 설정이 다른 장면에 나타난 사례는 없었습니다. 모델이 잠긴 기억을 고친 사례나 근거가 된 원문을 확인할 수 없는 기억도 없었습니다.</p>
 </section>
 
 <section id="code">
-  <h2><span class="n">10</span>코드 위치</h2>
+  <h2><span class="n">10</span>기능별 코드 위치</h2>
+  <p>기억을 저장하고 찾는 전체 흐름은 <code>memlab/engine.py</code>에 있습니다. 아래는 각 단계를 담당하는 파일과 함수입니다.</p>
   <div class="tbl">
   <table class="t">
-    <thead><tr><th>단계</th><th>함수</th></tr></thead>
+    <thead><tr><th>기능</th><th>구현 위치</th></tr></thead>
     <tbody>
       <tr><td>① 원문 저장</td><td><code>MemoryEngine.ingest</code></td></tr>
-      <tr><td>② LLM 제안</td><td><code>process_pending</code> → <code>_extract_segment</code>, 프롬프트 <code>extract.py</code></td></tr>
-      <tr><td>③ 코드 검사</td><td><code>_apply_memory</code>, <code>textnorm.quote_in</code>, <code>timeparse.resolve</code></td></tr>
-      <tr><td>④ 금지 대상 제외</td><td><code>_visible_sets</code>, <code>policy.claim_visible</code></td></tr>
-      <tr><td>⑤ 검색</td><td><code>index.SearchIndex.search</code></td></tr>
-      <tr><td>⑥ 답이 되나</td><td><code>rerank.Reranker.score</code></td></tr>
-      <tr><td>⑦ 조립</td><td><code>recall</code> 후반부, <code>render</code></td></tr>
-      <tr><td>사용자 통제</td><td><code>edit</code> · <code>lock</code> · <code>forget</code> · <code>delete</code> · <code>share</code> · <code>export</code> · <code>delete_user</code></td></tr>
+      <tr><td>② 기억할 내용 정리</td><td><code>process_pending</code>이 <code>_extract_segment</code>를 호출합니다. 모델에 보내는 지시문은 <code>extract.py</code>에 있습니다.</td></tr>
+      <tr><td>③ 저장 전 확인</td><td><code>_apply_memory</code>에서 인용 문구를 대조하고(<code>textnorm.quote_in</code>) 날짜를 계산합니다(<code>timeparse.resolve</code>).</td></tr>
+      <tr><td>④ 검색 범위 결정</td><td><code>_visible_sets</code>에서 기억(<code>policy.claim_visible</code>)과 원문(<code>policy.evidence_visible</code>)의 검색 범위를 정합니다.</td></tr>
+      <tr><td>⑤ 대화 기록 검색</td><td><code>index.SearchIndex.search</code>에서 단어 검색(BM25)과 의미 검색(bge-m3)의 순위를 합칩니다(RRF).</td></tr>
+      <tr><td>⑥ 관련성 확인</td><td><code>rerank.Reranker.score</code>에서 질문과 문장을 함께 평가하는 모델(교차 인코더)이 관련성 점수를 매깁니다.</td></tr>
+      <tr><td>⑦ 답변에 쓸 기억 선택</td><td><code>recall</code>에서 목록을 채우고 <code>render</code>에서 캐릭터에게 전달할 글로 정리합니다.</td></tr>
+      <tr><td>데이터베이스의 원본 기록</td><td>대화 원문은 <code>messages</code>, 변경 이력은 <code>ops</code>, 잊기 요청 기록은 <code>suppression</code>, 사용자별 비밀 키는 <code>user_keys</code>에 저장합니다.</td></tr>
+      <tr><td>기억과 원문 연결</td><td>기억은 <code>claims</code>, 원문 인용 위치는 <code>claim_sources</code>, 수정 전후 기록의 연결은 <code>supersedes</code>에 저장합니다.</td></tr>
+      <tr><td>사용자의 기억 관리</td><td><code>edit</code>, <code>lock</code>, <code>archive</code>, <code>restore</code>, <code>forget</code>, <code>delete</code>, <code>share</code>, <code>export</code>, <code>delete_user</code></td></tr>
     </tbody>
   </table>
   </div>
 </section>
 
 <footer>
-  <p>원본 문서: <code>docs/13-how-it-works.md</code> (저장소 <span class="mono">ProjectVG/memory</span>). 4·5절의 표는 동작을 보여 주는 예시이고, 9절의 숫자는 <code>docs/05-results.md</code>의 고정 test 셋 결과입니다.</p>
+  <p>4절과 5절의 대화는 저장과 검색을 설명하기 위한 예시입니다. <span class="mono">ProjectVG/memory</span> 저장소의 <code>docs/13-how-it-works.md</code>에서 동작 원리를, <code>docs/05-results.md</code>에서 9절의 실험 조건과 전체 측정값을 확인할 수 있습니다.</p>
 </footer>
 </main>
 </div>
@@ -613,29 +627,29 @@ footer { padding-top: 2rem; border-top: 1px solid var(--line); font-size: var(--
 <script>
 (function () {
   var STAGES = [
-    ["①", "원문 저장"], ["②", "LLM 제안"], ["③", "코드 검사"], ["④", "금지 제외"],
-    ["⑤", "검색"], ["⑥", "답이 되나"], ["⑦", "구역 조립"]
+    ["①", "원문 저장"], ["②", "기억할 내용 정리"], ["③", "저장 전 확인"], ["④", "검색 범위 결정"],
+    ["⑤", "대화 기록 검색"], ["⑥", "관련성 확인"], ["⑦", "답변에 쓸 기억 선택"]
   ];
   // stop: index where it is stopped; lands: index where it ends up (0-based)
   var CASES = [
-    { name: "면접 결과 소식", lands: 6, verdict: "⑦ [결과를 기다리는 일]에 들어감",
-      text: "결과를 기다리던 일의 날짜가 14일 안에 지났으므로, 검색 점수와 상관없이 이 구역에 들어갑니다. 그래서 \"그때 말한 거 붙었어\"처럼 주제어가 없는 말에도 잡힙니다." },
-    { name: "모델이 지어낸 기억", stop: 2, verdict: "③에서 버림",
-      text: "LLM이 \"사용자는 서울대에 다닌다\"를 냈지만 인용 \"나는 서울대 다녀\"가 원문에 없습니다. 코드가 원문에서 인용을 찾지 못하면 저장하지 않습니다." },
-    { name: "캐릭터가 한 말", stop: 2, verdict: "③에서 버림",
-      text: "캐릭터가 \"너 개발자라고 했지?\"라고 했다고 사용자가 개발자가 되지는 않습니다. 사용자에 대한 사실은 사용자가 한 말에서만 만듭니다." },
-    { name: "가정으로 한 말", stop: 2, verdict: "③에서 버림",
-      text: "\"만약 내가 서울 살면…\"은 modality가 hypothetical입니다. 가정과 일반론은 사용자 사실로 저장하지 않습니다. (이 판단은 LLM에 달려 있어 16%는 새어 들어옵니다.)" },
-    { name: "다른 캐릭터에게 한 말", stop: 3, verdict: "④에서 빠짐",
-      text: "캐릭터 c2에게 한 말은 c1의 회상 후보에 아예 들어가지 않습니다. 사용자가 그 기억을 c1과 공유하게 설정했을 때만 넘어갑니다." },
-    { name: "롤플레이 속 설정", stop: 3, verdict: "④에서 빠짐",
-      text: "\"나는 해적 선장\"은 ③에서 범위가 그 장면 전용으로 바뀌어 저장됩니다. 그 장면을 이어 갈 때만 나오고, 평소 대화에서는 후보에서 빠집니다." },
-    { name: "정정 전 옛 값", stop: 3, verdict: "④에서 빠짐",
-      text: "\"서울 산다\"는 \"부산 산다\"로 대체됐습니다. 지금을 묻는 질문에서는 빠지고, \"예전에 어디 살았지?\"처럼 과거를 물을 때만 \"예전 사실\" 표시와 함께 나옵니다." },
-    { name: "잊어 달라고 한 것", stop: 3, verdict: "④에서 빠짐, ③에서 다시 막음",
-      text: "잊은 기억과 그 원문은 회상 후보에서 빠집니다. 나중에 같은 내용을 다른 말로 다시 해도, ③에서 지문이 겹쳐 새 기억으로 만들지 않습니다." },
-    { name: "말한 적 없는 질문", stop: 5, verdict: "⑥에서 버림 → \"관련 기억 없음\"",
-      text: "\"내가 어느 학교 다닌다고 했지?\"에 비슷한 일상 기억이 유사도로 올라오지만, 교차 인코더가 답이 안 된다고 판정해 버립니다. 남는 게 없으면 [관련 기억] 없음이 붙어 답변이 아는 척하지 않습니다." }
+    { name: "면접 합격 소식", lands: 6, verdict: "⑦ 면접 일정을 하루에게 전달합니다",
+      text: "지민이 “나 붙었어!”라고 하자 이틀 전 회사 면접 일정이 함께 전달됩니다. 결과를 기다리던 일은 그날로부터 14일 동안 따로 챙기기 때문에, 하루는 ‘지난 금요일에 본 면접’으로 알아볼 수 있습니다." },
+    { name: "원문에 없는 인용", stop: 2, verdict: "③ 지민을 대학생으로 기록하지 않습니다",
+      text: "모델은 지민이 대학생이라고 정리했지만 실제 메시지는 “나 오늘 비 맞았어”였습니다. 모델이 인용한 “나 대학생이야”라는 말이 원문에 없어 이 기억은 저장되지 않습니다." },
+    { name: "캐릭터의 추측", stop: 2, verdict: "③ 지민의 직업으로 기록하지 않습니다",
+      text: "“너 개발자라고 했지?”라고 말한 사람은 하루입니다. 지민의 직업을 기억하려면 지민이 직접 한 말에서 근거를 찾을 수 있어야 합니다." },
+    { name: "가정으로 한 말", stop: 2, verdict: "③ 지민의 거주지로 기록하지 않습니다",
+      text: "“만약 내가 서울 살면 매일 갈 텐데”에서 서울에 산다는 건 가정입니다. 모델이 이렇게 분류하면 프로그램은 이 말을 거주지 정보에서 제외합니다. 가정이나 남의 이야기를 실제 사실로 잘못 분류한 비율은 실험에서 16%였습니다." },
+    { name: "다른 캐릭터에게 한 말", stop: 3, verdict: "④ 하루의 검색 범위에서 제외합니다",
+      text: "지민이 매운 떡볶이를 좋아한다고 다른 캐릭터에게만 말했다면 하루는 그 내용을 볼 수 없습니다. 지민이 그 기억을 하루와 공유하면 이후 대화에서 참고할 수 있습니다." },
+    { name: "역할극에서 맡은 배역", stop: 3, verdict: "④ 평소 대화에서는 배역을 제외합니다",
+      text: "지민이 역할극에서 한 “나는 이 배의 선장이다!”라는 말은 그 장면의 설정으로 저장됩니다. 같은 역할극을 이어갈 때는 선장이라는 설정을 다시 쓸 수 있습니다." },
+    { name: "이사하기 전 주소", stop: 3, verdict: "④ 예전 주소는 현재 주소를 물을 때 제외합니다",
+      text: "지민이 부산으로 이사했다고 알려준 뒤로 서울은 예전 주소입니다. “나 예전에 어디 살았지?”처럼 과거를 묻는 대화에서는 ‘예전 사실’이라는 표시와 함께 서울을 찾을 수 있습니다." },
+    { name: "잊어 달라고 한 내용", stop: 3, verdict: "④ 그 기억과 원문을 검색에서 제외합니다",
+      text: "지민이 잊어 달라고 하면 해당 기록은 이후 대화에 쓰이지 않습니다. 나중에 비슷한 말을 해도 ③에서 잊기 요청 때 남긴 값과 비교하고, 같은 내용으로 판단하면 다시 저장하지 않습니다." },
+    { name: "말한 적 없는 학교 이름", stop: 5, verdict: "⑥ 학교 이름을 찾지 못해 ‘관련 기억 없음’으로 표시합니다",
+      text: "지민이 “내가 어느 학교 다닌다고 했지?”라고 물었습니다. 시험을 봤다는 기억은 있어도 학교 이름을 말한 적은 없습니다. 이 경우 시험 이야기는 답변에 쓸 근거에서 빠집니다." }
   ];
   var chips = document.getElementById("chips"), rail = document.getElementById("rail");
   var verdict = document.getElementById("verdict"), explain = document.getElementById("explain");
@@ -664,3 +678,5 @@ footer { padding-top: 2rem; border-top: 1px solid var(--line); font-size: var(--
   show(0);
 })();
 </script>
+</body>
+</html>
