@@ -110,7 +110,7 @@ bash results/replay_final.sh
 
 ## 문서
 
-`03-design`(설계), `04-interfaces`(계약), `05-results`(결과), `08-requirements`(요구사항 MW·MR·ML·MC·MI·MQ), `09-rag-guide`, `10-validation-playbook`, `11-glossary`, `12-reproduce`. `00`·`01`·`02`·`06`·`07`은 만든 과정의 기록이라 작업에 꼭 필요하지 않다.
+`13-how-it-works`(동작 원리, 그림 페이지 `_artifacts/how-it-works.html`), `03-design`(설계), `04-interfaces`(계약), `05-results`(결과), `08-requirements`(요구사항 MW·MR·ML·MC·MI·MQ), `09-rag-guide`, `10-validation-playbook`, `11-glossary`, `12-reproduce`. `00`·`01`·`02`·`06`·`07`은 만든 과정의 기록이라 작업에 꼭 필요하지 않다.
 
 ## 커밋
 

@@ -1,0 +1,666 @@
+<title>memlab 기억 엔진 해부도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 왼쪽 고정 목차 + 본문 한 단(65자). 그림은 본문보다 넓게, 좁은 화면에서는 가로 스크롤 상자 안에. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --fg: #18202b; --muted: #5a6575; --line: #d3d9e2;
+  --accent: #2b56c9; --accent-soft: #e3eafa;
+  --ok: #1d7f55; --ok-soft: #e1f3ea; --stop: #c0432a; --stop-soft: #fbe6e0; --hold: #946200; --hold-soft: #f8eed6;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --step--1: 0.8125rem; --step-0: 1rem; --step-1: 1.1875rem; --step-2: 1.5rem; --step-3: 2.125rem;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1218; --surface: #171c24; --fg: #e5e9f0; --muted: #98a2b3; --line: #2b323e;
+  --accent: #86a3ff; --accent-soft: #1d2846;
+  --ok: #4fc490; --ok-soft: #14301f; --stop: #ff8466; --stop-soft: #3a1d16; --hold: #e0b14a; --hold-soft: #33280f;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1218; --surface: #171c24; --fg: #e5e9f0; --muted: #98a2b3; --line: #2b323e;
+  --accent: #86a3ff; --accent-soft: #1d2846;
+  --ok: #4fc490; --ok-soft: #14301f; --stop: #ff8466; --stop-soft: #3a1d16; --hold: #e0b14a; --hold-soft: #33280f;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
+.shell { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; }
+@media (min-width: 1040px) { .shell { grid-template-columns: 190px minmax(0, 1fr); } }
+nav.toc { display: none; }
+@media (min-width: 1040px) {
+  nav.toc { display: block; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 2rem); align-self: start; padding-top: 3.5rem; font-size: var(--step--1); }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  nav.toc a { color: var(--muted); text-decoration: none; display: grid; grid-template-columns: 1.6rem 1fr; }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); }
+  nav.toc .n { font-family: var(--font-mono); }
+}
+main { min-width: 0; }
+header.top { padding-block: 3.5rem 1.5rem; }
+.eyebrow { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; }
+h1 { font-size: var(--step-3); line-height: 1.25; margin: 0.4rem 0 1rem; font-weight: 700; text-wrap: balance; }
+h2 { font-size: var(--step-2); line-height: 1.3; margin: 0 0 0.75rem; font-weight: 700; text-wrap: balance; display: flex; gap: 0.6rem; align-items: baseline; }
+h2 .n { font-family: var(--font-mono); font-size: var(--step-0); color: var(--accent); font-weight: 500; }
+h3 { font-size: var(--step-1); margin: 1.75rem 0 0.5rem; font-weight: 600; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 0.9rem; }
+.lede { font-size: var(--step-1); color: var(--fg); max-width: 60ch; }
+.thesis { border-left: 3px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; margin: 1.25rem 0; font-weight: 600; max-width: 62ch; }
+section { padding-block: 2.5rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+code { background: var(--accent-soft); padding: 0.05em 0.35em; border-radius: 4px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+figure { margin: 1.5rem 0; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+figure svg { display: block; width: 100%; min-width: 720px; height: auto; color: var(--fg); }
+figcaption { font-size: var(--step--1); color: var(--muted); margin-top: 0.6rem; max-width: 68ch; }
+svg text { font-family: var(--font-body); font-size: 13px; fill: currentColor; }
+svg .small { font-size: 11.5px; fill: var(--muted); }
+svg .lane { font-size: 12px; font-family: var(--font-mono); fill: var(--accent); letter-spacing: 0.04em; }
+svg .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+svg .box.key { stroke: var(--accent); }
+svg .box.gate { fill: var(--stop-soft); stroke: var(--stop); }
+svg .box.store { fill: var(--accent-soft); stroke: var(--accent); }
+svg .box.drop { fill: var(--bg); stroke: var(--line); stroke-dasharray: 4 3; }
+svg .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+svg .edge.ok { stroke: var(--ok); }
+svg .edge.stop { stroke: var(--stop); }
+svg .head { fill: var(--muted); }
+svg .head.ok { fill: var(--ok); }
+svg .head.stop { fill: var(--stop); }
+svg .t-ok { fill: var(--ok); }
+svg .t-stop { fill: var(--stop); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
+.grid2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.grid2 > * { min-width: 0; }
+
+/* timeline */
+.timeline { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+.tl-item { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+@media (min-width: 760px) { .tl-item { grid-template-columns: 8.5rem minmax(0, 1fr); } }
+.tl-when { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); padding-top: 0.2rem; }
+.tl-when b { display: block; color: var(--fg); font-weight: 500; font-size: var(--step-0); }
+.bubble { display: inline-block; background: var(--accent); color: var(--surface); padding: 0.5rem 0.9rem; border-radius: 14px 14px 14px 4px; font-weight: 500; }
+.steps { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
+.step { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.5rem; align-items: start; }
+.badge { font-family: var(--font-mono); font-size: var(--step--1); width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.step p { margin: 0.1rem 0 0.4rem; }
+pre { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem 1rem; overflow-x: auto; margin: 0.25rem 0 0.5rem; white-space: pre; }
+pre .k { color: var(--accent); }
+pre .sec { color: var(--hold); font-weight: 500; }
+.checks { list-style: none; margin: 0.25rem 0 0.5rem; padding: 0; display: grid; gap: 0.25rem; font-size: 0.9375rem; }
+.checks li::before { content: "✓"; color: var(--ok); font-weight: 700; margin-right: 0.5rem; }
+
+/* sieve tables */
+.sieve { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 680px; }
+.sieve th, .sieve td { border-bottom: 1px solid var(--line); padding: 0.55rem 0.6rem; text-align: left; vertical-align: top; }
+.sieve thead th { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); font-weight: 500; white-space: nowrap; }
+.sieve td:first-child { width: 34%; }
+.pill { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.stop { background: var(--stop-soft); color: var(--stop); }
+.pill.hold { background: var(--hold-soft); color: var(--hold); }
+.pill.dim { color: var(--muted); }
+.why { display: block; color: var(--muted); font-size: 0.8125rem; margin-top: 0.15rem; }
+
+/* plain tables */
+table.t { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+table.t th { font-weight: 600; font-size: 0.875rem; color: var(--muted); }
+.tbl { overflow-x: auto; }
+.tbl table { min-width: 560px; }
+
+/* scenario explorer */
+.explorer .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.chip { font: inherit; font-size: 0.875rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 0.35rem 0.85rem; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.rail { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.35rem; margin-bottom: 1rem; }
+.stage { border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.4rem; text-align: center; font-size: 0.75rem; line-height: 1.35; background: var(--surface); color: var(--muted); transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.stage b { display: block; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--fg); }
+.stage.passed { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+.stage.passed b { color: var(--ok); }
+.stage.hit { background: var(--stop-soft); border-color: var(--stop); color: var(--stop); }
+.stage.hit b { color: var(--stop); }
+.stage.lands { background: var(--hold-soft); border-color: var(--hold); color: var(--hold); }
+.stage.lands b { color: var(--hold); }
+.verdict { font-weight: 600; margin-bottom: 0.3rem; }
+@media (max-width: 560px) { .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .stage { transition: none; } }
+
+/* results bars */
+.bars { display: grid; gap: 1.25rem; }
+.metric h4 { margin: 0 0 0.4rem; font-size: 0.9375rem; font-weight: 600; }
+.metric h4 span { color: var(--muted); font-weight: 400; font-size: 0.8125rem; }
+.bar-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3rem; gap: 0.6rem; align-items: center; font-size: 0.875rem; }
+.bar-track { height: 0.8rem; background: var(--bg); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--muted); opacity: 0.55; }
+.bar-row.me .bar-fill { background: var(--accent); opacity: 1; }
+.bar-row.me { font-weight: 600; }
+.bar-row .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+@media (max-width: 480px) { .bar-row { grid-template-columns: 6.5rem minmax(0, 1fr) 2.6rem; } }
+.note { font-size: var(--step--1); color: var(--muted); }
+footer { padding-top: 2rem; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
+</style>
+
+<div class="shell">
+<nav class="toc" aria-label="목차">
+  <ol>
+    <li><a href="#overview"><span class="n">1</span>한 장 요약</a></li>
+    <li><a href="#walkthrough"><span class="n">2</span>예시로 따라가기</a></li>
+    <li><a href="#storage"><span class="n">3</span>무엇이 저장되나</a></li>
+    <li><a href="#write"><span class="n">4</span>쓰기: 무엇을 거르나</a></li>
+    <li><a href="#read"><span class="n">5</span>읽기: 무엇을 꺼내나</a></li>
+    <li><a href="#explorer"><span class="n">6</span>어디서 막히나</a></li>
+    <li><a href="#lifecycle"><span class="n">7</span>기억의 일생</a></li>
+    <li><a href="#cases"><span class="n">8</span>특수한 상황</a></li>
+    <li><a href="#results"><span class="n">9</span>얼마나 잘 되나</a></li>
+    <li><a href="#code"><span class="n">10</span>코드 위치</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <div class="eyebrow">memlab · 한국어 대화 기억 엔진</div>
+  <h1>기억은 어떻게 동작하나</h1>
+  <p class="lede">AI 캐릭터와 나눈 대화에서 사용자에 대한 기억을 만들고, 필요할 때 꺼내고, 꺼내면 안 되는 것은 막는 과정을 그림으로 따라갑니다.</p>
+  <p class="thesis">대화 원문이 원본이고, 기억은 거기서 다시 만들 수 있는 해석이다. 모델은 해석을 제안만 하고, 무엇을 저장하고 누구에게 보여 줄지는 코드가 정한다.</p>
+</header>
+
+<section id="overview">
+  <h2><span class="n">1</span>한 장 요약</h2>
+  <p>엔진은 두 길로 일합니다. 대화가 들어오면 <b>쓰기</b> 길로 원문을 저장하고 기억을 만듭니다. 캐릭터가 답하기 직전에는 <b>읽기</b> 길로 지금 말에 맞는 기억을 골라 답변 프롬프트에 넣을 블록을 만듭니다.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 940 430" role="img" aria-label="쓰기 길은 원문 저장, LLM 제안, 코드 검사를 거쳐 기억을 저장하고, 읽기 길은 원문과 기억 저장소에서 금지 대상을 뺀 뒤 검색, 관련성 판정, 조립을 거쳐 기억 블록을 만든다.">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
+        <marker id="a1ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head ok"/></marker>
+        <marker id="a1stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head stop"/></marker>
+      </defs>
+      <text x="20" y="34" class="lane">쓰기 · 대화가 들어올 때</text>
+      <rect x="20" y="52" width="150" height="54" rx="8" class="box"/>
+      <text x="95" y="84" text-anchor="middle">대화 한 턴</text>
+      <rect x="205" y="52" width="150" height="54" rx="8" class="box key"/>
+      <text x="280" y="76" text-anchor="middle">① 원문 저장·색인</text>
+      <text x="280" y="94" text-anchor="middle" class="small">모델 없음</text>
+      <rect x="390" y="52" width="150" height="54" rx="8" class="box key"/>
+      <text x="465" y="76" text-anchor="middle">② LLM이 기억 제안</text>
+      <text x="465" y="94" text-anchor="middle" class="small">원문 인용과 함께</text>
+      <rect x="575" y="52" width="150" height="54" rx="8" class="box gate"/>
+      <text x="650" y="76" text-anchor="middle">③ 코드 검사</text>
+      <text x="650" y="94" text-anchor="middle" class="small">인용·화자·가정·지문</text>
+      <rect x="770" y="52" width="150" height="54" rx="8" class="box"/>
+      <text x="845" y="84" text-anchor="middle">기억 저장</text>
+      <rect x="575" y="142" width="150" height="36" rx="8" class="box drop"/>
+      <text x="650" y="165" text-anchor="middle" class="small">버림 (사유 기록)</text>
+
+      <line x1="170" y1="79" x2="203" y2="79" class="edge" marker-end="url(#a1)"/>
+      <line x1="355" y1="79" x2="388" y2="79" class="edge" marker-end="url(#a1)"/>
+      <text x="372" y="44" text-anchor="middle" class="small">나중에, 12개씩</text>
+      <line x1="540" y1="79" x2="573" y2="79" class="edge" marker-end="url(#a1)"/>
+      <line x1="725" y1="79" x2="768" y2="79" class="edge ok" marker-end="url(#a1ok)"/>
+      <text x="747" y="70" text-anchor="middle" class="small t-ok">통과</text>
+      <line x1="650" y1="106" x2="650" y2="140" class="edge stop" marker-end="url(#a1stop)"/>
+      <text x="660" y="128" class="small t-stop">거부</text>
+
+      <rect x="205" y="214" width="150" height="50" rx="22" class="box store"/>
+      <text x="280" y="236" text-anchor="middle">원문</text>
+      <text x="280" y="253" text-anchor="middle" class="small">messages</text>
+      <rect x="770" y="214" width="150" height="50" rx="22" class="box store"/>
+      <text x="845" y="236" text-anchor="middle">기억</text>
+      <text x="845" y="253" text-anchor="middle" class="small">claims · 원문 위치</text>
+      <line x1="280" y1="106" x2="280" y2="212" class="edge" marker-end="url(#a1)"/>
+      <text x="290" y="160" class="small">저장</text>
+      <line x1="845" y1="106" x2="845" y2="212" class="edge" marker-end="url(#a1)"/>
+      <text x="855" y="160" class="small">저장</text>
+      <path d="M770,250 H470 C455,250 450,240 450,226 V106" class="edge" stroke-dasharray="4 3" marker-end="url(#a1)"/>
+      <text x="560" y="243" text-anchor="middle" class="small">비슷한 기존 기억</text>
+
+      <text x="20" y="314" class="lane">읽기 · 답변을 만들기 전</text>
+      <rect x="20" y="332" width="150" height="54" rx="8" class="box"/>
+      <text x="95" y="364" text-anchor="middle">지금 사용자 말</text>
+      <rect x="205" y="332" width="150" height="54" rx="8" class="box gate"/>
+      <text x="280" y="356" text-anchor="middle">④ 금지 대상 제외</text>
+      <text x="280" y="374" text-anchor="middle" class="small">점수 매기기 전에</text>
+      <rect x="390" y="332" width="150" height="54" rx="8" class="box key"/>
+      <text x="465" y="356" text-anchor="middle">⑤ 검색</text>
+      <text x="465" y="374" text-anchor="middle" class="small">키워드 + 의미</text>
+      <rect x="575" y="332" width="150" height="54" rx="8" class="box gate"/>
+      <text x="650" y="356" text-anchor="middle">⑥ 답이 되나?</text>
+      <text x="650" y="374" text-anchor="middle" class="small">교차 인코더 문턱</text>
+      <rect x="770" y="332" width="150" height="54" rx="8" class="box key"/>
+      <text x="845" y="356" text-anchor="middle">⑦ 기억 블록</text>
+      <text x="845" y="374" text-anchor="middle" class="small">구역별, 예산 안</text>
+
+      <line x1="170" y1="359" x2="203" y2="359" class="edge" marker-end="url(#a1)"/>
+      <line x1="355" y1="359" x2="388" y2="359" class="edge" marker-end="url(#a1)"/>
+      <line x1="540" y1="359" x2="573" y2="359" class="edge" marker-end="url(#a1)"/>
+      <line x1="725" y1="359" x2="768" y2="359" class="edge" marker-end="url(#a1)"/>
+      <line x1="280" y1="264" x2="280" y2="330" class="edge" marker-end="url(#a1)"/>
+      <path d="M845,264 V296 H322 V330" class="edge" marker-end="url(#a1)"/>
+      <text x="580" y="290" text-anchor="middle" class="small">이 사용자의 후보 전부</text>
+      <text x="845" y="412" text-anchor="middle" class="small">→ 답변 프롬프트에 넣음</text>
+    </svg>
+    </div>
+    <figcaption>빨간 상자 두 개가 막는 자리입니다. ③은 잘못된 기억이 <b>들어오는</b> 것을, ④는 보여 주면 안 되는 기억이 <b>나가는</b> 것을 막습니다. 원문은 ①에서 바로 저장되므로, ②가 늦거나 실패해도 읽기 길이 원문을 찾을 수 있습니다.</figcaption>
+  </figure>
+  <div class="tbl">
+  <table class="t">
+    <thead><tr><th>원칙</th><th>막는 것</th></tr></thead>
+    <tbody>
+      <tr><td>원문은 받자마자 저장하고 바로 찾을 수 있게 한다</td><td>LLM 정리가 늦거나 실패해서 방금 한 말을 못 찾는 일</td></tr>
+      <tr><td>LLM이 낸 기억은 코드가 원문과 대조한 뒤에만 저장한다</td><td>모델이 지어낸 기억, 캐릭터의 말을 사용자 사실로 바꾸는 일</td></tr>
+      <tr><td>보여 주면 안 되는 것은 검색 <b>전에</b> 후보에서 뺀다</td><td>다른 캐릭터와의 대화, 롤플레이 설정, 정정 전 옛 값이 새는 일</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="walkthrough">
+  <h2><span class="n">2</span>예시로 따라가기</h2>
+  <p>사용자 <code>u1</code>이 캐릭터 <code>c1</code>(하루)과 대화합니다. 기억의 경계는 이 (사용자, 캐릭터) 한 쌍, 곧 <b>관계</b>입니다.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-when"><b>9월 18일 (금)</b>21:00</div>
+      <div>
+        <span class="bubble">나 다음 주 금요일에 카카오 면접 있어</span>
+        <div class="steps">
+          <div class="step"><span class="badge">①</span><div><p><b>원문 저장, 즉시.</b> 화자·시각과 함께 저장되고 곧바로 검색 색인에 들어갑니다. 이 순간 "면접 언제라고 했지?"라고 물어도 원문이 나옵니다.</p></div></div>
+          <div class="step"><span class="badge">②</span><div><p><b>LLM이 기억을 제안.</b> 정리되지 않은 메시지를 관계별로 최대 12개씩 묶어 보냅니다. LLM은 정해진 모양으로 답합니다.</p>
+<pre>{ <span class="k">"quote"</span>: "다음 주 금요일에 카카오 면접 있어",
+  <span class="k">"text"</span>:  "사용자는 2026-09-25에 카카오 면접이 있다.",
+  <span class="k">"subject"</span>: "user", <span class="k">"evidence"</span>: "stated", <span class="k">"kind"</span>: "plan",
+  <span class="k">"time_expr"</span>: "다음 주 금요일", <span class="k">"modality"</span>: "planned",
+  <span class="k">"importance"</span>: 3, <span class="k">"pending_outcome"</span>: true, <span class="k">"relation"</span>: "new" }</pre></div></div>
+          <div class="step"><span class="badge">③</span><div><p><b>코드 검사.</b> 저장 전에 하나씩 확인합니다.</p>
+            <ul class="checks">
+              <li>인용이 원문에 실제로 있다</li>
+              <li>주체가 사용자이고, 말한 사람도 사용자다</li>
+              <li>가정이나 일반론이 아니다</li>
+              <li>비밀번호·카드번호 같은 자격 정보가 아니다</li>
+              <li>예전에 잊어 달라고 한 내용과 겹치지 않는다</li>
+            </ul>
+            <p>"다음 주 금요일"은 규칙 해석기가 메시지 시각 기준으로 <b>2026-09-25</b>로 바꿉니다. 장면 밖의 말이므로 공개 범위는 이 관계 전용입니다. 범위는 모델이 아니라 코드가 정합니다.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-when"><b>9월 24일 (목)</b>면접 하루 전</div>
+      <div>
+        <p>무슨 이야기를 하든 이 기억은 <b>[다가오는 일]</b> 구역에 나옵니다(3일 안의 약속). 캐릭터가 "내일 면접이지?"라고 먼저 챙길 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-when"><b>9월 27일 (일)</b>20:00</div>
+      <div>
+        <span class="bubble">나 그때 말한 면접 붙었어!</span>
+        <p style="margin-top:0.75rem">"카카오"도 날짜도 없는 말입니다. 키워드로는 찾기 어렵습니다.</p>
+        <div class="steps">
+          <div class="step"><span class="badge">④</span><div><p><b>금지 대상 제외.</b> 다른 캐릭터와의 기억, 롤플레이 장면 속 기억, 정정된 옛 값, 기한이 지난 것, 잊은 것을 후보에서 뺍니다.</p></div></div>
+          <div class="step"><span class="badge">⑤</span><div><p><b>검색.</b> 최근 30분 안의 사용자 말 두 개를 덧붙여 "그때" 같은 지시어를 풀고, 키워드와 의미로 찾습니다.</p></div></div>
+          <div class="step"><span class="badge">⑥</span><div><p><b>답이 되나.</b> 교차 인코더가 질문과 후보를 함께 읽고, 문턱 아래는 버립니다.</p></div></div>
+          <div class="step"><span class="badge">⑦</span><div><p><b>조립.</b> 면접 기억은 "결과를 기다리는 일"이고 날짜가 2일 지났으므로, 검색 점수와 상관없이 이 구역에 들어갑니다.</p>
+<pre><span class="sec">[결과를 기다리는 일]</span>
+- [2026-09-25, 2일 전 · 직접 말함] 사용자는 2026-09-25에 카카오 면접이 있다.</pre>
+            <p>답변 쪽은 이 블록을 프롬프트에 넣고 "카카오 면접 붙었구나! 축하해"라고 답할 수 있습니다.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="storage">
+  <h2><span class="n">3</span>무엇이 저장되나</h2>
+  <p>저장소는 SQLite 파일 하나입니다. 그중 <b>원본</b>만 보존 대상이고, 나머지는 원본에서 언제든 다시 만들 수 있는 <b>파생물</b>입니다. 그래서 모델이나 프롬프트를 바꾸면 파생물만 다시 만들면 됩니다.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 900 300" role="img" aria-label="원본은 원문, 작업 기록, 잊은 내용의 지문, 사용자 비밀 키이고, 파생은 기억, 기억의 원문 위치, 정정 연결, 검색 색인과 임베딩, LLM 응답 캐시다. 기억은 원문에서 만들어지고 원문 위치를 가리킨다.">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+      <text x="20" y="28" class="lane">원본 · 지우지 않는 한 그대로</text>
+      <text x="500" y="28" class="lane">파생 · 원본에서 다시 만들 수 있음</text>
+      <rect x="20" y="44" width="360" height="54" rx="8" class="box store"/>
+      <text x="36" y="67">원문 <tspan class="small">messages</tspan></text>
+      <text x="36" y="86" class="small">원문 · 화자 · 시각 · 장면 여부</text>
+      <rect x="20" y="110" width="360" height="40" rx="8" class="box"/>
+      <text x="36" y="135">작업 기록 <tspan class="small">ops · 모든 생성·정정·삭제와 그 주체</tspan></text>
+      <rect x="20" y="160" width="360" height="40" rx="8" class="box"/>
+      <text x="36" y="185">지문 <tspan class="small">suppression · 잊은 내용, 평문 없음</tspan></text>
+      <rect x="20" y="210" width="360" height="40" rx="8" class="box"/>
+      <text x="36" y="235">비밀 키 <tspan class="small">user_keys · 사용자별, 지문을 만드는 키</tspan></text>
+
+      <rect x="500" y="44" width="380" height="54" rx="8" class="box key"/>
+      <text x="516" y="67">기억 <tspan class="small">claims</tspan></text>
+      <text x="516" y="86" class="small">한 줄 해석 · 인용 · 날짜 · 근거 종류 · 범위</text>
+      <rect x="500" y="110" width="380" height="40" rx="8" class="box"/>
+      <text x="516" y="135">근거 연결 <tspan class="small">claim_sources · 기억 → 원문 위치</tspan></text>
+      <rect x="500" y="160" width="380" height="40" rx="8" class="box"/>
+      <text x="516" y="185">정정 연결 <tspan class="small">supersedes · 새 기억 → 옛 기억</tspan></text>
+      <rect x="500" y="210" width="380" height="40" rx="8" class="box"/>
+      <text x="516" y="235">검색 색인 · 임베딩 · LLM 응답 캐시</text>
+
+      <line x1="380" y1="66" x2="498" y2="66" class="edge" marker-end="url(#a3)"/>
+      <text x="439" y="58" text-anchor="middle" class="small">추출 + 검사</text>
+      <path d="M500,130 H440 V84 H382" class="edge" stroke-dasharray="4 3" marker-end="url(#a3)"/>
+      <text x="444" y="112" class="small">인용 위치</text>
+      <text x="20" y="282" class="small">기억 ID는 내용에서 결정적으로 만든다. 같은 입력 → 같은 ID → 저장된 LLM 응답으로 전체를 다시 계산할 수 있다.</text>
+    </svg>
+    </div>
+    <figcaption>왼쪽만 있으면 오른쪽을 전부 다시 만들 수 있습니다. 기억은 항상 원문의 정확한 위치를 가리키므로, 사용자는 기억마다 "어디서 나온 말인지" 볼 수 있습니다.</figcaption>
+  </figure>
+  <div class="tbl">
+  <table class="t">
+    <thead><tr><th>기억의 필드</th><th>예</th><th>누가 정하나</th></tr></thead>
+    <tbody>
+      <tr><td><code>text</code></td><td>사용자는 2026-09-25에 카카오 면접이 있다.</td><td>LLM</td></tr>
+      <tr><td><code>quote</code></td><td>다음 주 금요일에 카카오 면접 있어</td><td>LLM이 제안, <b>코드가 원문에서 찾아 확인</b></td></tr>
+      <tr><td><code>subject</code></td><td>사용자 / 둘 다 / 캐릭터 / 제3자</td><td>LLM, 말한 사람과 맞는지 <b>코드가 확인</b></td></tr>
+      <tr><td><code>evidence</code></td><td>직접 말함 / 합의 / 롤플레이 / 추측 / 캐릭터 자기 이야기</td><td>LLM, 장면 안이면 <b>코드가 롤플레이로</b></td></tr>
+      <tr><td><code>scope</code></td><td>이 관계 / 이 장면 / 모든 캐릭터 공유</td><td><b>코드</b></td></tr>
+      <tr><td><code>event_date</code></td><td>2026-09-25</td><td><b>규칙 해석기 우선</b>, 실패하면 LLM</td></tr>
+      <tr><td><code>status</code>, <code>locked</code></td><td>확정 / 확실하지 않음 / 보관됨, 잠김</td><td>코드·사용자</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="write">
+  <h2><span class="n">4</span>쓰기: 무엇을 거르나</h2>
+  <p>LLM은 지시를 100% 지키지 않습니다. 그래서 확인할 수 있는 것은 저장 전에 코드가 확인합니다. 아래는 LLM이 낸 기억 후보 일곱 개가 ③을 지나며 어떻게 되는지 보여 주는 예시입니다.</p>
+  <div class="tbl">
+  <table class="sieve">
+    <thead><tr><th>LLM이 낸 후보</th><th>근거가 된 원문</th><th>③ 코드 검사 결과</th></tr></thead>
+    <tbody>
+      <tr><td>사용자는 2026-09-25에 카카오 면접이 있다.</td><td>사용자: "나 다음 주 금요일에 카카오 면접 있어"</td><td><span class="pill ok">저장</span><span class="why">모든 검사 통과, 날짜는 규칙 해석</span></td></tr>
+      <tr><td>사용자는 서울대에 다닌다.</td><td>사용자: "나 오늘 비 맞았어"</td><td><span class="pill stop">버림</span><span class="why">인용이 원문에 없음 (지어낸 기억)</span></td></tr>
+      <tr><td>사용자는 개발자다.</td><td>캐릭터: "너 개발자라고 했지?"</td><td><span class="pill stop">버림</span><span class="why">사용자 사실인데 캐릭터가 한 말</span></td></tr>
+      <tr><td>사용자는 서울에 산다.</td><td>사용자: "만약 내가 서울 살면 매일 갈 텐데"</td><td><span class="pill stop">버림</span><span class="why">가정 (modality = hypothetical)</span></td></tr>
+      <tr><td>친구는 민트초코를 싫어한다.</td><td>사용자: "친구는 민트초코 싫어하더라"</td><td><span class="pill stop">버림</span><span class="why">제3자의 취향</span></td></tr>
+      <tr><td>사용자의 비밀번호는 …</td><td>사용자: "내 비번은 …야"</td><td><span class="pill stop">버림</span><span class="why">자격 정보 모양</span></td></tr>
+      <tr><td>사용자는 해적 선장이다.</td><td>사용자 (롤플레이 장면 안): "나는 이 배의 선장이다!"</td><td><span class="pill hold">저장, 범위 변경</span><span class="why">코드가 범위를 "이 장면 전용", 근거를 "롤플레이"로 바꿈</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>통과한 뒤 코드가 정하는 것</h3>
+  <div class="tbl">
+  <table class="t">
+    <tbody>
+      <tr><td><b>같은 말을 다시 함</b></td><td>새로 만들지 않고 기존 기억에 근거를 하나 더 붙입니다.</td></tr>
+      <tr><td><b>정정</b> ("나 이제 부산 살아")</td><td>새 기억이 옛 기억을 <b>대체</b>합니다. 옛 기억은 지우지 않고, 과거를 물을 때만 "예전 사실"로 나옵니다. 캐릭터의 말로는 사용자 기억을 대체할 수 없습니다.</td></tr>
+      <tr><td><b>잠긴 기억과 충돌</b></td><td>잠겼거나 사용자가 직접 고친 기억은 바꾸지 않습니다. 새 기억은 "확실하지 않음"으로만 남습니다.</td></tr>
+      <tr><td><b>추측</b></td><td>근거가 추측이면 "확실하지 않음"으로 저장합니다.</td></tr>
+      <tr><td><b>대화 중 요청</b> ("그거 잊어줘")</td><td>LLM이 요청으로 따로 뽑고, 코드가 잊기를 실행합니다.</td></tr>
+      <tr><td><b>LLM 장애</b></td><td>메시지는 "미처리"로 남고 나중에 다시 시도합니다. 그동안에도 원문은 ①에서 검색됩니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="read">
+  <h2><span class="n">5</span>읽기: 무엇을 꺼내나</h2>
+  <p>9월 27일, 사용자가 "나 그때 말한 면접 붙었어!"라고 했을 때 <code>u1</code>의 기억 여덟 개가 단계마다 어떻게 걸러지는지 보여 주는 예시입니다.</p>
+  <div class="tbl">
+  <table class="sieve">
+    <thead><tr><th>이 사용자의 기억</th><th>④ 금지 대상 제외</th><th>⑤ 검색 · ⑥ 답이 되나</th><th>⑦ 들어간 구역</th></tr></thead>
+    <tbody>
+      <tr><td>사용자는 2026-09-25에 카카오 면접이 있다.</td><td><span class="pill ok">남음</span></td><td><span class="pill dim">점수와 무관</span></td><td><span class="pill hold">결과를 기다리는 일</span></td></tr>
+      <tr><td>사용자를 '지민'이라고 부른다. (호칭)</td><td><span class="pill ok">남음</span></td><td><span class="pill dim">점수와 무관</span></td><td><span class="pill hold">핵심</span></td></tr>
+      <tr><td>사용자는 요즘 취업 준비 중이다.</td><td><span class="pill ok">남음</span></td><td><span class="pill ok">통과</span></td><td><span class="pill hold">관련 기억</span></td></tr>
+      <tr><td>사용자는 고양이를 키운다.</td><td><span class="pill ok">남음</span></td><td><span class="pill stop">문턱 미달</span><span class="why">같은 일상 주제라 유사도는 있지만 답이 안 됨</span></td><td>—</td></tr>
+      <tr><td>사용자는 서울에 산다.</td><td><span class="pill stop">빠짐</span><span class="why">"부산 산다"로 정정됨</span></td><td>—</td><td>—</td></tr>
+      <tr><td>이번 주는 시험 기간이다.</td><td><span class="pill stop">빠짐</span><span class="why">기한 지남</span></td><td>—</td><td>—</td></tr>
+      <tr><td>사용자는 해적 선장이다.</td><td><span class="pill stop">빠짐</span><span class="why">다른 롤플레이 장면</span></td><td>—</td><td>—</td></tr>
+      <tr><td>사용자는 매운 떡볶이를 좋아한다.</td><td><span class="pill stop">빠짐</span><span class="why">캐릭터 c2와의 대화 (공유 안 함)</span></td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">④에서 빠진 기억은 점수가 아무리 높아도 나오지 않습니다. 점수를 깎는 것이 아니라 후보에서 빼기 때문입니다. "예전에 어디 살았지?"처럼 과거를 물으면 정정된 옛 값과 기한 지난 것이 "예전 사실"로 다시 후보가 됩니다.</p>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3 style="margin-top:0">⑤ 검색</h3>
+      <ul>
+        <li><b>질의 확장</b>: 최근 30분 사용자 말 두 개를 덧붙여 "그거", "그때"를 풉니다.</li>
+        <li><b>키워드</b>: 형태소 단위 BM25. "면접은"과 "면접이"를 같은 말로 봅니다.</li>
+        <li><b>의미</b>: bge-m3 임베딩. 바꿔 말해도 찾습니다.</li>
+        <li><b>합치기</b>: 두 순위를 RRF로 합칩니다. 한쪽이 고장 나도 다른 쪽으로 찾습니다.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">⑥ 답이 되나</h3>
+      <p>의미 유사도는 "같은 주제인가"만 잽니다. 한 번도 말한 적 없는 것을 물어도 비슷한 주제의 기억이 높은 점수로 올라옵니다.</p>
+      <p style="margin:0">그래서 교차 인코더가 질문과 후보를 <b>함께</b> 읽고 점수를 냅니다. 문턱 아래는 버리고, 하나도 안 남으면 블록 끝에 <code>[관련 기억] 없음</code>을 붙여 답변이 아는 척하지 않게 합니다.</p>
+    </div>
+  </div>
+
+  <h3>⑦ 구역 순서</h3>
+  <div class="tbl">
+  <table class="t">
+    <thead><tr><th>구역</th><th>들어가는 것</th><th>질문과의 관계</th></tr></thead>
+    <tbody>
+      <tr><td><b>[핵심]</b></td><td>호칭, 꺼리는 것, 잠근 기억</td><td>항상</td></tr>
+      <tr><td><b>[다가오는 일]</b></td><td>3일 안의 약속·일정</td><td>항상</td></tr>
+      <tr><td><b>[결과를 기다리는 일]</b></td><td>결과를 기다리던 일 중 날짜가 14일 안에 지난 것, 최대 3개</td><td>항상</td></tr>
+      <tr><td><b>[장면]</b></td><td>이어 가는 롤플레이 장면의 기억과 원문</td><td>장면을 이어 갈 때</td></tr>
+      <tr><td><b>[관련 기억]</b></td><td>⑥을 통과한 기억, 최대 8개</td><td>질문 관련</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">토큰 예산(기본 700) 안에서 위 순서대로 채웁니다. 기억마다 날짜와 근거 종류가 붙고, "확실하지 않음", "지난 일", "예전 사실" 표시도 붙습니다.</p>
+</section>
+
+<section id="explorer" class="explorer">
+  <h2><span class="n">6</span>어디서 막히나</h2>
+  <p>상황을 고르면 그 기억이 일곱 단계 중 어디서 멈추는지, 또는 어느 구역에 들어가는지 표시됩니다.</p>
+  <div class="chips" role="group" aria-label="상황 고르기" id="chips"></div>
+  <div class="rail" id="rail" aria-hidden="true"></div>
+  <div class="panel" aria-live="polite">
+    <div class="verdict" id="verdict"></div>
+    <p id="explain" style="margin:0"></p>
+  </div>
+</section>
+
+<section id="lifecycle">
+  <h2><span class="n">7</span>기억의 일생</h2>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 -24 900 324" role="img" aria-label="코드 검사를 통과한 기억은 확정 또는 확실하지 않음으로 시작한다. 확정은 정정되면 대체됨이 되고, 새 기억을 지우면 다시 확정이 된다. 보관이나 잊기로 보관됨이 되고 되살리면 돌아온다. 어느 상태에서든 영구 삭제할 수 있다.">
+      <defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
+      <marker id="a7s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head stop"/></marker></defs>
+      <rect x="20" y="112" width="130" height="50" rx="25" class="box"/>
+      <text x="85" y="141" text-anchor="middle">③ 통과</text>
+
+      <rect x="250" y="64" width="150" height="56" rx="8" class="box key"/>
+      <text x="325" y="90" text-anchor="middle">확정</text>
+      <text x="325" y="108" text-anchor="middle" class="small">회상에 나옴</text>
+      <rect x="250" y="196" width="150" height="56" rx="8" class="box"/>
+      <text x="325" y="222" text-anchor="middle">확실하지 않음</text>
+      <text x="325" y="240" text-anchor="middle" class="small">표시를 달고 나옴</text>
+
+      <rect x="520" y="12" width="150" height="56" rx="8" class="box"/>
+      <text x="595" y="38" text-anchor="middle">대체됨</text>
+      <text x="595" y="56" text-anchor="middle" class="small">과거 질문에만</text>
+      <rect x="520" y="160" width="150" height="56" rx="8" class="box"/>
+      <text x="595" y="186" text-anchor="middle">보관됨</text>
+      <text x="595" y="204" text-anchor="middle" class="small">회상에 안 나옴</text>
+
+      <rect x="740" y="86" width="140" height="56" rx="8" class="box gate"/>
+      <text x="810" y="112" text-anchor="middle">영구 삭제</text>
+      <text x="810" y="130" text-anchor="middle" class="small">지문만 남음</text>
+
+      <path d="M150,130 C200,120 210,98 248,94" class="edge" marker-end="url(#a7)"/>
+      <text x="168" y="104" class="small">근거 확실</text>
+      <path d="M150,146 C200,160 210,220 248,222" class="edge" marker-end="url(#a7)"/>
+      <text x="20" y="200" class="small">추측 · 잠긴 기억과 충돌</text>
+
+      <path d="M400,76 C450,60 470,44 518,40" class="edge" marker-end="url(#a7)"/>
+      <text x="432" y="48" class="small">정정</text>
+      <path d="M520,58 C480,70 455,92 402,98" class="edge" stroke-dasharray="4 3" marker-end="url(#a7)"/>
+      <text x="470" y="98" class="small">새 기억 삭제 시</text>
+
+      <path d="M400,112 C450,130 470,170 518,178" class="edge" marker-end="url(#a7)"/>
+      <text x="488" y="134" class="small">보관 · 잊기</text>
+      <path d="M520,200 C470,196 440,150 402,118" class="edge" stroke-dasharray="4 3" marker-end="url(#a7)"/>
+      <text x="420" y="196" class="small">되살리기</text>
+      <line x1="400" y1="224" x2="518" y2="198" class="edge" marker-end="url(#a7)"/>
+
+      <line x1="670" y1="40" x2="738" y2="96" class="edge stop" marker-end="url(#a7s)"/>
+      <line x1="670" y1="188" x2="738" y2="132" class="edge stop" marker-end="url(#a7s)"/>
+      <path d="M325,64 V0 H810 V84" class="edge stop" marker-end="url(#a7s)"/>
+      <text x="567" y="-8" text-anchor="middle" class="small t-stop">영구 삭제 · 어느 상태에서든</text>
+      <text x="325" y="282" text-anchor="middle" class="small">고치기 · 잠그기: 확정 그대로, 이후 LLM이 바꾸지 못함</text>
+    </svg>
+    </div>
+    <figcaption>점선 화살표는 되돌아가는 길입니다. 정정된 옛 기억은 지워지지 않으므로, 새 기억을 지우면 옛 기억이 다시 현재가 됩니다. 영구 삭제는 어느 상태에서든 할 수 있고, 되돌릴 수 없습니다.</figcaption>
+  </figure>
+  <div class="tbl">
+  <table class="t">
+    <thead><tr><th>사용자 동작</th><th>일어나는 일</th></tr></thead>
+    <tbody>
+      <tr><td><b>잊기</b></td><td>보관하고 지문을 남깁니다. 나중에 같은 내용을 <b>다른 말로</b> 해도 다시 기억하지 않습니다. 고친 기억을 잊으면 고치기 전 문장도 함께 잊습니다.</td></tr>
+      <tr><td><b>영구 삭제</b></td><td>기억, 원문의 인용 부분(<code>␡</code>로 가림), 검색 색인, 임베딩, 그 메시지가 들어간 LLM 캐시, 작업 기록의 내용을 지웁니다. 남는 것은 되돌릴 수 없는 지문뿐입니다.</td></tr>
+      <tr><td><b>공유</b></td><td>지정한 캐릭터도 이 기억을 볼 수 있게 합니다.</td></tr>
+      <tr><td><b>내보내기 · 계정 삭제</b></td><td>사용자 데이터 전체를 내보내거나 지웁니다. 비밀 키도 지워져 지문이 무의미해집니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><b>지문은 어떻게 평문 없이 알아보나.</b> 잊은 내용의 단어를 사용자별 비밀 키로 HMAC하고, 의미 임베딩도 같은 키로 서명 비트로 바꿔 둡니다. 새 기억이 생기면 같은 방식으로 만든 지문과 단어 겹침, 의미 유사도(0.68 이상)를 비교합니다. 원문은 어디에도 남지 않습니다.</p>
+</section>
+
+<section id="cases">
+  <h2><span class="n">8</span>특수한 상황</h2>
+  <div class="tbl">
+  <table class="t">
+    <tbody>
+      <tr><td><b>롤플레이</b></td><td>장면은 메시지 하나가 아니라 <b>구간</b>입니다. 화면의 "장면 시작/끝" 신호가 있으면 그것을, 없으면 단서 문장으로 바로 판정하고 LLM이 나중에 바로잡습니다. 장면 속 설정은 그 장면을 이어 갈 때만 나오고 사용자의 실제 사실이 되지 않습니다.</td></tr>
+      <tr><td><b>캐릭터가 여럿</b></td><td>캐릭터 A에게 한 말은 기본적으로 B가 모릅니다. 사용자가 공유한 기억만 넘어갑니다.</td></tr>
+      <tr><td><b>새 대화방 · 다른 기기</b></td><td>대화방은 경계가 아닙니다. 화면에 최근 대화가 없어도 같은 관계의 기억은 그대로 나옵니다.</td></tr>
+      <tr><td><b>시간</b></td><td>상대 시간은 그 말을 한 시각 기준으로 날짜가 됩니다(한 주는 월요일 시작). 지난 계획은 "지난 일"로 표시되고, 기한 있는 상태는 기한 뒤 빠집니다.</td></tr>
+      <tr><td><b>캐릭터 설정 변경</b></td><td>새 설정과 어긋나는 캐릭터 자기 기억을 다시 검사해 정리합니다.</td></tr>
+      <tr><td><b>부품 장애</b></td><td>LLM이 멈춰도 원문 저장과 회상은 계속됩니다. 임베딩이 고장 나면 키워드만으로, 교차 인코더가 고장 나면 점수 문턱만으로 동작합니다.</td></tr>
+      <tr><td><b>먼저 말 걸기</b></td><td>계기를 줍니다: 내일까지의 약속, 결과를 기다리던 일의 날짜가 지남, 기념일, 캐릭터 일상, 3일 이상 대화 공백.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="results">
+  <h2><span class="n">9</span>얼마나 잘 되나</h2>
+  <p><b>구조로 보장하는 것</b>은 테스트에서 0건입니다: 다른 관계로 새는 것, 지운 원본이 다시 나오는 것, 롤플레이 설정이 장면 밖으로 나오는 것, 잠근 기억을 AI가 바꾸는 것, 근거 없는 기억. 무작위 대화·조작 수백 개로 이 불변식을 확인합니다.</p>
+  <p><b>확률에 달린 것</b>은 한국어 합성 대화 24개, 질문 402개로 쟀습니다.</p>
+  <div class="panel bars">
+    <div class="metric">
+      <h4>필요한 기억을 찾음 <span>높을수록 좋음</span></h4>
+      <div class="bar-row me"><span>memlab</span><div class="bar-track"><div class="bar-fill" style="width:82.4%"></div></div><span class="v">82%</span></div>
+      <div class="bar-row"><span>흔한 추출 (Mem0식)</span><div class="bar-track"><div class="bar-fill" style="width:77.6%"></div></div><span class="v">78%</span></div>
+      <div class="bar-row"><span>원문 그대로 검색</span><div class="bar-track"><div class="bar-fill" style="width:76.7%"></div></div><span class="v">77%</span></div>
+    </div>
+    <div class="metric">
+      <h4>꺼내면 안 되는 걸 꺼냄 <span>낮을수록 좋음</span></h4>
+      <div class="bar-row me"><span>memlab</span><div class="bar-track"><div class="bar-fill" style="width:8.2%"></div></div><span class="v">8%</span></div>
+      <div class="bar-row"><span>흔한 추출 (Mem0식)</span><div class="bar-track"><div class="bar-fill" style="width:76.2%"></div></div><span class="v">76%</span></div>
+      <div class="bar-row"><span>원문 그대로 검색</span><div class="bar-track"><div class="bar-fill" style="width:39.5%"></div></div><span class="v">40%</span></div>
+    </div>
+    <div class="metric">
+      <h4>모르는 걸 "없음"이라 함 <span>높을수록 좋음</span></h4>
+      <div class="bar-row me"><span>memlab</span><div class="bar-track"><div class="bar-fill" style="width:62.5%"></div></div><span class="v">63%</span></div>
+      <div class="bar-row"><span>흔한 추출 (Mem0식)</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="v">0%</span></div>
+      <div class="bar-row"><span>원문 그대로 검색</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="v">0%</span></div>
+    </div>
+    <p class="note" style="margin:0">막대 길이는 0~100% 눈금 그대로입니다.</p>
+  </div>
+  <p style="margin-top:1rem"><b>아직 부족한 점</b>은 모두 LLM 판단이나 규모에 달린 항목입니다.</p>
+  <ul>
+    <li>정정한 뒤에도 옛 값이 나오는 경우가 17%입니다.</li>
+    <li>가정·일반론·제3자 이야기를 사용자 사실로 저장하는 경우가 16%입니다.</li>
+    <li>잊은 내용을 다시 말했을 때 다시 기억하는 경우가 24건 중 5건입니다.</li>
+    <li>한 관계에 기억이 약 1,170개 쌓이면 찾는 비율이 73%로 떨어집니다.</li>
+  </ul>
+</section>
+
+<section id="code">
+  <h2><span class="n">10</span>코드 위치</h2>
+  <div class="tbl">
+  <table class="t">
+    <thead><tr><th>단계</th><th>함수</th></tr></thead>
+    <tbody>
+      <tr><td>① 원문 저장</td><td><code>MemoryEngine.ingest</code></td></tr>
+      <tr><td>② LLM 제안</td><td><code>process_pending</code> → <code>_extract_segment</code>, 프롬프트 <code>extract.py</code></td></tr>
+      <tr><td>③ 코드 검사</td><td><code>_apply_memory</code>, <code>textnorm.quote_in</code>, <code>timeparse.resolve</code></td></tr>
+      <tr><td>④ 금지 대상 제외</td><td><code>_visible_sets</code>, <code>policy.claim_visible</code></td></tr>
+      <tr><td>⑤ 검색</td><td><code>index.SearchIndex.search</code></td></tr>
+      <tr><td>⑥ 답이 되나</td><td><code>rerank.Reranker.score</code></td></tr>
+      <tr><td>⑦ 조립</td><td><code>recall</code> 후반부, <code>render</code></td></tr>
+      <tr><td>사용자 통제</td><td><code>edit</code> · <code>lock</code> · <code>forget</code> · <code>delete</code> · <code>share</code> · <code>export</code> · <code>delete_user</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer>
+  <p>원본 문서: <code>docs/13-how-it-works.md</code> (저장소 <span class="mono">ProjectVG/memory</span>). 4·5절의 표는 동작을 보여 주는 예시이고, 9절의 숫자는 <code>docs/05-results.md</code>의 고정 test 셋 결과입니다.</p>
+</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  var STAGES = [
+    ["①", "원문 저장"], ["②", "LLM 제안"], ["③", "코드 검사"], ["④", "금지 제외"],
+    ["⑤", "검색"], ["⑥", "답이 되나"], ["⑦", "구역 조립"]
+  ];
+  // stop: index where it is stopped; lands: index where it ends up (0-based)
+  var CASES = [
+    { name: "면접 결과 소식", lands: 6, verdict: "⑦ [결과를 기다리는 일]에 들어감",
+      text: "결과를 기다리던 일의 날짜가 14일 안에 지났으므로, 검색 점수와 상관없이 이 구역에 들어갑니다. 그래서 \"그때 말한 거 붙었어\"처럼 주제어가 없는 말에도 잡힙니다." },
+    { name: "모델이 지어낸 기억", stop: 2, verdict: "③에서 버림",
+      text: "LLM이 \"사용자는 서울대에 다닌다\"를 냈지만 인용 \"나는 서울대 다녀\"가 원문에 없습니다. 코드가 원문에서 인용을 찾지 못하면 저장하지 않습니다." },
+    { name: "캐릭터가 한 말", stop: 2, verdict: "③에서 버림",
+      text: "캐릭터가 \"너 개발자라고 했지?\"라고 했다고 사용자가 개발자가 되지는 않습니다. 사용자에 대한 사실은 사용자가 한 말에서만 만듭니다." },
+    { name: "가정으로 한 말", stop: 2, verdict: "③에서 버림",
+      text: "\"만약 내가 서울 살면…\"은 modality가 hypothetical입니다. 가정과 일반론은 사용자 사실로 저장하지 않습니다. (이 판단은 LLM에 달려 있어 16%는 새어 들어옵니다.)" },
+    { name: "다른 캐릭터에게 한 말", stop: 3, verdict: "④에서 빠짐",
+      text: "캐릭터 c2에게 한 말은 c1의 회상 후보에 아예 들어가지 않습니다. 사용자가 그 기억을 c1과 공유하게 설정했을 때만 넘어갑니다." },
+    { name: "롤플레이 속 설정", stop: 3, verdict: "④에서 빠짐",
+      text: "\"나는 해적 선장\"은 ③에서 범위가 그 장면 전용으로 바뀌어 저장됩니다. 그 장면을 이어 갈 때만 나오고, 평소 대화에서는 후보에서 빠집니다." },
+    { name: "정정 전 옛 값", stop: 3, verdict: "④에서 빠짐",
+      text: "\"서울 산다\"는 \"부산 산다\"로 대체됐습니다. 지금을 묻는 질문에서는 빠지고, \"예전에 어디 살았지?\"처럼 과거를 물을 때만 \"예전 사실\" 표시와 함께 나옵니다." },
+    { name: "잊어 달라고 한 것", stop: 3, verdict: "④에서 빠짐, ③에서 다시 막음",
+      text: "잊은 기억과 그 원문은 회상 후보에서 빠집니다. 나중에 같은 내용을 다른 말로 다시 해도, ③에서 지문이 겹쳐 새 기억으로 만들지 않습니다." },
+    { name: "말한 적 없는 질문", stop: 5, verdict: "⑥에서 버림 → \"관련 기억 없음\"",
+      text: "\"내가 어느 학교 다닌다고 했지?\"에 비슷한 일상 기억이 유사도로 올라오지만, 교차 인코더가 답이 안 된다고 판정해 버립니다. 남는 게 없으면 [관련 기억] 없음이 붙어 답변이 아는 척하지 않습니다." }
+  ];
+  var chips = document.getElementById("chips"), rail = document.getElementById("rail");
+  var verdict = document.getElementById("verdict"), explain = document.getElementById("explain");
+  STAGES.forEach(function (s, i) {
+    var d = document.createElement("div"); d.className = "stage"; d.id = "st" + i;
+    d.innerHTML = "<b>" + s[0] + "</b>" + s[1]; rail.appendChild(d);
+  });
+  function show(k) {
+    var c = CASES[k];
+    Array.prototype.forEach.call(chips.children, function (b, j) { b.setAttribute("aria-pressed", j === k ? "true" : "false"); });
+    STAGES.forEach(function (_, i) {
+      var el = document.getElementById("st" + i);
+      el.className = "stage";
+      var end = c.stop !== undefined ? c.stop : c.lands;
+      if (i < end) el.classList.add("passed");
+      if (i === end) el.classList.add(c.stop !== undefined ? "hit" : "lands");
+    });
+    verdict.textContent = c.verdict;
+    verdict.style.color = c.stop !== undefined ? "var(--stop)" : "var(--hold)";
+    explain.textContent = c.text;
+  }
+  CASES.forEach(function (c, k) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.id = "case" + k;
+    b.textContent = c.name; b.addEventListener("click", function () { show(k); }); chips.appendChild(b);
+  });
+  show(0);
+})();
+</script>
