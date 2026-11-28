@@ -13,10 +13,13 @@
 | 내 RAG·기억 시스템을 **같은 방식으로 검증**하기 | [docs/10-validation-playbook.md](docs/10-validation-playbook.md) |
 | 설계와 접점 계약 | [docs/03-design.md](docs/03-design.md), [docs/04-interfaces.md](docs/04-interfaces.md) |
 | 숫자와 한계 | [docs/05-results.md](docs/05-results.md) |
+| 모르는 용어·ID (D1, MW-03, CTRL-04, W=6, B3 …) | [docs/11-glossary.md](docs/11-glossary.md) |
 
 ## 문서
 
-판단 기준은 기억 부품 요구사항 v0.1입니다([docs/08-requirements.md](docs/08-requirements.md)). 그 위의 제품 요구사항(PRD v0.7)은 이 저장소에 없으며, 문서에 나오는 `MEM-`, `CTRL-`, `RP-`, `NFR-` 같은 ID가 그 PRD를 가리킵니다.
+판단 기준은 기억 부품 요구사항 v0.1입니다([docs/08-requirements.md](docs/08-requirements.md)). 그 위의 제품 요구사항(PRD v0.7)은 이 저장소에 없으며, 문서에 나오는 `MEM-`, `CTRL-`, `RP-`, `NFR-` 같은 ID가 그 PRD를 가리킵니다. 각 ID의 한 줄 요약은 [docs/11-glossary.md](docs/11-glossary.md) 11.6절에 있습니다.
+
+00~07은 만든 순서대로 쌓인 기록이라 처음부터 읽을 필요는 없습니다. 위 "처음 읽는다면" 표에서 목적에 맞는 문서로 바로 가세요.
 
 | 문서 | 내용 |
 |---|---|
@@ -31,6 +34,7 @@
 | [docs/08-requirements.md](docs/08-requirements.md) | 기억 부품 요구사항 v0.1 (ID: MW·MR·ML·MC·MI·MQ) |
 | [docs/09-rag-guide.md](docs/09-rag-guide.md) | RAG에 적용하는 법: 옮겨 갈 원칙, 바로 쓸 코드, 옮겨 가지 않는 것 |
 | [docs/10-validation-playbook.md](docs/10-validation-playbook.md) | 검증 절차: 요구사항 ID → 데이터 고정 → 비교 대상 → dev/test 분리 → 재현 |
+| [docs/11-glossary.md](docs/11-glossary.md) | 용어, 비교 대상 이름, 설계 결정 ID, 요구사항·PRD ID |
 | [docs/_artifacts/memory-report.html](docs/_artifacts/memory-report.html) | 최종 보고 페이지 (`python docs/_artifacts/build_report.py`로 결과 JSON에서 생성) |
 
 ## 결과 한눈에 (고정 test 셋, 질문 402개)
@@ -43,13 +47,17 @@
 | 원문 검색 | 76.7% | 39.5% | 0% |
 | 최근 대화만 | 69.0% | 46.3% | 0% |
 
-요구사항 충족 여부와 한계는 [docs/05-results.md](docs/05-results.md). 총 API 비용 $13.43.
+- **회상률:** 정답 근거를 담은 기억이 나온 질문의 비율 (높을수록 좋음)
+- **누설률:** 나오면 안 되는 기억(정정 전 옛 값, 롤플레이 속 설정, 다른 캐릭터와의 대화, 지운 내용)이 나온 질문의 비율 (낮을수록 좋음)
+- **정답 없음 판정:** 한 번도 말한 적 없는 것을 물었을 때 "관련 기억 없음"이라고 한 비율 (높을수록 좋음)
+
+요구사항 충족 여부와 한계는 [docs/05-results.md](docs/05-results.md). 총 API 비용 $13.43. 모르는 용어나 ID는 [docs/11-glossary.md](docs/11-glossary.md).
 
 **한계 먼저:** 한국어 합성 대화 한 종류로만 쟀습니다. 정정 후 옛 값이 나오는 비율 17%, "모름" 판정 63%, 기억 약 1,170개에서 회상 73%는 목표에 못 미칩니다. 문턱값은 이 데이터의 dev로 정했으니 다른 도메인에서는 다시 재야 합니다.
 
 ## 0. 빠른 시작
 
-API 키·GPU·모델 다운로드 없이 돕니다(해시 임베딩 + 장난감 추출기).
+Python 3.11 이상. 예제 실행에는 API 키·GPU·모델 다운로드가 필요 없습니다(해시 임베딩 + 장난감 추출기). 다만 설치 때 `sentence-transformers`를 통해 PyTorch가 함께 설치됩니다(수백 MB).
 
 ```bash
 pip install -e .

@@ -14,6 +14,7 @@
 5. 사용자가 잊으라고 한 기억은 다시 나오지 않는다.
 """
 import argparse
+import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -53,12 +54,17 @@ def build(real: bool, workdir: Path) -> MemoryEngine:
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows에서 출력을 파일·파이프로 보내도 한글이 깨지지 않게
     ap = argparse.ArgumentParser()
     ap.add_argument("--real", action="store_true", help="bge-m3 + reranker + LLM extraction (needs an API key)")
     args = ap.parse_args()
 
     work = Path(tempfile.mkdtemp(prefix="memlab-quickstart-"))
     eng = build(args.real, work)
+    print("읽는 법: u1/c1 = 사용자 u1과 캐릭터 c1의 관계(기억의 경계).")
+    print("        has_relevant=False면 '관련 기억 없음'. 카드 [구역/종류]에서 evidence는 아직 기억으로")
+    print("        정리되지 않은 원문, memory는 정리된 기억이다.\n")
     t = datetime(2026, 9, 1, 21, 0, tzinfo=KST)
     n = 0
 

@@ -2,7 +2,8 @@
 # Replay every test run OFFLINE on the final code (saved LLM answers only, no API cost).
 set -e
 cd "$(dirname "$0")/.."
-PY=.venv/Scripts/python
+PY=${PY:-.venv/Scripts/python}   # Windows. macOS/Linux: PY=.venv/bin/python bash results/...
+[ -x "$PY" ] || [ -x "$PY.exe" ] || PY=.venv/bin/python
 export PYTHONIOENCODING=utf-8 HF_HUB_DISABLE_PROGRESS_BARS=1
 W=8
 $PY -m memlab.eval.run --split test --systems P,B3,B2,B1,B0 --window 6 --tag final_main --keep-cards --offline --workers $W

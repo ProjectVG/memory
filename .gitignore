@@ -10,3 +10,4 @@ results/tmp/
 cache/emb_*
 .fake_llm_cache/
 .venv/
+*.egg-info/

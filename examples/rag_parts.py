@@ -8,6 +8,7 @@
 각 부품이 memory-lab에서 맡은 일과 문서 RAG에서 맡을 일은 docs/09-rag-guide.md 참고.
 """
 import argparse
+import sys
 from datetime import datetime, timedelta, timezone
 
 from memlab.embed import make_embedder
@@ -27,6 +28,8 @@ DOCS = [
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows에서 출력을 파일·파이프로 보내도 한글이 깨지지 않게
     ap = argparse.ArgumentParser()
     ap.add_argument("--real", action="store_true")
     args = ap.parse_args()

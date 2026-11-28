@@ -2,7 +2,8 @@
 # Final test-split runs, one after another (free-tier rate limits: no parallel processes).
 set -e
 cd "$(dirname "$0")/.."
-PY=.venv/Scripts/python
+PY=${PY:-.venv/Scripts/python}   # Windows. macOS/Linux: PY=.venv/bin/python bash results/...
+[ -x "$PY" ] || [ -x "$PY.exe" ] || PY=.venv/bin/python
 export PYTHONIOENCODING=utf-8 HF_HUB_DISABLE_PROGRESS_BARS=1
 W=4
 export MEMLAB_PROVIDERS=gpt-5.4-nano  # Gemini free tier exhausted mid-run (RateLimitError); OpenAI only for the rest

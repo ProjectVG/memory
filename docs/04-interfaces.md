@@ -40,7 +40,7 @@ flowchart LR
 | `ts` | ✓ | ISO-8601, 시간대 포함 |
 | `speaker` | ✓ | `user` / `character` |
 | `text` | ✓ | 원문 |
-| `device`, `room_id` | | 정보용. **대화방(room)은 기억의 경계가 아니다**(D9를 열어 둠) |
+| `device`, `room_id` | | 정보용. **대화방(room)은 기억의 경계가 아니다**(PRD D9를 열어 둠) |
 
 장면 신호가 있으면 `scene_signal(user, character, "start"/"end", scene_id, ts)`로 알려 준다(화면의 "장면 시작" 버튼 등). 없으면 기억 부품이 대화 문장으로 장면을 추정한다.
 
@@ -122,7 +122,7 @@ flowchart LR
 | `export(user)` / `delete_user(user)` | 내려받기·전부 지우기 (CTRL-07) |
 | `control_by_message(action, message_id, …)` | 메시지 기준으로 같은 동작 (평가·재생용) |
 
-## 4.7 배포 형태 (D10을 열어 둠)
+## 4.7 배포 형태 (PRD D10을 열어 둠)
 
 - 저장소는 SQLite 파일 하나(로컬 서버·개인 PC)지만 모든 행과 질의에 `user_id`가 있어 여러 사용자가 한 저장소를 써도 경계가 같다(MQ-09). 공용 서버에서 Postgres로 바꾸려면 `store.py` 한 파일을 바꾸면 된다(같은 메서드).
 - 기억 추출 모델은 OpenAI 호환 API 여러 개를 순서대로 시도한다(NFR-08, NFR-15). 키는 환경변수로만 받는다.
