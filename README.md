@@ -1,63 +1,28 @@
-# memory-lab — 동반자 AI 기억 시스템
+# memlab — 한국어 대화용 장기 기억 엔진
 
-캐릭터와 1:1로 대화하는 동반자 AI의 **기억 부품**(무엇을 기억하고, 언제 꺼내고, 무엇은 절대 꺼내지 않을지)을 설계·구현하고, 단순한 방식들과 같은 데이터·같은 채점으로 비교 실험한 저장소입니다. 대상 언어는 한국어입니다.
+AI 캐릭터와 사용자가 나눈 대화에서 **사용자에 대한 기억을 만들고, 필요할 때 꺼내고, 꺼내면 안 되는 것은 막는** 파이썬 라이브러리입니다.
 
-**한 문장 설계:** 대화 기록이 원본이고, 기억은 그 위에 다시 만들 수 있는 해석이다. 모델은 해석을 제안만 하고, 무엇을 저장하고 누구에게 보여 줄지는 코드가 정한다.
+며칠 뒤 사용자가 "나 그때 말한 면접 붙었어!"라고 하면, 어떤 면접이었는지 찾아 답변 프롬프트에 넣어 줍니다. 반대로 정정하기 전의 옛 정보, 롤플레이 속 설정, 다른 캐릭터에게 한 말, 사용자가 지워 달라고 한 내용은 꺼내지 않습니다.
 
-## 처음 읽는다면
+## 무엇을 해 주나
 
-| 하려는 일 | 먼저 볼 것 |
+- **대화에서 기억을 뽑는다.** LLM이 "사용자는 9월 25일에 카카오 면접이 있다" 같은 한 줄 기억을 원문 인용과 함께 제안합니다. 인용이 원문에 실제로 있는지는 코드가 확인해서, 모델이 지어낸 기억은 버립니다.
+- **질문에 맞는 기억을 꺼낸다.** 키워드 검색과 의미 검색을 함께 쓰고, "이 기억이 답에 도움이 되나"를 따로 판정합니다. 관련 기억이 없으면 "없음"이라고 알려 줘서 답변이 아는 척하지 않게 합니다.
+- **꺼내면 안 되는 것은 구조로 막는다.** 다른 캐릭터와의 대화, 롤플레이 장면 속 설정, 정정 전 옛 값, 기한이 지난 일은 점수를 매기기 전에 후보에서 뺍니다.
+- **사용자가 기억을 관리할 수 있다.** 보기, 고치기, 잠그기, 잊기, 영구 삭제를 지원합니다. 잊은 내용은 다른 말로 다시 해도 다시 기억하지 않습니다.
+- **날짜를 이해한다.** "다음 주 금요일", "모레" 같은 한국어 상대 시간을 실제 날짜로 바꿉니다.
+
+## 맞는 경우 / 맞지 않는 경우
+
+| 맞음 | 맞지 않음 |
 |---|---|
-| 돌려 보기 (API 키·GPU 없이 1분) | [examples/quickstart.py](examples/quickstart.py) → 아래 [0. 빠른 시작](#0-빠른-시작) |
-| 이 설계를 **문서 RAG**에 응용하기 | [docs/09-rag-guide.md](docs/09-rag-guide.md), [examples/rag_parts.py](examples/rag_parts.py) |
-| 내 RAG·기억 시스템을 **같은 방식으로 검증**하기 | [docs/10-validation-playbook.md](docs/10-validation-playbook.md) |
-| 설계와 접점 계약 | [docs/03-design.md](docs/03-design.md), [docs/04-interfaces.md](docs/04-interfaces.md) |
-| 숫자와 한계 | [docs/05-results.md](docs/05-results.md) |
-| 모르는 용어·ID (D1, MW-03, CTRL-04, W=6, B3 …) | [docs/11-glossary.md](docs/11-glossary.md) |
+| 한국어 1:1 대화 서비스(동반자 AI, 캐릭터 챗, 상담 봇)에 장기 기억을 붙이고 싶다 | 영어 위주 서비스 (한국어로만 검증함) |
+| 문서 RAG를 만들면서 권한 필터, 인용 검증, "근거 없음" 판정을 참고하고 싶다 | 바로 운영에 넣을 완성품이 필요하다 (아직 연구용 1차 버전) |
+| 기억·검색 시스템을 숫자로 비교 검증하는 방법이 필요하다 | 여러 서버가 동시에 쓰는 저장소가 필요하다 (지금은 SQLite 파일 하나) |
 
-## 문서
+## 1분 만에 돌려 보기
 
-판단 기준은 기억 부품 요구사항 v0.1입니다([docs/08-requirements.md](docs/08-requirements.md)). 그 위의 제품 요구사항(PRD v0.7)은 이 저장소에 없으며, 문서에 나오는 `MEM-`, `CTRL-`, `RP-`, `NFR-` 같은 ID가 그 PRD를 가리킵니다. 각 ID의 한 줄 요약은 [docs/11-glossary.md](docs/11-glossary.md) 11.6절에 있습니다.
-
-00~07은 만든 순서대로 쌓인 기록이라 처음부터 읽을 필요는 없습니다. 위 "처음 읽는다면" 표에서 목적에 맞는 문서로 바로 가세요.
-
-| 문서 | 내용 |
-|---|---|
-| [docs/00-initial-direction.md](docs/00-initial-direction.md) | 기존 설계를 읽기 전에 고정한 첫 방향 |
-| [docs/01-direction.md](docs/01-direction.md) | 확인 지점 1: 방향·대안·비용·가정 |
-| [docs/02-dataset-spec.md](docs/02-dataset-spec.md) | 평가 데이터 명세 |
-| [docs/03-design.md](docs/03-design.md) | 최종 설계 |
-| [docs/04-interfaces.md](docs/04-interfaces.md) | 답변·관계·먼저 말 걸기·관리 화면과의 접점 |
-| [docs/05-results.md](docs/05-results.md) | 실험 결과와 요구사항별 충족 증거 |
-| [docs/06-vs-human-design.md](docs/06-vs-human-design.md) | 사람이 진행한 설계와 같은 점·다른 점 |
-| [docs/07-research-log.md](docs/07-research-log.md) | 연구 과정 기록 (실패와 수정 포함) |
-| [docs/08-requirements.md](docs/08-requirements.md) | 기억 부품 요구사항 v0.1 (ID: MW·MR·ML·MC·MI·MQ) |
-| [docs/09-rag-guide.md](docs/09-rag-guide.md) | RAG에 적용하는 법: 옮겨 갈 원칙, 바로 쓸 코드, 옮겨 가지 않는 것 |
-| [docs/10-validation-playbook.md](docs/10-validation-playbook.md) | 검증 절차: 요구사항 ID → 데이터 고정 → 비교 대상 → dev/test 분리 → 재현 |
-| [docs/11-glossary.md](docs/11-glossary.md) | 용어, 비교 대상 이름, 설계 결정 ID, 요구사항·PRD ID |
-| [docs/_artifacts/memory-report.html](docs/_artifacts/memory-report.html) | 최종 보고 페이지 (`python docs/_artifacts/build_report.py`로 결과 JSON에서 생성) |
-
-## 결과 한눈에 (고정 test 셋, 질문 402개)
-
-| 방식 | 회상률 | 누설률 | 정답 없음 판정 |
-|---|---|---|---|
-| **제안 방식** | **82.4%** | **8.2%** | 62.5% |
-| 기억만 (기존 설계형) | 79.2% | 9.5% | 79.2% |
-| 흔한 추출 (Mem0식) | 77.6% | 76.2% | 0% |
-| 원문 검색 | 76.7% | 39.5% | 0% |
-| 최근 대화만 | 69.0% | 46.3% | 0% |
-
-- **회상률:** 정답 근거를 담은 기억이 나온 질문의 비율 (높을수록 좋음)
-- **누설률:** 나오면 안 되는 기억(정정 전 옛 값, 롤플레이 속 설정, 다른 캐릭터와의 대화, 지운 내용)이 나온 질문의 비율 (낮을수록 좋음)
-- **정답 없음 판정:** 한 번도 말한 적 없는 것을 물었을 때 "관련 기억 없음"이라고 한 비율 (높을수록 좋음)
-
-요구사항 충족 여부와 한계는 [docs/05-results.md](docs/05-results.md). 총 API 비용 $13.43. 모르는 용어나 ID는 [docs/11-glossary.md](docs/11-glossary.md).
-
-**한계 먼저:** 한국어 합성 대화 한 종류로만 쟀습니다. 정정 후 옛 값이 나오는 비율 17%, "모름" 판정 63%, 기억 약 1,170개에서 회상 73%는 목표에 못 미칩니다. 문턱값은 이 데이터의 dev로 정했으니 다른 도메인에서는 다시 재야 합니다.
-
-## 0. 빠른 시작
-
-Python 3.11 이상. 예제 실행에는 API 키·GPU·모델 다운로드가 필요 없습니다(해시 임베딩 + 장난감 추출기). 다만 설치 때 `sentence-transformers`를 통해 PyTorch가 함께 설치됩니다(수백 MB).
+Python 3.11 이상이 필요합니다. API 키, GPU, 모델 다운로드 없이 돕니다.
 
 ```bash
 pip install -e .
@@ -67,116 +32,130 @@ pip install -e .
 python examples/quickstart.py
 ```
 
-원문이 추출 전에도 검색되는 것, 원문에 없는 인용을 코드가 거부하는 것, 다른 관계로 새지 않는 것, 관련 기억이 없으면 `has_relevant=False`인 것, 잊은 기억이 다시 나오지 않는 것을 차례로 보여 줍니다. 실제 모델 구성은 `--real`(bge-m3 + bge-reranker + LLM 추출, `GEMINI_API_KEY` 또는 `OPENAI_API_KEY` 필요)입니다.
+설치할 때 PyTorch가 함께 깔립니다(수백 MB). 예제는 가짜 임베딩과 장난감 추출기를 써서, 위의 동작 다섯 가지를 차례로 보여 줍니다.
 
-문서 RAG에 부품만 쓰는 예시(테넌트·권한 필터, 인용 검증, 상대 시간 → 날짜 범위):
+## 내 서비스에 붙이기
+
+대화 한 턴마다 `ingest`, 답변을 만들기 전에 `recall`을 부릅니다.
+
+```python
+from memlab.embed import make_embedder
+from memlab.engine import MemoryEngine
+from memlab.llm import LLM
+from memlab.rerank import Reranker
+from memlab.store import Store
+
+memory = MemoryEngine(Store("memory.db"), LLM(), make_embedder("bge-m3", "cache"), reranker=Reranker())
+
+# 1) 대화 한 턴을 기록한다 (사용자 말, 캐릭터 말 모두)
+memory.ingest({"id": "m1", "user_id": "u1", "character_id": "c1",
+               "ts": "2026-09-18T21:00:00+09:00", "speaker": "user",
+               "text": "나 다음 주 금요일에 카카오 면접 있어"})
+
+# 2) 기억으로 정리한다 (LLM 호출. 서비스에서는 백그라운드로 돌린다)
+memory.process_pending()
+
+# 3) 답변 전에 관련 기억을 꺼낸다
+r = memory.recall({"user_id": "u1", "character_id": "c1",
+                   "text": "나 그때 말한 면접 붙었어!", "now": "2026-09-27T20:00:00+09:00"})
+r["has_relevant"]   # 이 질문과 관련된 기억이 있나 (False면 블록 끝에 "[관련 기억] 없음")
+r["cards"]          # 기억 목록 (text, quote, when, evidence, sources, section …)
+r["text"]           # 답변 프롬프트에 바로 넣을 수 있는 기억 블록
+```
+
+`r["text"]`는 이런 모양입니다(예시. 실제 문구는 LLM이 정리한 결과에 따라 다릅니다).
+
+```text
+[결과를 기다리는 일]
+- [2026-09-25, 2일 전 · 직접 말함] 사용자는 2026-09-25에 카카오 면접이 있다.
+[관련 기억] 없음
+```
+
+"면접 붙었어"처럼 주제어가 없는 말에도, 결과를 기다리던 일은 질문과 상관없이 따로 나옵니다. 사용자의 호칭이나 꺼리는 것도 이처럼 항상 나옵니다(`[핵심]`).
+
+- **필요한 것:** `GEMINI_API_KEY` 또는 `OPENAI_API_KEY` 환경변수 (기억 정리에 쓰는 LLM). 임베딩(`bge-m3`)과 관련성 판정(`bge-reranker-v2-m3`) 모델은 처음 실행할 때 HuggingFace에서 내려받습니다.
+- **GPU:** 있으면 3,000건 기준 회상 p95가 155ms입니다. CPU만 쓰면 관련성 판정 단계가 느립니다.
+- **비용:** 기억 정리 1회에 입력 약 2천 토큰입니다. 기본 설정은 Gemini flash-lite(무료 등급)를 먼저 쓰고, 막히면 `gpt-5.4-nano`로 넘어갑니다. 누적 상한은 `MEMLAB_BUDGET_USD`(기본 $30)입니다.
+- **사용자 관리 기능:** `list_memories`, `edit`, `lock`, `forget`, `delete`, `export`, `delete_user` 등. 전체 계약은 [docs/04-interfaces.md](docs/04-interfaces.md)에 있습니다.
+
+## 어떻게 동작하나
+
+```mermaid
+flowchart LR
+  A["대화 한 턴"] --> B["원문 저장<br/>(즉시 검색 가능)"]
+  B --> C["LLM이 기억 제안<br/>+ 원문 인용"]
+  C --> D{"코드가 검사<br/>인용·화자·가정 여부"}
+  D -->|통과| E[("기억")]
+  Q["질문"] --> F["금지 대상 제외<br/>다른 관계·장면·옛 값·만료"]
+  E --> F
+  B --> F
+  F --> G["키워드 + 의미 검색"]
+  G --> H["답이 되나? 판정"]
+  H --> I["기억 블록"]
+```
+
+핵심 원칙은 하나입니다. **대화 원문이 원본이고, 기억은 거기서 다시 만들 수 있는 해석입니다. 모델은 제안만 하고, 무엇을 저장하고 누구에게 보여 줄지는 코드가 정합니다.** 자세한 설계는 [docs/03-design.md](docs/03-design.md)에 있습니다.
+
+## 얼마나 잘 되나
+
+한국어 합성 대화(가상 사용자 24명, 질문 402개)에서 흔히 쓰는 방식들과 같은 조건으로 비교했습니다.
+
+| 방식 | 필요한 기억을 찾음 ↑ | 꺼내면 안 되는 걸 꺼냄 ↓ | 모르는 걸 "없음"이라 함 ↑ |
+|---|---|---|---|
+| **memlab** | **82%** | **8%** | 63% |
+| 흔한 추출 방식 (Mem0식) | 78% | 76% | 0% |
+| 원문 그대로 검색 | 77% | 40% | 0% |
+| 최근 대화만 | 69% | 46% | 0% |
+
+**가장 큰 차이는 "꺼내면 안 되는 것"을 막는 데서 납니다.** 찾는 능력은 다른 방식과 비슷합니다.
+
+**아직 부족한 점:**
+- 정정한 뒤에도 옛 값이 나오는 경우가 17%입니다.
+- "모른다" 판정은 63%에 그칩니다.
+- 한 관계에 기억이 약 1,170개 쌓이면 찾는 비율이 73%로 떨어집니다.
+- 문턱값은 이 데이터로 맞췄으니, 다른 도메인에서는 다시 재야 합니다.
+
+전체 결과와 한계는 [docs/05-results.md](docs/05-results.md)에 있습니다.
+
+## 문서 RAG에 응용하기
+
+기억 엔진 전체가 아니어도 부품을 따로 쓸 수 있습니다. 테넌트·권한 필터, 한국어 하이브리드 검색, 답변 인용 검증, 상대 시간 해석이 그 예입니다.
 
 ```bash
 python examples/rag_parts.py
 ```
 
-## 1. 준비
+어떤 원칙을 옮겨 가고 어떤 코드를 바로 쓸 수 있는지는 [docs/09-rag-guide.md](docs/09-rag-guide.md)에 정리했습니다.
 
-Python 3.11 이상. GPU가 있으면 회상 지연이 목표(150ms) 안에 들어옵니다(CPU만이면 교차 인코더 때문에 느려짐, 결과 문서 참고).
+## 더 보기
 
-```bash
-python -m venv .venv
-```
-
-```bash
-.venv/Scripts/python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
-```
-
-```bash
-.venv/Scripts/python -m pip install -e ".[test]"
-```
-
-(macOS/Linux는 `.venv/bin/python`. GPU가 없으면 torch를 기본 인덱스에서 설치.)
-
-API 키는 **환경변수로만** 받습니다. 코드·파일·로그에 키를 쓰지 않습니다. 키가 없어도 저장된 응답 캐시로 모든 실험을 다시 돌릴 수 있습니다(아래 3절).
-
-| 변수 | 용도 |
+| 알고 싶은 것 | 문서 |
 |---|---|
-| `GEMINI_API_KEY` | 기억 추출 1순위 (Gemini flash-lite, 무료 등급) |
-| `OPENAI_API_KEY` | 기억 추출 대체 (gpt-5.4-nano) |
-| `MEMLAB_BUDGET_USD` | 누적 비용 상한, 기본 30 |
+| 설계 | [docs/03-design.md](docs/03-design.md) |
+| API 계약 (입력·출력 형식) | [docs/04-interfaces.md](docs/04-interfaces.md) |
+| 결과와 한계 | [docs/05-results.md](docs/05-results.md) |
+| 문서 RAG에 응용 | [docs/09-rag-guide.md](docs/09-rag-guide.md) |
+| 내 시스템을 같은 방식으로 검증하기 | [docs/10-validation-playbook.md](docs/10-validation-playbook.md) |
+| 실험 재현 명령 | [docs/12-reproduce.md](docs/12-reproduce.md) |
+| 요구사항 | [docs/08-requirements.md](docs/08-requirements.md) |
+| 용어와 ID (D1, MW-03, B3 …) | [docs/11-glossary.md](docs/11-glossary.md) |
 
-## 2. 테스트 (API 불필요)
+어떻게 만들었는지(첫 방향, 데이터 명세, 기존 설계와의 비교, 시행착오)는 [docs/00](docs/00-initial-direction.md)·[01](docs/01-direction.md)·[02](docs/02-dataset-spec.md)·[06](docs/06-vs-human-design.md)·[07](docs/07-research-log.md)에 기록으로 남겨 두었습니다. 쓰는 데 필요하지는 않습니다.
 
-```bash
-.venv/Scripts/python -m pytest -q
-```
-
-- `tests/test_engine.py`: 요구사항 ID별 동작 테스트 (가짜 LLM)
-- `tests/test_properties.py`: 무작위 대화·장면·통제 조합 수백 개에서 누설·잔여·재등장·예산 불변식
-
-## 3. 실험 재현
-
-정답 파일은 실험 전에 고정했습니다(`data/MANIFEST.json`). 실행기는 해시가 다르면 실행을 거부합니다.
+## 개발
 
 ```bash
-.venv/Scripts/python -m memlab.eval.freeze verify
-```
-
-저장된 LLM 응답(`cache/llm/`)으로 **비용 없이** 최종 숫자 전체를 다시 계산합니다(본 비교, 대화방 없음, 설계 선택별 비교, 규모).
-
-```bash
-bash results/replay_final.sh
-```
-
-개별 실행 예시:
-
-```bash
-.venv/Scripts/python -m memlab.eval.run --split test --systems P,B3,B2,B1,B0 --window 6 --tag final_main --offline
+pip install -e ".[test]"
 ```
 
 ```bash
-.venv/Scripts/python -m memlab.eval.report results/test_final_main.json results/test_final_newroom.json results/test_final_ablation.json
+python -m pytest -q
 ```
 
-```bash
-.venv/Scripts/python -m memlab.eval.bench --sizes 300,1000,3000,10000
-```
+테스트 64개가 API 없이 돕니다. 코드 구조와 작업 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다(AI 도구용이지만 사람이 읽어도 됩니다).
 
-```bash
-.venv/Scripts/python -m memlab.eval.timeeval test
-```
+## 라이선스
 
-API를 새로 부르며 처음부터 돌리려면 `results/run_final.sh`(키 환경변수 필요, 순차 실행).
+MIT. 실행 중 내려받는 모델과 패키지는 각자의 라이선스를 따릅니다: `BAAI/bge-m3`(MIT), `BAAI/bge-reranker-v2-m3`(Apache-2.0), `kiwipiepy`·`sentence-transformers`(Apache-2.0).
 
-결과 JSON은 `results/`에 저장됩니다. 비용 원장은 `results/cost_ledger.jsonl`.
-
-## 4. 구조
-
-```
-memlab/
-  engine.py      기억 부품 본체 (ingest/recall/통제/계기/조회)
-  store.py       SQLite 원본 저장소
-  policy.py      공개 범위 규칙 (순수 함수)
-  extract.py     추출 프롬프트·스키마
-  index.py       형태소 BM25 + 의미 검색 + RRF
-  rerank.py      교차 인코더 관련성 관문
-  embed.py       임베딩 (bge-m3 / e5 / OpenAI / 해시)
-  frame.py       롤플레이 장면 단서
-  timeparse.py   한국어 상대 시간 규칙 해석기
-  textnorm.py    정규화·토크나이저·키 지문
-  llm.py         다중 공급자 라우터·캐시·비용 원장·예산 차단
-  baselines/     비교 대상 B0~B3
-  eval/          데이터 검증·고정·실행·채점·지연 측정
-data/            합성 한국어 평가 데이터 (고정)
-examples/        빠른 시작(quickstart.py), 문서 RAG 부품 예시(rag_parts.py)
-```
-
-## 5. 라이선스
-
-MIT. 외부 프로젝트 코드·프롬프트는 쓰지 않았습니다(eros-engine은 AGPL이라 원리만 참고, Mem0식 비교 대상도 자체 프롬프트).
-
-실행 시 내려받거나 설치하는 것의 라이선스는 각자 따릅니다.
-
-| 대상 | 라이선스 |
-|---|---|
-| `BAAI/bge-m3` (의미 검색 임베딩) | MIT |
-| `BAAI/bge-reranker-v2-m3` (관련성 관문) | Apache-2.0 |
-| `kiwipiepy` (형태소 분석), `sentence-transformers` | Apache-2.0 |
-
-`data/`는 Claude 에이전트가 쓴 합성 대화이며 실제 사람의 대화를 포함하지 않습니다. `cache/llm/`은 그 합성 대화에 대한 추출 모델(Gemini flash-lite, gpt-5.4-nano)의 응답으로, 비용 없는 재현용입니다. test 셋을 이 저장소에 함께 두었으므로, 이 저장소를 보고 만든 시스템에는 이 test 셋이 더 이상 "보지 않은 데이터"가 아닙니다. 공정한 비교가 필요하면 [docs/02-dataset-spec.md](docs/02-dataset-spec.md) 명세로 새 test 셋을 만드세요.
+`data/`는 AI가 쓴 합성 대화이며 실제 사람의 대화가 없습니다.

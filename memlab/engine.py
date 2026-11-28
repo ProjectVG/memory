@@ -58,7 +58,7 @@ class Config:
     bm25_floor: float = 4.0              # relevance gate for keyword score
     max_relevant: int = 8
     purge_llm_cache: bool = True         # ML-04: delete cached LLM responses that read a deleted message.
-                                         # Eval sets False so synthetic runs replay exactly (README).
+                                         # Eval sets False so synthetic runs replay exactly (docs/12-reproduce.md).
     rerank: bool = True                  # cross-encoder relevance gate when a reranker is provided
     rerank_k: int = 12                   # candidates (after RRF) sent to the reranker
     rerank_floor: float = -9.3           # dev-calibrated: never-said questions <= -9.47, gold median -4.9
