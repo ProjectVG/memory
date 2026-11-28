@@ -96,7 +96,7 @@ flowchart LR
 
 핵심 원칙은 하나입니다. **대화 원문이 원본이고, 기억은 거기서 다시 만들 수 있는 해석입니다. 모델은 제안만 하고, 무엇을 저장하고 누구에게 보여 줄지는 코드가 정합니다.**
 
-예시 하나를 처음부터 끝까지 따라가며 각 단계를 설명한 문서는 [docs/13-how-it-works.md](docs/13-how-it-works.md)입니다. 같은 내용을 그림 위주로 만든 페이지는 [https://projectvg.github.io/memory/_artifacts/how-it-works.html](https://projectvg.github.io/memory/_artifacts/how-it-works.html)에서 바로 볼 수 있습니다(원본 `docs/_artifacts/how-it-works.html`).
+예시 하나를 처음부터 끝까지 따라가며 각 단계를 설명한 문서는 [docs/13-how-it-works.md](docs/13-how-it-works.md)입니다. 같은 내용을 그림 위주로 만든 페이지는 [https://projectvg.github.io/memory-system/_artifacts/how-it-works.html](https://projectvg.github.io/memory-system/_artifacts/how-it-works.html)에서 바로 볼 수 있습니다(원본 `docs/_artifacts/how-it-works.html`).
 
 ## 얼마나 잘 되나
 
@@ -133,7 +133,7 @@ python examples/rag_parts.py
 
 | 알고 싶은 것 | 문서 |
 |---|---|
-| 동작 원리 (예시로 따라가기, 그림) | [docs/13-how-it-works.md](docs/13-how-it-works.md), [그림 페이지](https://projectvg.github.io/memory/_artifacts/how-it-works.html) |
+| 동작 원리 (예시로 따라가기, 그림) | [docs/13-how-it-works.md](docs/13-how-it-works.md), [그림 페이지](https://projectvg.github.io/memory-system/_artifacts/how-it-works.html) |
 | 설계 | [docs/03-design.md](docs/03-design.md) |
 | API 계약 (입력·출력 형식) | [docs/04-interfaces.md](docs/04-interfaces.md) |
 | 결과와 한계 | [docs/05-results.md](docs/05-results.md) |

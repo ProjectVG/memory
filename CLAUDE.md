@@ -114,4 +114,4 @@ bash results/replay_final.sh
 
 ## 커밋
 
-Conventional Commits, 한국어 요약. `Co-Authored-By: Claude` 줄은 넣지 않는다. 원격은 `origin` = `github.com/ProjectVG/memory`(공개). GitHub Pages가 `main`의 `docs/`를 서빙한다(https://projectvg.github.io/memory/_artifacts/how-it-works.html). `docs/.nojekyll`을 지우면 `_artifacts/`가 배포에서 빠진다. 상위 작업 공간 `../docs/`는 다른 담당 문서라 여기서 고치지 않는다. 제품 기준은 상위 작업 공간의 `../docs/product/companion-ai-prd.md`(PRD v0.7, 이 저장소에 없음).
+Conventional Commits, 한국어 요약. `Co-Authored-By: Claude` 줄은 넣지 않는다. 원격은 `origin` = `github.com/ProjectVG/memory-system`(공개). GitHub Pages가 `main`의 `docs/`를 서빙한다(https://projectvg.github.io/memory-system/_artifacts/how-it-works.html). `docs/.nojekyll`을 지우면 `_artifacts/`가 배포에서 빠진다. 상위 작업 공간 `../docs/`는 다른 담당 문서라 여기서 고치지 않는다. 제품 기준은 상위 작업 공간의 `../docs/product/companion-ai-prd.md`(PRD v0.7, 이 저장소에 없음).
