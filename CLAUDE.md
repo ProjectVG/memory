@@ -12,6 +12,7 @@
 | 기존 사람 설계와의 차이 | `docs/06-vs-human-design.md` |
 | 연구 과정 (실패와 수정) | `docs/07-research-log.md` |
 | 재현 명령 | `README.md` |
+| 다른 사람에게 공유할 때 (RAG 응용, 검증 절차) | `docs/09-rag-guide.md`, `docs/10-validation-playbook.md`, `examples/` |
 
 ## 핵심 결과 (고정 test 셋, 질문 402개)
 
@@ -51,5 +52,5 @@
 - **GPU:** `.venv`(CUDA torch)를 쓴다. 시스템 Python의 torch는 CPU 전용이라 교차 인코더가 느리다.
 - **테스트:** `.venv/Scripts/python -m pytest -q` (64개, API 불필요).
 - **캐릭터 설정 대조 (MW-19):** `set_persona` / `recheck_persona` (2026-11-22, `docs/04-interfaces.md` 4.5). 측정은 `companion-proto/eval/persona/self_memory_eval.py`.
-- **커밋:** Conventional Commits, 한국어. `Co-Authored-By: Claude` 줄은 넣지 않는다. 원격 저장소는 없다.
+- **커밋:** Conventional Commits, 한국어. `Co-Authored-By: Claude` 줄은 넣지 않는다. 원격은 `origin` = `github.com/ProjectVG/memory`(비공개).
 - **상위 작업 공간:** `AI Chat/docs/`는 다른 담당이 관리하는 요구사항 문서이므로 함부로 고치지 않는다. 판단 기준은 `docs/product/companion-ai-prd.md`(PRD v0.7)가 우선이다.
