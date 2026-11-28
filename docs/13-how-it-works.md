@@ -1,6 +1,6 @@
 # 13. 기억은 어떻게 동작하나
 
-> memlab의 기억 엔진이 대화를 받아 기억을 만들고, 필요할 때 꺼내고, 꺼내면 안 되는 것을 막는 과정을 처음부터 끝까지 설명한다. 같은 내용을 그림 위주로 본 페이지: [docs/_artifacts/how-it-works.html](_artifacts/how-it-works.html)(브라우저로 열기). 연구 과정은 다루지 않고, 지금 동작하는 방식만 설명한다.
+> memlab의 기억 엔진이 대화를 받아 기억을 만들고, 필요할 때 꺼내고, 꺼내면 안 되는 것을 막는 과정을 처음부터 끝까지 설명한다. 같은 내용을 그림 위주로 본 페이지: [https://projectvg.github.io/memory/_artifacts/how-it-works.html](https://projectvg.github.io/memory/_artifacts/how-it-works.html) (원본 [_artifacts/how-it-works.html](_artifacts/how-it-works.html)). 연구 과정은 다루지 않고, 지금 동작하는 방식만 설명한다.
 
 ## 1. 한 장 요약
 
